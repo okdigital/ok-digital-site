@@ -63,7 +63,22 @@ src/
 | `noindex: true` | Seite nicht in Suchmaschinen |
 | `footerProducts` | eigene Produktliste im Copyright-Hinweis |
 
+## Formulare (Kontakt, Minute-Service, stage)
+
+Alle Formulare senden an `/formular/senden.php` (PHPMailer, SMTP).
+Die Zugangsdaten stehen in `formular-config.php`, die **eine Ebene über dem
+Webverzeichnis** liegen muss (nicht im Webverzeichnis, nicht in GitHub).
+Vorlage: `formular-config.example.php`. Spam-Schutz: unsichtbares Feld,
+Mindest-Ausfüllzeit, max. 5 Anfragen pro 10 Minuten und IP.
+
+## Server (Alfahosting)
+
+- `src/static/.htaccess` → wird nach `_site/.htaccess` kopiert: HTTPS, 301-Weiterleitungen
+  der alten WordPress-Adressen, 404-Seite, Sicherheits-Header, Caching.
+- Der Ordner `/apps/` (Spiele) auf dem Server bleibt unberührt.
+- `sitemap.xml` und `robots.txt` werden beim Bauen erzeugt.
+
 ## Stand
 
-Phase 3 von 6 (alle Seiten). Nächste Phase: Formular-Versand (PHP/SMTP), .htaccess mit Weiterleitungen, Sitemap, 404-Seite.
+Phase 4 von 6 (Technik). Nächste Phase: Editor (Sveltia CMS) und automatisches Hochladen per GitHub Action.
 Offen: Digistore24-Links (tongen, Visualizer-Modul), Download-Links ok-sampler, AGB-PDF lokal ablegen.

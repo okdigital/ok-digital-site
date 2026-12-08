@@ -1,6 +1,7 @@
 {#- Spielfenster: das Unity-Spiel lädt erst nach Klick (spart Ladezeit und Datenvolumen) -#}
 {% from "macros/icons.njk" import icon %}
-<div class="game-frame{% if portrait %} game-frame--portrait{% endif %}" style="--ratio: {{ ratio or '650 / 550' }}" data-game>
+{%- set gw = gameW or 650 %}{% set gh = gameH or 550 -%}
+<div class="game-frame" style="--gw: {{ gw }}; --gh: {{ gh }}" data-game data-game-w="{{ gw }}" data-game-h="{{ gh }}">
   <button class="game-frame__start" type="button" data-game-src="{{ site.appsBase }}{{ app }}" data-game-title="{{ name }}">
     <span class="game-frame__play">{{ icon("play", 34) }}</span>
     <span class="game-frame__title">{{ name }} jetzt spielen</span>

@@ -18,13 +18,25 @@
   // Spielfenster: Unity-Spiel erst nach Klick laden
   document.querySelectorAll("[data-game-src]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      const box = btn.closest("[data-game]");
+      const gw = Number(box.dataset.gameW) || 650, gh = Number(box.dataset.gameH) || 550;
       const frame = document.createElement("iframe");
       frame.src = btn.dataset.gameSrc;
+      frame.width = gw; frame.height = gh;
+      // Spiel in Originalgröße laden und bei schmalen Fenstern verkleinern
+      const fit = () => { frame.style.transform = "scale(" + Math.min(1, box.clientWidth / gw) + ")"; };
+      fit(); new ResizeObserver(fit).observe(box);
       frame.title = (btn.dataset.gameTitle || "Spiel") + " – Spiel";
       frame.allow = "fullscreen; autoplay";
       frame.loading = "eager";
       btn.replaceWith(frame);
       frame.focus();
     });
+  });
+  // Formulare: Startzeit mitschicken (einfacher Spam-Schutz, siehe formular/senden.php)
+  document.querySelectorAll('form[action^="/formular/"]').forEach((form) => {
+    const ts = document.createElement("input");
+    ts.type = "hidden"; ts.name = "ts"; ts.value = String(Date.now());
+    form.append(ts);
   });
 })();

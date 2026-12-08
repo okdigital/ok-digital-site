@@ -9,7 +9,8 @@ icon: memory
 tile: slate
 kurz: Bildpaare, Bild-Text-Paare oder Wissensabfrage im e-Learning – mit Spielzeit und Versuchen ganz nach Wunsch.
 app: /apps/memok/
-ratio: "523 / 550"
+gameW: 523
+gameH: 550
 lead: Memory mit deinen Inhalten – unterhaltsam, informativ oder herausfordernd.
 intro: "Bildpaare finden, Bild-Text-Paare kombinieren oder vernetztes Wissen im e-Learning abfragen: [mem|ok] nutzt die vertraute Spielmechanik und lässt sich flexibel anpassen. Spielzeit, Anzahl der Versuche und viele weitere Parameter legst du selbst fest."
 einsatz: Spielerisches Lernen wirkt bei den meisten Menschen besonders gut. Wir beraten dich gern mit Ideen – vom humorvollen bis zum lehrreichen Einsatz.

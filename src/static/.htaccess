@@ -1,0 +1,88 @@
+# © ok-digital UG (haftungsbeschränkt) – Server-Konfiguration ok-digital.net (Apache)
+
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Immer HTTPS und ohne www
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://ok-digital.net%{REQUEST_URI} [R=301,L]
+
+# Entfallene Seiten
+RewriteRule ^jumpok/?$ /microk/ [R=301,L]
+RewriteRule ^datenschutz-stage/?$ /datenschutz/#stage [R=301,NE,L]
+RewriteRule ^stage/?$ /main-stage/ [R=301,L]
+RewriteRule ^space/?$ /main-stage/ [R=301,L]
+RewriteRule ^(portfolio-2|offline|tools|zertifikate|word-press|matrix|temp|thx|bad-request|mainbckground)/?$ / [R=301,L]
+
+# Alte FAQ-Artikel (BetterDocs) auf die passende Frage
+RewriteRule ^docs/was-und-fuer-wen-ist-stage/?$ /faq/#was-und-fuer-wen-ist-stage [R=301,NE,L]
+RewriteRule ^docs/stage-business/?$ /faq/#stage-business [R=301,NE,L]
+RewriteRule ^docs/stage-personal/?$ /faq/#stage-personal [R=301,NE,L]
+RewriteRule ^docs/stage-daten-management/?$ /faq/#stage-daten-management [R=301,NE,L]
+RewriteRule ^docs/muss-ich-mich-langfristig-binden/?$ /faq/#muss-ich-mich-langfristig-binden [R=301,NE,L]
+RewriteRule ^docs/kann-ich-bereits-genutzte-systeme-wie-z-b-meine-mail-accounts-in-stage-integrieren/?$ /faq/#kann-ich-bereits-genutzte-systeme-wie-z-b-meine-mail-accounts-in-stage-integrieren [R=301,NE,L]
+RewriteRule ^docs/speicher-und-daten-volumen/?$ /faq/#speicher-und-daten-volumen [R=301,NE,L]
+RewriteRule ^docs/benoetige-ich-zusaetzliche-hardware-zur-nutzung-von-stage/?$ /faq/#benoetige-ich-zusaetzliche-hardware-zur-nutzung-von-stage [R=301,NE,L]
+RewriteRule ^docs/muss-ich-software-installieren-um-mit-stage-arbeiten-zu-koennen/?$ /faq/#muss-ich-software-installieren-um-mit-stage-arbeiten-zu-koennen [R=301,NE,L]
+RewriteRule ^docs/android-ios/?$ /faq/#android-ios [R=301,NE,L]
+RewriteRule ^docs/welcher-browser-ist-fuer-stage-am-besten-geeignet/?$ /faq/#welcher-browser-ist-fuer-stage-am-besten-geeignet [R=301,NE,L]
+RewriteRule ^docs/sind-meine-daten-immer-erreichbar/?$ /faq/#sind-meine-daten-immer-erreichbar [R=301,NE,L]
+RewriteRule ^docs/sind-meine-daten-offline-verfuegbar/?$ /faq/#sind-meine-daten-offline-verfuegbar [R=301,NE,L]
+RewriteRule ^docs/kann-das-ci-meiner-firma-integriert-werden/?$ /faq/#kann-das-ci-meiner-firma-integriert-werden [R=301,NE,L]
+RewriteRule ^docs/kann-ich-meine-eigene-url-domain-bekommen/?$ /faq/#kann-ich-meine-eigene-url-domain-bekommen [R=301,NE,L]
+RewriteRule ^docs/kann-ich-auch-mehrere-firmen-ueber-stage-koordinieren/?$ /faq/#kann-ich-auch-mehrere-firmen-ueber-stage-koordinieren [R=301,NE,L]
+RewriteRule ^docs/kann-ich-mitarbeitende-anlegen/?$ /faq/#kann-ich-mitarbeitende-anlegen [R=301,NE,L]
+RewriteRule ^docs/gibt-es-hilfe-beim-einrichten-von-stage/?$ /faq/#gibt-es-hilfe-beim-einrichten-von-stage [R=301,NE,L]
+RewriteRule ^docs/was-fuer-module-gibt-es/?$ /faq/#was-fuer-module-gibt-es [R=301,NE,L]
+RewriteRule ^docs/was-ist-space/?$ /faq/#was-ist-space [R=301,NE,L]
+RewriteRule ^docs/was-ist-space-konkreter/?$ /faq/#was-ist-space-konkreter [R=301,NE,L]
+RewriteRule ^docs/shop-warenwirtschaft/?$ /faq/#shop-warenwirtschaft [R=301,NE,L]
+RewriteRule ^docs/zusammenarbeit-kontakte-kalender-mail/?$ /faq/#zusammenarbeit-kontakte-kalender-mail [R=301,NE,L]
+RewriteRule ^docs/beinhaltet-stage-office-anwendungen/?$ /faq/#beinhaltet-stage-office-anwendungen [R=301,NE,L]
+RewriteRule ^docs/gibt-es-messenger-dienste/?$ /faq/#gibt-es-messenger-dienste [R=301,NE,L]
+RewriteRule ^docs/gibt-es-media-tools/?$ /faq/#gibt-es-media-tools [R=301,NE,L]
+RewriteRule ^docs/gibt-es-moeglichkeiten-zum-gps-tracking/?$ /faq/#gibt-es-moeglichkeiten-zum-gps-tracking [R=301,NE,L]
+RewriteRule ^docs/help-fuer-optimalen-service/?$ /faq/#help-fuer-optimalen-service [R=301,NE,L]
+RewriteRule ^docs/entspricht-stage-der-dsgvo/?$ /faq/#entspricht-stage-der-dsgvo [R=301,NE,L]
+RewriteRule ^docs/wie-ist-der-zugang-zur-stage-gesichert/?$ /faq/#wie-ist-der-zugang-zur-stage-gesichert [R=301,NE,L]
+RewriteRule ^docs/wer-hat-zugriff-auf-meine-daten/?$ /faq/#wer-hat-zugriff-auf-meine-daten [R=301,NE,L]
+RewriteRule ^docs/wo-werden-meine-daten-gehostet/?$ /faq/#wo-werden-meine-daten-gehostet [R=301,NE,L]
+RewriteRule ^docs/was-passiert-mit-meinen-daten/?$ /faq/#was-passiert-mit-meinen-daten [R=301,NE,L]
+RewriteRule ^docs/gibt-es-ein-backup-oder-snapshot-meiner-daten/?$ /faq/#gibt-es-ein-backup-oder-snapshot-meiner-daten [R=301,NE,L]
+RewriteRule ^docs/?$ /faq/ [R=301,L]
+RewriteRule ^docs-category/ /faq/ [R=301,L]
+
+# WordPress-Reste nicht mehr ausliefern
+RewriteRule ^(wp-admin|wp-includes|wp-content/plugins|wp-login\.php|xmlrpc\.php) - [R=410,L]
+</IfModule>
+
+# Zugangsdaten und versteckte Dateien schützen
+<FilesMatch "^(formular-config\.php|\..*)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), camera=(), microphone=(self)"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# Caching: Bilder, CSS, JS länger, HTML kurz
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml
+</IfModule>

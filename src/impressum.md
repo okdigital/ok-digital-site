@@ -39,7 +39,7 @@ Texte, Grafiken, Fotos, Logos, Software und Quellcode auf dieser Website sind ur
 
 ## Produktnamen und Software
 
-Die Bezeichnungen [stage], [space], [ok-lager], [ok-bits], [ok-time], [ok-table], [micr|ok], [slid|ok], [mem|ok], [jump|ok], tongen, [ok-sampler] und Herzensspiele sowie die dazugehörige Software, ihr Quellcode, ihre Gestaltung und Dokumentation sind Eigentum der ok-digital UG (haftungsbeschränkt). Ohne unsere ausdrückliche Zustimmung dürfen sie nicht verwendet, kopiert, verändert, zurückentwickelt oder weitergegeben werden. Die Nutzung unserer Software richtet sich nach den jeweiligen Lizenzbedingungen.
+Die Bezeichnungen [stage], [space], [ok-lager], [ok-bits], [ok-time], [ok-table], [micr|ok], [slid|ok], [mem|ok], tongen, [ok-sampler] und Herzensspiele sowie die dazugehörige Software, ihr Quellcode, ihre Gestaltung und Dokumentation sind Eigentum der ok-digital UG (haftungsbeschränkt). Ohne unsere ausdrückliche Zustimmung dürfen sie nicht verwendet, kopiert, verändert, zurückentwickelt oder weitergegeben werden. Die Nutzung unserer Software richtet sich nach den jeweiligen Lizenzbedingungen.
 
 ## Widerspruch gegen Werbe-E-Mails
 
