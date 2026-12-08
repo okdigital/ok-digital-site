@@ -1,0 +1,30 @@
+// © ok-digital UG (haftungsbeschränkt) – Website ok-digital.net
+// Eleventy-Konfiguration
+
+export default function (eleventyConfig) {
+  // Statische Dateien 1:1 übernehmen
+  eleventyConfig.addPassthroughCopy("src/assets");
+  eleventyConfig.addPassthroughCopy({ "src/static": "/" }); // z. B. .htaccess, robots.txt
+
+  // Aktuelles Jahr, z. B. für den Copyright-Hinweis
+  eleventyConfig.addShortcode("year", () => String(new Date().getFullYear()));
+
+  // Prüft, ob ein Menüpunkt zur aktuellen Seite gehört
+  eleventyConfig.addFilter("isActive", (href, pageUrl) => {
+    if (!href || !pageUrl) return false;
+    if (href === "/") return pageUrl === "/";
+    return pageUrl.startsWith(href);
+  });
+
+  return {
+    dir: {
+      input: "src",
+      includes: "_includes",
+      data: "_data",
+      output: "_site",
+    },
+    htmlTemplateEngine: "njk",
+    markdownTemplateEngine: "njk",
+    templateFormats: ["njk", "md", "html"],
+  };
+}

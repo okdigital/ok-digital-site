@@ -1,0 +1,109 @@
+---
+layout: layouts/base.njk
+title: Bausteine
+permalink: /styleguide/
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{#- Interne Übersicht aller Bausteine – nicht verlinkt, nicht in Suchmaschinen -#}
+<section class="hero">
+  <div class="hero__inner stack stack--md">
+    <nav class="breadcrumb" aria-label="Brotkrumen"><a href="/">Start</a> › Bausteine</nav>
+    <h1>Bausteine</h1>
+    <p class="hero__lead">Alle Elemente des neuen Designs an einem Ort.</p>
+    <div class="row">
+      <a class="btn btn--primary" href="#karten">Primär</a>
+      <a class="btn btn--ghost-light" href="#formular">Sekundär auf dunkel</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="karten">
+  <div class="container stack">
+    <div class="section-head">
+      <p class="kicker">Karten</p>
+      <h2>Karten und Chips</h2>
+      <p class="lead">Die abgerundete Ecke oben rechts ist das Markenzeichen.</p>
+    </div>
+    <div class="grid" style="--min: 300px">
+      <article class="card">
+        <span class="chip chip--accent">30 Tage kostenlos testen</span>
+        <h3>Produktkarte</h3>
+        <p class="card__text">Text der Karte mit genug Kontrast und angenehmer Zeilenlänge.</p>
+        <a class="more" href="#">Mehr erfahren</a>
+      </article>
+      <article class="card">
+        <span class="chip">Bald mehr</span>
+        <h3>Bald-mehr-Karte</h3>
+        <p class="card__text">Für Produkte ohne eigene Seite.</p>
+        <a class="more" href="/kontakt/">Frag uns</a>
+      </article>
+      <article class="card card--dark">
+        <span class="chip chip--info">Hervorgehoben</span>
+        <h3>Dunkle Karte</h3>
+        <p class="card__text">Für Preise oder besondere Angebote.</p>
+        <a class="btn btn--primary" href="#">Aktion</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band--navy">
+  <div class="container stack">
+    <div class="section-head">
+      <p class="kicker">Galerie</p>
+      <h2>Seitlich scrollen</h2>
+    </div>
+    <div class="stack stack--md" data-gallery>
+      <div class="gallery__controls">
+        <button class="gallery__btn" type="button" data-gallery-prev aria-label="Zurück">‹</button>
+        <button class="gallery__btn gallery__btn--next" type="button" data-gallery-next aria-label="Weiter">›</button>
+      </div>
+      <div class="gallery__track" tabindex="0" role="region" aria-label="Beispiel-Galerie">
+        <a class="tile tile--orange" href="#"><span class="small">Microgames</span><strong>Über [micr|ok]</strong></a>
+        <a class="tile tile--orange-light" href="#"><span class="small">Schiebepuzzle</span><strong>[slid|ok]</strong></a>
+        <a class="tile tile--slate" href="#"><span>Memory</span><strong>[mem|ok]</strong></a>
+        <a class="tile tile--petrol" href="#"><span>Jump-and-Run</span><strong>[jump|ok]</strong></a>
+        <a class="tile tile--coral" href="#"><span>Bald mehr</span><strong>Herzensspiele</strong></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--sand">
+  <div class="container split split--top">
+    <div class="stack stack--md">
+      <h2>Akkordeon und Preise</h2>
+      <details class="accordion" open>
+        <summary>Technische Umsetzung</summary>
+        <div class="accordion__body"><ul><li>Software zur Interaktionssteuerung</li><li>Webseiten und Hosting</li></ul></div>
+      </details>
+      <details class="accordion">
+        <summary>Erfahrung aus Live &amp; Events</summary>
+        <div class="accordion__body"><p>Text im Akkordeon.</p></div>
+      </details>
+      <ul class="checklist"><li>Checkliste mit Haken</li><li>Zweiter Punkt</li></ul>
+    </div>
+    <dl class="price-list">
+      <div class="price-list__row"><dt>Hosting</dt><dd>3 € / Monat pro Lizenz</dd><span class="price-list__note">Zahlung im Voraus</span></div>
+      <div class="price-list__row"><dt>Grafische Bearbeitung</dt><dd>80 € / Stunde</dd></div>
+      <div class="price-list__row"><dt>Weitere Programmierung</dt><dd>85 € / Stunde</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="formular">
+  <div class="container stack">
+    <h2>Formular</h2>
+    <form class="form maxw-prose" action="#" method="post">
+      <div class="form__row">
+        <label class="field">Name *<input type="text" name="name" required autocomplete="name"></label>
+        <label class="field">E-Mail *<input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <label class="field">Deine Nachricht *<textarea name="nachricht" required></textarea></label>
+      <label class="check"><input type="checkbox" required>Ich bin mit der Datenschutzerklärung einverstanden. *</label>
+      <div class="hp-field" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn--primary" type="submit" style="align-self: flex-start">Senden</button>
+    </form>
+  </div>
+</section>

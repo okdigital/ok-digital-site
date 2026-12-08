@@ -1,0 +1,6 @@
+[
+  { "label": "Produkte", "href": "/#produkte" },
+  { "label": "Hosting", "href": "/hosting/" },
+  { "label": "Leistungen", "href": "/#leistungen" },
+  { "label": "[micr|ok]", "href": "/microk/" }
+]
