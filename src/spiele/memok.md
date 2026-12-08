@@ -19,5 +19,5 @@ lizenz_label: Lizenz, einmalig je Spiel
 lizenz: "75–200 €"
 lizenz_hinweis: Je nach Anzahl der Motive. Motive werden gemäß Datenblatt geliefert, ohne weitere Bearbeitung.
 hosting: "3 € / Monat pro Lizenz"
-footerProducts: "[micr|ok] und [mem|ok]"
+footerProducts: "[micr|ok], [mem|ok]"
 ---

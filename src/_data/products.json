@@ -39,10 +39,11 @@
   },
   {
     "name": "[ok-time]",
-    "chip": "Bald mehr",
-    "text": "Die Details folgen in Kürze – wenn du jetzt schon neugierig bist, sprich uns einfach an.",
-    "link": "/kontakt/",
-    "linkText": "Frag uns"
+    "chip": "Demo anfragen",
+    "text": "Zeiterfassung, die mitarbeitet: Einstempeln per PIN, Schichtplanung, Freigabe durch Auftraggeber, Auslagen und Reports – gebaut für Schichtbetrieb, wechselnde Einsatzorte und viele Aushilfen.",
+    "link": "/ok-time/",
+    "linkText": "Zu [ok-time]",
+    "chipStyle": "accent"
   },
   {
     "name": "[ok-table]",

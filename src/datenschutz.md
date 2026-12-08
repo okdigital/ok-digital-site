@@ -19,7 +19,7 @@ intro: "Stand: 8. Dezember 2026"
 <li><a href="#jitsi">Videokonferenzen (Jitsi)</a></li>
 <li><a href="#nextcloud">Cloud-Speicher (Nextcloud)</a></li>
 <li><a href="#rustdesk">Fernwartung (RustDesk)</a></li>
-<li><a href="#stage">[stage] und [ok-bits] – Hosting im Kundenauftrag</a></li>
+<li><a href="#stage">[stage], [ok-bits] und [ok-time] – Hosting im Kundenauftrag</a></li>
 <li><a href="#rechte">Deine Rechte</a></li>
 </ol>
 </nav>
@@ -209,13 +209,15 @@ Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Support im Rahmen eines Vertrags) b
 
 <p class="to-top"><a href="#inhalt">Zum Inhaltsverzeichnis</a></p>
 
-<h2 id="stage">11. [stage] und [ok-bits] – Hosting im Auftrag unserer Kunden</h2>
+<h2 id="stage">11. [stage], [ok-bits] und [ok-time] – Hosting im Auftrag unserer Kunden</h2>
 
 Mit [stage] stellen wir Unternehmen eigene Server mit Diensten wie Nextcloud, Jitsi oder individuell programmierten Anwendungen zur Verfügung (gehostet bei Hetzner, Abschnitt 2). Für die Daten, die Nutzerinnen und Nutzer in einer [stage]-Umgebung verarbeiten, ist der jeweilige Kunde Verantwortlicher im Sinne der DSGVO; wir handeln dabei als Auftragsverarbeiter nach Art. 28 DSGVO auf Grundlage eines Vertrags mit dem Kunden. Informationen zum Datenschutz erhältst du daher vom Betreiber der jeweiligen Umgebung.
 
 Dasselbe gilt für [ok-bits], wenn wir die Installation für einen Kunden betreiben. Läuft [ok-bits] auf einem eigenen Server des Kunden, verarbeiten wir dort keine Daten.
 
-Als eigener Verantwortlicher verarbeiten wir nur die Vertragsdaten unserer [stage]- und [ok-bits]-Kunden (Ansprechpartner, Kontakt- und Rechnungsdaten) zur Vertragsdurchführung (Art. 6 Abs. 1 lit. b und c DSGVO).
+Auch bei der Zeiterfassung [ok-time] erhält jeder Kunde eine eigene Instanz, die wir für ihn betreiben. Für die darin verarbeiteten Daten seiner Mitarbeitenden (z. B. Arbeitszeiten, Schichten, Auslagen, Personalfragebogen) ist der jeweilige Kunde Verantwortlicher; wir handeln als Auftragsverarbeiter nach Art. 28 DSGVO.
+
+Als eigener Verantwortlicher verarbeiten wir nur die Vertragsdaten unserer [stage]-, [ok-bits]- und [ok-time]-Kunden (Ansprechpartner, Kontakt- und Rechnungsdaten) zur Vertragsdurchführung (Art. 6 Abs. 1 lit. b und c DSGVO).
 
 <p class="to-top"><a href="#inhalt">Zum Inhaltsverzeichnis</a></p>
 

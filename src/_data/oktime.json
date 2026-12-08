@@ -1,0 +1,66 @@
+{
+  "demoUrl": "/kontakt/?betreff=Demo%20ok-time",
+  "features": [
+    {
+      "title": "Stempeln per PIN",
+      "items": [
+        "Ein PinPad auf Tablet oder Terminal: Mitarbeitende stempeln mit ihrer persönlichen PIN, ganz ohne Login",
+        "Beim Einstempeln wird der Einsatzort bzw. das Projekt oder der Kunde verpflichtend ausgewählt",
+        "Eine Live-Übersicht zeigt, wer gerade im Einsatz ist",
+        "Raucherpausen werden per Knopfdruck erfasst",
+        "Ohne Internet wird weiter erfasst und später automatisch synchronisiert",
+        "Ein automatischer Logout schützt geteilte Geräte"
+      ]
+    },
+    {
+      "title": "Schichten & Pausen",
+      "items": [
+        "Schichten anlegen und jeder Schicht eine Jobrolle zuordnen",
+        "Schichtplanung, in die sich Mitarbeitende selbst eintragen können",
+        "Gesetzliche Pausen werden nach § 4 ArbZG automatisch abgezogen",
+        "Pausen lassen sich nachträglich korrigieren"
+      ]
+    },
+    {
+      "title": "Self-Service für Mitarbeitende",
+      "items": [
+        "„Meine Schichten“: Jede und jeder sieht die eigenen Zeiten nach Eingabe der PIN",
+        "Gegen eine Schicht lässt sich direkt Einspruch einlegen",
+        "Nachrichten kommen per Push-Benachrichtigung und E-Mail",
+        "Die Registrierung mit Personalfragebogen läuft digital, für Festangestellte, Minijobber und Fremdpersonal"
+      ]
+    },
+    {
+      "title": "Freigabe & Abrechnung",
+      "items": [
+        "Auftraggeber geben Schichten selbst frei und sehen dabei nur die eigenen Einsätze",
+        "Stundenlöhne werden je Jobrolle hinterlegt",
+        "Auslagen für Fahrtkosten, Verpflegung oder Material werden getrennt vom Lohn ausgewiesen",
+        "Reports lassen sich als PDF und CSV exportieren und nach Firma und Bereich filtern"
+      ]
+    },
+    {
+      "title": "Verwaltung & Rechte",
+      "items": [
+        "Rollen und Rechte sind fein abgestuft, für Administration, HR, Auftraggeber, Festangestellte und Fremdpersonal",
+        "Die Mitarbeitersuche findet jeden Namen sofort",
+        "Mitarbeitende werden Bereichen und Auftraggebern zugeordnet",
+        "Die Oberfläche ist komplett auf Deutsch, und ok-time lässt sich als App auf Smartphone und Tablet installieren"
+      ]
+    }
+  ],
+  "audience": [
+    "Personaldienstleister und Zeitarbeit",
+    "Gastronomie, Catering und Events",
+    "Betriebe mit vielen Aushilfen, Minijobbern und Fremdpersonal",
+    "Unternehmen mit mehreren Standorten oder Einsätzen bei Kunden"
+  ],
+  "benefits": [
+    { "title": "Keine Stundenzettel mehr", "text": "Zeiten werden direkt am Einsatzort erfasst." },
+    { "title": "Pausen nach Gesetz", "text": "ok-time zieht sie automatisch nach Arbeitszeitgesetz ab." },
+    { "title": "Lohn und Auslagen getrennt", "text": "Deine Lohnbuchhaltung bekommt sauber vorbereitete Daten." },
+    { "title": "Freigabe ohne Umwege", "text": "Deine Auftraggeber bestätigen Schichten selbst." },
+    { "title": "Deine eigene Instanz", "text": "Deine Daten liegen getrennt von denen anderer Kunden." },
+    { "title": "Ein Ansprechpartner", "text": "ok-digital entwickelt, betreibt und betreut das System." }
+  ]
+}

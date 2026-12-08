@@ -38,5 +38,9 @@
     const ts = document.createElement("input");
     ts.type = "hidden"; ts.name = "ts"; ts.value = String(Date.now());
     form.append(ts);
+    // Betreff aus der Adresse übernehmen, z. B. /kontakt/?betreff=Demo%20ok-time
+    const betreff = new URLSearchParams(location.search).get("betreff");
+    const feld = form.querySelector('[name="betreff"], [name="thema"]');
+    if (betreff && feld && !feld.value) feld.value = betreff.slice(0, 120);
   });
 })();

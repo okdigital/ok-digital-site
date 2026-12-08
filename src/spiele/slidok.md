@@ -19,5 +19,5 @@ lizenz_label: Lizenz, einmalig pro Motiv
 lizenz: "10 €"
 lizenz_hinweis: Motiv wird gemäß Datenblatt geliefert, ohne weitere Bearbeitung.
 hosting: "3 € / Monat pro Lizenz"
-footerProducts: "[micr|ok] und [slid|ok]"
+footerProducts: "[micr|ok], [slid|ok]"
 ---

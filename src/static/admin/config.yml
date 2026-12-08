@@ -227,6 +227,21 @@ collections:
             widget: list
             fields: [{ name: name, label: Name }, { name: price, label: Preis }, { name: text, label: Text, widget: text }]
 
+      - name: oktime
+        label: "[ok-time] Funktionen & Vorteile"
+        file: src/_data/oktime.json
+        fields:
+          - { name: demoUrl, label: "Link „Demo anfragen“" }
+          - name: features
+            label: Funktionsblöcke
+            widget: list
+            fields: [{ name: title, label: Titel }, { name: items, label: Punkte, widget: list }]
+          - { name: audience, label: "Für wen?", widget: list }
+          - name: benefits
+            label: Vorteile
+            widget: list
+            fields: [{ name: title, label: Titel }, { name: text, label: Text }]
+
       - name: tongen
         label: tongen
         file: src/_data/tongen.json
