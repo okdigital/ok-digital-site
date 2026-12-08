@@ -12,10 +12,10 @@
   "comingSoon": [
     {
       "name": "Herzensspiele",
-      "art": "Bald mehr",
-      "text": "Hier tut sich gerade was. Neugierig? Frag uns einfach.",
-      "href": "/kontakt/",
-      "linkText": "Frag uns",
+      "art": "Spielesammlung",
+      "text": "Spiele für dich und deine Liebsten: Send Hearts, Domino, Pfeilwerk, Leitwerk und Gleisweichen – allein oder zu mehreren im WLAN, auch offline.",
+      "href": "https://herzensspiele.ok-digital.net/",
+      "linkText": "Jetzt spielen",
       "tile": "coral",
       "icon": "heart"
     }
