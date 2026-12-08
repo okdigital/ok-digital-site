@@ -1,0 +1,114 @@
+---
+layout: layouts/base.njk
+title: tongen – Atemübungen mit Ton und Bild
+description: tongen – deine Atemübungen mit Ton und Bild. Box-Atmung, 4-7-8 und eigene Übungen mit dem tongen-Editor erstellen, teilen und übernehmen. Als PWA, auch offline.
+permalink: /tongen/
+footerProducts: tongen
+orderApp: "#"
+orderEditor: "#"
+features:
+  - ["Kurve statt Knopfdruck", "Tonhöhe und Lautstärke folgen einem Verlauf über die Zeit – mit Text- oder Emoji-Markierungen und Countdown an jedem Punkt."]
+  - ["Anpassen beim Abspielen", "Sitzungsdauer, Tempo, Hintergrund und Punktfarbe änderst du direkt in der laufenden Übung – mit einem Fingertipp."]
+  - ["Gehirnwellen-Schicht", "Binaurale Schwebung und ruhige Klangsphären als eigene Klangebene unter der Übung. Am besten mit Kopfhörern."]
+  - ["Eigenes Hintergrundbild", "Fotos hochladen, mehrfach wechseln – plus die Blume des Lebens als animierte Extra-Ebene."]
+  - ["Teilen & übernehmen", "Eine tongen mit allen Einstellungen als Datei verschicken – andere importieren sie mit einem Tipp und atmen mit."]
+  - ["Einmal installiert, immer dabei", "Als PWA direkt vom Homescreen startbar und auch offline nutzbar."]
+sets:
+  - [3, "Atemübungen", "4-7-8, Box-Atmung, ruhige Einsteiger-Übung"]
+  - [7, "Chakren-Atmung", "Solfeggio-Frequenzen, Punkt auf Höhe des jeweiligen Chakras"]
+  - [7, "Crossfit-Training", "40/20-Intervalle für einzelne Körperregionen"]
+  - [5, "Leistungsatmung", "Box Breathing, Wim Hof & mehr für Extremsituationen"]
+  - [6, "Gehirnwellen & Klangsphären", "Binaurale Schwebung von Delta bis Beta, Kopfhörer empfohlen"]
+  - [6, "Tiefe Klangsphären", "Sehr tiefe Klangteppiche – Erdung, Ozean, Höhle, Nachtflug"]
+  - [1, "Meditation", "Eine lange, ruhige Übung zum Entspannen"]
+  - [2, "Sport & Aktivität", "Intervall-Timer und Glocke für Aktivitätswechsel"]
+  - [3, "Verspielt", "Abwechslungsreiche Klang- und Bewegungsmuster"]
+---
+<section class="hero">
+  <div class="hero__inner split">
+    <div class="stack stack--md">
+      <p class="kicker">Atemübungen erstellen. Teilen. Übernehmen.</p>
+      <h1>tongen</h1>
+      <p class="hero__lead">Deine Atemübungen mit Ton und Bild.</p>
+      <p class="hero__text">Atme nach bekannten Techniken wie Box-Atmung oder 4-7-8, übernimm die Übung deines Trainers, Lehrers oder Vorbilds – oder erstelle mit dem tongen-Editor deine eigene und teile sie.</p>
+      <div class="row">
+        <a class="btn btn--primary" href="#preise">Jetzt als PWA installieren</a>
+        <a class="btn btn--ghost-light" href="#editor">Der tongen-Editor</a>
+      </div>
+    </div>
+    <img src="/assets/img/tongen-app.jpg" alt="Startbildschirm der tongen-App mit den Kategorien" width="390" height="844" style="max-width: 300px; justify-self: center; border-radius: 36px; border: 8px solid var(--night); background: var(--slate)">
+  </div>
+</section>
+
+<section class="band">
+  <div class="container stack">
+    <div class="section-head"><p class="kicker">Funktionen</p><h2>Alles, was eine tongen ausmacht</h2></div>
+    <div class="grid grid--fit">
+      {%- for f in features %}
+      <article class="card"><h3>{{ f[0] }}</h3><p class="card__text">{{ f[1] }}</p></article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band band--sand" id="editor">
+  <div class="container split split--top">
+    <div class="section-head">
+      <p class="kicker">Zusatz · tongen-Editor</p>
+      <h2>Deine eigenen tongens – gestaltet am Computer</h2>
+      <p class="lead">Mit dem tongen-Editor erschaffst du Übungen von Grund auf: Ton, Bild und Bewegung, Punkt für Punkt auf einer Zeitleiste. Eine Vorschau zeigt dir, wie alles später auf dem Smartphone aussieht.</p>
+    </div>
+    <div class="price-list stack stack--md" style="padding: 30px">
+      <ul class="checklist">
+        <li>Tonhöhe, Lautstärke und Position Punkt für Punkt über die Zeit gestalten</li>
+        <li>Akzent-Klänge wie Gong und Klangschale, eigene Aufnahmen und Hintergrundmusik</li>
+        <li>Hintergründe, eigene Bilder, Blume des Lebens und das Aussehen des Punkts</li>
+        <li>Gehirnwellen-Schicht mit Beat-Verlauf und eigenem Klang-Studio</li>
+        <li>Übungen in Sammlungen ordnen und zu Sequenzen verketten</li>
+        <li>Fertige tongens exportieren und in der App abspielen</li>
+      </ul>
+      <p class="small" style="border-top: 1px solid var(--mist); padding-top: 14px">Gebaut für Computer und Tablet im Querformat – auf dem Smartphone spielst du deine tongens ab und passt sie an. Der Editor ist ein Zusatzkauf und wird mit deinem Code in der App freigeschaltet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container stack">
+    <div class="section-head"><p class="kicker">Fertige Inhalte</p><h2>Schon jetzt mit dabei</h2><p class="lead">9 Vorlagen-Sets mit 40 Übungen – optional ladbar, danach frei anpassbar wie jede eigene tongen.</p></div>
+    <div class="grid grid--fit" style="--min: 240px; gap: 14px">
+      {%- for s in sets %}
+      <article class="card card--plain" style="padding: 20px; gap: 6px"><span class="kicker">{{ s[0] }} {% if s[0] == 1 %}Übung{% else %}Übungen{% endif %}</span><h3 style="font-size: 1.0625rem">{{ s[1] }}</h3><p class="card__text small">{{ s[2] }}</p></article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band band--navy">
+  <div class="container split split--top">
+    <div class="section-head">
+      <p class="kicker">Vision · noch nicht live</p>
+      <h2>Die tongen-Community</h2>
+      <p class="lead">Heute erschaffst du mit tongen schon deine eigenen Übungen. Unsere Vision geht weiter: Teile deine tongens mit anderen – und entdecke ihre.</p>
+    </div>
+    <ul class="checklist" style="color: var(--on-dark-soft)">
+      <li>Eigene tongens veröffentlichen und mit der Community teilen</li>
+      <li>Die Kreationen anderer entdecken, laden und ausprobieren</li>
+      <li>tongens tauschen – deine gegen ihre, ganz ohne Umwege</li>
+      <li>Gemeinsam wachsende Vorlagen-Sets zu jedem erdenklichen Thema</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band--sand" id="preise">
+  <div class="container split split--top">
+    <div class="section-head">
+      <p class="kicker">Was ist eigentlich eine PWA?</p>
+      <h2>tongen sichern</h2>
+      <p class="lead">Eine Progressive Web App verhält sich wie eine normale App – eigenes Icon auf dem Homescreen, Vollbild, funktioniert offline – ganz ohne App Store. Einmal installiert, ist tongen immer nur einen Fingertipp entfernt.</p>
+    </div>
+    <div class="grid grid--fit" style="--min: 240px">
+      <article class="card card--dark"><span class="kicker" style="color: var(--orange-light)">App</span><h3>tongen als PWA</h3><p class="card__text">Einmalig freigeschaltet, nutzbar auf bis zu 3 Geräten. Mit allen Vorlagen-Sets.</p><a class="btn btn--primary" href="{{ orderApp }}" style="align-self: flex-start">Zur Bestellung</a></article>
+      <article class="card"><span class="kicker">Zusatz</span><h3>tongen-Editor</h3><p class="card__text">Eigene tongens am Computer oder Tablet gestalten. Setzt tongen voraus – die Freischaltung erfolgt in der App. Nicht für Smartphones geeignet.</p><a class="btn btn--ghost" href="{{ orderEditor }}" style="align-self: flex-start">Editor bestellen</a></article>
+    </div>
+  </div>
+</section>

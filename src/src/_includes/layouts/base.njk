@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <meta name="author" content="{{ site.company }}">
+  <meta name="copyright" content="© {% year %} {{ site.company }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:locale" content="de_DE">
+  <link rel="icon" href="/assets/img/favicon.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<div class="page">
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+  {% if showNotice and site.notice.show %}{% include "partials/notice.njk" %}{% endif %}
+  {% include "partials/header.njk" %}
+  <main id="inhalt">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+</div>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+---
+layout: layouts/base.njk
+title: "[ok-bits] – Stammdaten, die zuhause bleiben"
+description: "[ok-bits] verwaltet Kunden, Projekte, Zugangsdaten und Dokumente auf deinem eigenen Server. 30 Tage kostenlos testen, danach ab 54 € im Jahr."
+permalink: /bits/
+footerProducts: "[ok-bits]"
+versions:
+  - { tag: Solo, name: bits Solo, sub: "Für Einzelunternehmer:innen & Freelancer", price: "54 €", items: ["1 Nutzer-Login", "Unbegrenzte Kunden & Projekte", "Freitext-, Listen- & Code-Felder", "HTML-Export einzelner Einträge", "Mobile Bedienung"] }
+  - { tag: Team, name: bits Team, sub: "Für Kleinbetriebe mit mehreren Zugängen", price: "89 €", highlight: true, items: ["Alles aus Solo", "Bis zu 5 Nutzer-Logins", "Rollen: Admin, Editor, Viewer", "Tab-genaue Berechtigungen", "Einträge zusammenführen & verknüpfen"] }
+  - { tag: Business, name: bits Business, sub: "Für Betriebe mit Belegen & Server-Verwaltung", price: "149 €", items: ["Alles aus Team", "Beleg-Assistent inklusive (OCR)", "Server-Tresor inklusive", "Tägliches Off-Site-Backup", "Bevorzugter Support"] }
+addons:
+  - { name: Beleg-Assistent, price: "+ 29 € / Jahr", text: "Belege fotografieren oder scannen – die Texterkennung per OCR erkennt Datum, IBAN oder PLZ direkt und legt einen Eintrag in bits an." }
+  - { name: Server-Tresor, price: "+ 19 € / Jahr", text: "Eigener Tab für Zugangsdaten, Passwörter und SSH-Zugänge – als Code-Feld mit Kopier-Button, nur für berechtigte Rollen sichtbar." }
+  - { name: Backup-Plus, price: "+ 15 € / Jahr", text: "Tägliches automatisches Backup deiner gesamten Datenbank in den Object Storage des Rechenzentrums, getrennt von deinem Server." }
+  - { name: Team-Paket, price: "+ 24 € / Jahr", text: "Fünf zusätzliche Nutzer-Logins mit eigenen Rollen – wenn dein Team über die Grundausstattung hinauswächst." }
+---
+<section class="hero">
+  <div class="hero__inner split">
+    <div class="stack stack--md">
+      <p class="kicker">Selbst gehostet · eigenes RZ</p>
+      <h1>[ok-bits]</h1>
+      <p class="hero__lead">Stammdaten, die zuhause bleiben.</p>
+      <p class="hero__text">[ok-bits] verwaltet Kunden, Projekte, Zugangsdaten und Dokumente auf deinem eigenen Server – genauso aufgeräumt wie die App, die du jeden Tag nutzt.</p>
+      <div class="row"><a class="btn btn--primary" href="#versionen">30 Tage kostenlos testen</a><span class="small" style="color: var(--on-dark-soft)">Danach ab 54 € / Jahr</span></div>
+    </div>
+    <div class="card" style="border: 0">
+      <h3>Auf deinem Server</h3>
+      <ul class="checklist">
+        <li>Gehostet im eigenen Rechenzentrum in Deutschland</li>
+        <li>Tägliches Backup per rclone</li>
+        <li>Eigene Domain, eigenes SSL-Zertifikat</li>
+        <li>Keine Nutzerzahl-Limits in der Datenbank</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container stack">
+    <div class="section-head">
+      <p class="kicker">Funktionen</p>
+      <h2>Eine Kartei für alles, was im Geschäft zusammenhält.</h2>
+      <p class="lead">Kein starres Formular – [ok-bits] passt sich an, wie deine Daten tatsächlich aussehen: frei, strukturiert, verschachtelt oder als Code zum Kopieren.</p>
+    </div>
+    <div class="grid grid--fit" style="--min: 250px">
+      <article class="card"><span class="kicker">Struktur</span><h3>Hierarchische Kunden &amp; Projekte</h3><p class="card__text">Einträge mit Eltern-Kind-Beziehung in der Seitenleiste – Projekte hängen sichtbar an ihrem Kunden.</p></article>
+      <article class="card"><span class="kicker">Felder</span><h3>Freitext, Listen &amp; Code-Felder</h3><p class="card__text">Mehrspaltige Listen für Tabellenwerte, dazu Code-Felder mit Kopier-Button für Zugangsdaten.</p></article>
+      <article class="card"><span class="kicker">Team</span><h3>Rollen für Admin, Editor, Viewer</h3><p class="card__text">Tab-genaue Berechtigungen – jede:r im Team sieht nur, was freigegeben ist.</p></article>
+      <article class="card"><span class="kicker">Übersicht</span><h3>Vollbild-Übersichten &amp; Export</h3><p class="card__text">Jeder Eintrag lässt sich als saubere HTML-Seite anzeigen oder herunterladen – ideal zum Weitergeben.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band band--sand" id="versionen">
+  <div class="container stack">
+    <div class="section-head">
+      <p class="kicker">Versionen</p>
+      <h2>Drei Ausbaustufen, ein gemeinsamer Kern.</h2>
+      <p class="lead">Jede Version startet mit 30 Tagen kostenlosem Test auf deinem eigenen Server – keine Kreditkarte nötig, keine automatische Abbuchung danach.</p>
+    </div>
+    <div class="grid grid--fit">
+      {%- for v in versions %}
+      <article class="card{% if v.highlight %} card--dark{% endif %}">
+        <span class="kicker"{% if v.highlight %} style="color: var(--orange-light)"{% endif %}>{{ v.tag }}</span>
+        <h3>{{ v.name }}</h3>
+        <p class="card__text" style="flex-grow: 0">{{ v.sub }}</p>
+        <p class="price"><span class="price__amount">{{ v.price }}</span><span>/ Jahr</span></p>
+        <ul class="checklist" style="flex-grow: 1">{% for i in v.items %}<li>{{ i }}</li>{% endfor %}</ul>
+        <a class="btn btn--primary" href="/kontakt/" style="align-self: flex-start">30 Tage testen</a>
+      </article>
+      {%- endfor %}
+    </div>
+    <p class="small">30 Tage kostenlos, danach jährliche Abrechnung, jederzeit zum Laufzeitende kündbar.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container stack">
+    <div class="section-head">
+      <p class="kicker">Add-ons</p>
+      <h2>Erweitere bits, wenn der Bedarf wächst.</h2>
+      <p class="lead">Jedes Add-on lässt sich einzeln zu Solo oder Team dazubuchen – in Business ist alles schon drin.</p>
+    </div>
+    <div class="grid grid--fit" style="--min: 250px">
+      {%- for a in addons %}
+      <article class="card"><h3>{{ a.name }}</h3><p class="card__text">{{ a.text }}</p><strong style="color: var(--navy)">{{ a.price }}</strong></article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band band--navy">
+  <div class="container stack">
+    <div class="section-head"><p class="kicker">Sicherheit &amp; Hosting</p><h2>Dein Server, deine Regeln.</h2></div>
+    <div class="steps">
+      <div class="step" style="border-top: 2px solid var(--orange); padding-top: 18px"><span class="kicker">01 – Standort</span><h3>RZ-Server in Deutschland</h3><p>bits läuft auf einer eigenen VM, die du oder wir für dich betreiben – keine Daten bei US-Cloud-Anbietern.</p></div>
+      <div class="step" style="border-top: 2px solid var(--orange); padding-top: 18px"><span class="kicker">02 – Verschlüsselung</span><h3>SSL über Apache &amp; Let's Encrypt</h3><p>Jede Installation bekommt ein eigenes, automatisch erneuertes Zertifikat für die eigene Subdomain.</p></div>
+      <div class="step" style="border-top: 2px solid var(--orange); padding-top: 18px"><span class="kicker">03 – Sicherung</span><h3>Tägliches Backup, ortsgetrennt</h3><p>Per rclone wandert die Datenbank jede Nacht in den Object Storage des Rechenzentrums – unabhängig vom Server selbst.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container stack center" style="max-width: 820px">
+    <h2>30 Tage. Auf deinem Server. Ohne Risiko.</h2>
+    <p class="lead">Wir richten bits gemeinsam mit dir ein – danach entscheidest du, ob es bleibt.</p>
+    <a class="btn btn--primary" href="/kontakt/">30 Tage kostenlos testen</a>
+    <p class="small">Alle Preise zzgl. der gesetzlichen Umsatzsteuer, sofern anwendbar.</p>
+  </div>
+</section>

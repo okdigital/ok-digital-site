@@ -21,4 +21,16 @@
     gallery.querySelector("[data-gallery-prev]")?.addEventListener("click", () => step(-1));
     gallery.querySelector("[data-gallery-next]")?.addEventListener("click", () => step(1));
   });
+  // Spielfenster: Unity-Spiel erst nach Klick laden
+  document.querySelectorAll("[data-game-src]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      frame.src = btn.dataset.gameSrc;
+      frame.title = (btn.dataset.gameTitle || "Spiel") + " – Spiel";
+      frame.allow = "fullscreen; autoplay";
+      frame.loading = "eager";
+      btn.replaceWith(frame);
+      frame.focus();
+    });
+  });
 })();

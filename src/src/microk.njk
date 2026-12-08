@@ -1,0 +1,77 @@
+---
+layout: layouts/base.njk
+title: "[micr|ok] – Microgames für dein Marketing"
+description: "[micr|ok] – Microgames für Marketing und Kommunikation: Schiebepuzzle, Memory und Jump-and-Run in deiner CI, ohne Abo buchbar."
+permalink: /microk/
+footerProducts: "[micr|ok], [slid|ok], [mem|ok] und [jump|ok]"
+---
+{% from "macros/icons.njk" import icon, gameTile %}
+<section class="hero">
+  <div class="hero__inner split">
+    <div class="stack stack--md">
+      <p class="kicker">Microgames | Gamification</p>
+      <h1>[micr|ok]</h1>
+      <p class="hero__lead">Entdecke eine neue Dimension des Marketings: unsere Microgames.</p>
+      <p class="hero__text">Digitale Spiele machen nicht nur kurz Spaß – sie sind eine echte Chance, spielerisch mit Kund:innen, Partnern und Freunden in Kontakt zu kommen und Inhalte leichter zu verankern. Du bestimmst Bilder, Texte und Sounds: Firmenlogo, Produktinfos, pointierte Sprüche oder markante Töne.</p>
+      <div class="row">
+        <a class="btn btn--primary" href="#spiele">Spiele ansehen</a>
+        <a class="btn btn--ghost-light" href="/kontakt/">Lass uns schnacken</a>
+      </div>
+    </div>
+    {% set name = "[micr|ok]" %}{% set app = "/apps/microk_how_iframe" %}{% set ratio = "381 / 550" %}{% set portrait = true %}
+    {% include "partials/game-frame.njk" %}
+  </div>
+</section>
+
+<section class="band" id="spiele">
+  <div class="container stack">
+    <div class="section-head">
+      <h2>Für jedes Thema die passende Spielmechanik</h2>
+      <p class="lead">Alle Spiele basieren auf bekannten Mechaniken – so verstehen deine Spieler:innen sofort, worum es geht, und deine Infos kommen schnell an. Von leicht bis anspruchsvoll, die Level passen wir flexibel an.</p>
+    </div>
+    <div class="grid grid--fit" style="--min: 250px">
+      {%- for s in collections.spiel | sort(false, false, "data.order") %}
+      {{ gameTile({ name: s.data.name, art: s.data.art, text: s.data.kurz, href: s.url, linkText: "Zu " + s.data.name, tile: s.data.tile, icon: s.data.icon }) }}
+      {%- endfor %}
+      {%- for t in microk.comingSoon %}{{ gameTile(t) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band band--sand">
+  <div class="container split split--top">
+    <div class="stack stack--md">
+      <h2>Gamification ist intern wie extern ein Top-Marketing-Tool</h2>
+      <p class="lead">Präsentiere gezielt Neuigkeiten, exklusive Angebote oder Einladungen – oder erhöhe einfach die Verweildauer auf deiner Website. Und manchmal überraschst du deine Zielgruppe zwischendurch einfach mit einem herzlichen Gruß, der in Erinnerung bleibt.</p>
+      <p class="lead" style="color: var(--navy); font-weight: bold">Bei uns ohne Abo – temporär nach Bedarf und mit Service buchbar.</p>
+    </div>
+    <ul class="checklist" style="gap: 12px">
+      {%- for f in ["Auflockerung von Präsentationen", "Gamification mit Timer und Rangliste", "Integration deiner Firmen-CI", "Nahtlose Anbindung an deine Dienste per API", "Spiele einfach überall teilen und einbetten"] %}
+      <li style="background: var(--white); border-radius: var(--radius-md); padding: 18px 22px">{{ f }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container grid grid--fit">
+    <article class="card"><h3>Gamifizierung</h3><p class="card__text">Interaktive Spielelemente, eigene Grafiken und anpassbare Hintergründe gewinnen die Aufmerksamkeit deiner Kund:innen – lebendig statt statisch.</p></article>
+    <article class="card"><h3>Integration</h3><p class="card__text">Verknüpfe [micr|ok] mit deinen Kampagnen, saisonalen Aktionen oder aktuellen Angeboten. Schnell angepasst – ideal für zeitlich begrenzte Aktionen.</p></article>
+    <article class="card"><h3>E-motion</h3><p class="card__text">Bewege Menschen mit deiner Botschaft: starke Bilder, treffende Worte – humorvoll, informativ oder inspirierend. Deine Message steht im Mittelpunkt.</p></article>
+  </div>
+</section>
+
+<section class="band band--navy">
+  <div class="container split split--top">
+    <div class="stack stack--md">
+      <h2>Kosten im Überblick</h2>
+      <p class="lead">Für jedes Spiel zahlst du einmalig eine Lizenz – die genauen Preise stehen auf der jeweiligen Spielseite. Die Lizenz gilt für eine Datenübergabe gemäß Datenblatt, ohne weitere Bearbeitung.</p>
+      <p class="lead">Läuft als WebGL-Anwendung auf allen Systemen – online, lokal mit mitgeliefertem Webserver oder sogar als Werbegeschenk auf dem USB-Stick. Hilfe gibt's über unseren <a href="/minute-service/" style="color: var(--orange-light)">[minute|service]</a>.</p>
+    </div>
+    <dl class="price-list" style="background: var(--petrol)">
+      {%- for c in microk.costs %}
+      <div class="price-list__row" style="border-color: var(--slate)"><dt style="color: var(--white)">{{ c.label }}</dt><dd style="color: var(--white)">{{ c.value }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </div>
+</section>

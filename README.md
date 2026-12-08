@@ -27,7 +27,11 @@ src/
 │  ├─ css/style.css    gesamtes Design (Farben, Karten, Buttons, Formulare …)
 │  ├─ js/main.js       Hinweisleiste schließen, Galerie blättern
 │  └─ img/             Logo (weiß für dunkle Flächen, schwarz für helle)
-├─ index.njk           Startseite (Platzhalter bis Phase 2)
+├─ spiele/            ein Spiel = eine .md-Datei (Texte, Preise, Spiel-Adresse)
+├─ index.njk           Startseite
+├─ microk.njk          [micr|ok]-Übersicht
+├─ hosting.njk, tongen.njk, ok-sampler.njk, bits.njk
+├─ kontakt.njk, minute-service.njk
 └─ styleguide.njk      alle Bausteine auf einer Seite (/styleguide/, nicht indexiert)
 ```
 
@@ -36,6 +40,10 @@ src/
 - **Menüpunkt ändern:** `src/_data/menu.json`
 - **Hinweisleiste (z. B. „Neu: tongen“) ändern oder ausblenden:** `src/_data/site.json` → `notice`
 - **Farben anpassen:** oben in `src/assets/css/style.css` unter „Tokens“
+- **Produktkarten der Startseite:** `src/_data/products.json`
+- **Neues Spiel:** Kopie von `src/spiele/memok.md` anlegen, Felder anpassen – erscheint automatisch auf Startseite, Übersicht und unter „Weitere Microgames“
+- **„Bald mehr“-Spiele (z. B. Herzensspiele) und Kosten der Übersicht:** `src/_data/microk.json`
+- **Bestell- und Download-Links:** oben in `tongen.njk` (`orderApp`, `orderEditor`) und `ok-sampler.njk` (`downloadWin`, `downloadMac`)
 - **Neue Seite:** Datei in `src/` anlegen, oben `layout: layouts/base.njk` und `title:` angeben
 
 ## Seitenoptionen (Front Matter)
@@ -50,5 +58,5 @@ src/
 
 ## Stand
 
-Phase 1 von 6 (Grundgerüst). Nächste Phase: alle Seiten aus dem Entwurf.
-Offen: Favicon fehlt noch.
+Phase 2 von 6 (Seiten aus dem Entwurf). Nächste Phase: stage-Seiten, FAQ, Impressum, Datenschutz, AGB, vMix, ok-sampler-Preise.
+Offen: Digistore24-Links (tongen, ok-sampler), Formular-Versand (Phase 4).

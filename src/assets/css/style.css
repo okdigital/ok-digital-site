@@ -214,7 +214,7 @@ p { margin: 0; }
   display: flex; flex-direction: column; gap: 8px; min-height: 130px;
 }
 .tile strong { font-size: 1.25rem; }
-.tile .small, .tile span { color: inherit; font-size: 0.8125rem; font-weight: bold; }
+.tile .small, .tile:not(.tile--game) span { color: inherit; font-size: 0.8125rem; font-weight: bold; }
 .tile--orange { background: var(--orange); color: var(--navy); }
 .tile--orange-light { background: var(--orange-light); color: var(--navy); }
 .tile--slate { background: var(--slate); color: var(--white); }
@@ -305,3 +305,52 @@ p { margin: 0; }
 /* 14 ─ Hilfsklassen ──────────────────────────────────────── */
 .mt-s { margin-top: 8px; }
 .maxw-prose { max-width: 70ch; }
+
+/* 15 ─ Spiel-Kacheln & Spielfenster ──────────────────────── */
+.tile--game { padding: 28px; gap: 12px; min-height: 280px; border-radius: 6px 40px 6px 6px; }
+.tile--game strong { font-size: 1.5rem; }
+.tile__icon { display: block; line-height: 0; }
+.tile__art { font-size: 0.8125rem; font-weight: bold; }
+.tile--petrol .tile__art, .tile--petrol .tile__icon { color: var(--orange-light); }
+.tile__text { font-size: 0.9375rem; line-height: 1.55; flex-grow: 1; font-weight: normal; }
+.tile__more { font-size: 0.9375rem; font-weight: bold; }
+.game-frame {
+  width: 100%; max-width: 560px; justify-self: center; aspect-ratio: var(--ratio, 650 / 550);
+  background: var(--night); border: 2px solid var(--slate); border-radius: var(--radius);
+  overflow: hidden; position: relative;
+}
+.game-frame--portrait { max-width: 360px; }
+.game-frame__start {
+  position: absolute; inset: 0; width: 100%; border: 0; background: transparent; color: var(--white);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 24px; font: inherit; text-align: center; cursor: pointer;
+}
+.game-frame__play {
+  width: 88px; height: 88px; border-radius: 50%; background: var(--orange); color: var(--navy);
+  display: flex; align-items: center; justify-content: center; transition: transform .15s;
+}
+.game-frame__start:hover .game-frame__play { transform: scale(1.06); }
+.game-frame__title { font-size: 1.25rem; font-weight: bold; }
+.game-frame__hint { font-size: var(--fs-small); color: var(--on-dark-soft); max-width: 300px; }
+.game-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.highlight {
+  border-radius: var(--radius-md); padding: 26px 28px; display: flex; flex-direction: column; gap: 6px;
+  background: var(--navy); color: var(--white);
+}
+.highlight--accent { background: var(--orange); color: var(--navy); }
+.highlight__label { font-size: var(--fs-small); font-weight: bold; color: var(--orange-light); }
+.highlight--accent .highlight__label { color: var(--navy); }
+.highlight__value { font-size: 2.75rem; line-height: 1.1; }
+.highlight__note { font-size: var(--fs-small); color: var(--on-dark-soft); line-height: 1.5; }
+.highlight--accent .highlight__note { color: var(--navy); }
+.steps { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.step { display: flex; flex-direction: column; gap: 10px; }
+.step__num {
+  width: 48px; height: 48px; border-radius: 50%; background: var(--orange); color: var(--navy);
+  font-weight: bold; font-size: 1.125rem; display: flex; align-items: center; justify-content: center;
+}
+.band--navy .step p { color: var(--on-dark-soft); }
+.icon-badge {
+  width: 56px; height: 56px; border-radius: 50%; background: var(--orange); color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+}

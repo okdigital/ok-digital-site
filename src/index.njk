@@ -1,10 +1,10 @@
 ---
 layout: layouts/base.njk
-title: Startseite
+title: Software, Hosting und Microgames aus dem Norden
+description: ok-digital entwickelt Software, die Menschen, Daten und Abläufe zusammenbringt – und hostet sie gleich mit. Von der Idee bis zum laufenden Betrieb.
 showNotice: true
-noindex: true
 ---
-{#- Platzhalter aus Phase 1 – die echte Startseite folgt in Phase 2 -#}
+{% from "macros/icons.njk" import icon, gameTile %}
 <section class="hero hero--landscape">
   <svg class="hero__mountains" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 210 C120 170 220 190 330 150 C440 110 520 160 640 130 C760 100 860 140 980 110 C1100 80 1220 130 1340 105 L1440 95 L1440 420 L0 420 Z" fill="#55677F" opacity="0.55"/>
@@ -14,7 +14,109 @@ noindex: true
   <div class="hero__inner stack stack--md">
     <p class="kicker">Open Minds | Open Code</p>
     <h1>real | hybrid | digital</h1>
-    <p class="hero__lead">Grundgerüst steht – die Startseite folgt in Phase 2.</p>
-    <div class="row"><a class="btn btn--primary" href="/styleguide/">Bausteine ansehen</a></div>
+    <p class="hero__lead">Moin! Wir entwickeln Software, die Menschen, Daten und Abläufe zusammenbringt – und hosten sie dir gleich mit. Von der Idee bis zum laufenden Betrieb.</p>
+    <div class="row mt-s">
+      <a class="btn btn--primary" href="#produkte">Produkte ansehen</a>
+      <a class="btn btn--ghost-light" href="/kontakt/">Lass uns schnacken</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="produkte">
+  <div class="container stack">
+    <div class="section-head">
+      <h2>Unsere Produkte</h2>
+      <p class="lead">Software aus dem Norden – gebaut für echte Abläufe. Einige Produkte sind schon live, andere stehen kurz vor dem Ablegen.</p>
+    </div>
+    <div class="grid" style="--min: 340px">
+      {%- for p in products %}
+      <article class="card">
+        {%- if p.logo %}<img src="{{ p.logo }}" alt="{{ p.name }} Logo" style="height: 72px; width: auto; align-self: flex-start">
+        {%- elif p.icon %}<span class="icon-badge">{{ icon(p.icon, 28) }}</span>
+        {%- elif p.chip %}<span class="chip{% if p.chipStyle %} chip--{{ p.chipStyle }}{% endif %}">{{ p.chip }}</span>{% endif %}
+        <h3>{{ p.name }}</h3>
+        <p class="card__text">{{ p.text }}</p>
+        <a class="more" href="{{ p.link }}">{{ p.linkText }}</a>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band band--sand" id="hosting">
+  <div class="container split">
+    <img class="picture-slot" src="/assets/img/webhosting.jpg" alt="" width="800" height="600" loading="lazy">
+    <div class="stack stack--md">
+      <h2>Web-Hosting und Webseiten</h2>
+      <p class="lead">Ob skalierbares Datenvolumen, Mail-Server, temporäre Landingpages oder komplette Server-Strukturen – bei uns findest du die Lösung, die zu deinen Anforderungen passt. Je nach Bedarf in passenden Rechenzentren, sauber betreut.</p>
+      <ul class="checklist">
+        <li>Webseiten – entwickelt und gehostet aus einer Hand</li>
+        <li>Mail-Server und skalierbarer Speicher</li>
+        <li>Landingpages für Aktionen und Kampagnen</li>
+        <li>Komplette Server-Strukturen inklusive Back-up</li>
+      </ul>
+      <div class="row mt-s">
+        <a class="btn btn--dark" href="/hosting/">Mehr zum Hosting</a>
+        <a class="btn btn--ghost" href="/kontakt/">Anfrage stellen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="leistungen">
+  <div class="container split split--top">
+    <div class="stack stack--md">
+      <p class="kicker">Open Minds | Open Code</p>
+      <h2>Digitale Aktion für eine Welt in Bewegung</h2>
+      <p class="lead">ok-digital entwickelt Software, die Interaktionen steuert – zwischen Menschen, Daten und Systemen. Mit einem breiten Portfolio an Leistungen bauen wir dir maßgeschneiderte Lösungen, ganz gleich, wie unterschiedlich deine Anforderungen sind.</p>
+    </div>
+    <div class="stack stack--sm">
+      <details class="accordion" open>
+        <summary>Technische Umsetzung</summary>
+        <div class="accordion__body">
+          <ul>
+            <li>Entwicklung und Programmierung von Software zur Interaktionssteuerung</li>
+            <li>Webseiten-Programmierung und Hosting für deinen kompletten Online-Auftritt</li>
+            <li>Livestreaming-Plattformen mit passenden Add-ons</li>
+            <li>Cloud-Programmierung und Open Source für innovative Lösungen</li>
+          </ul>
+        </div>
+      </details>
+      <details class="accordion">
+        <summary>Erfahrung aus Live &amp; Events</summary>
+        <div class="accordion__body"><p>Wir kommen aus der Veranstaltungs- und Medientechnik. Wir wissen also, wie es ist, wenn um Punkt 20 Uhr alles laufen muss: virtuelle Planung, Bild- und Medientechnik, Show Calling, Dokumentation und Nachbearbeitung. Diese Erfahrung steckt heute in unserer Software – zuverlässig, auch wenn's mal eng wird.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band band--navy" id="microk">
+  <div class="container stack">
+    <div class="section-head">
+      <p class="kicker">Gamification</p>
+      <h2 style="font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.05">[micr|ok]</h2>
+      <p class="lead">{{ microk.intro }}</p>
+    </div>
+    <div class="stack stack--md" data-gallery>
+      <div class="gallery__controls">
+        <button class="gallery__btn" type="button" data-gallery-prev aria-label="Vorherige Spiele">{{ icon("prev", 20) }}</button>
+        <button class="gallery__btn gallery__btn--next" type="button" data-gallery-next aria-label="Nächste Spiele">{{ icon("next", 20) }}</button>
+      </div>
+      <div class="gallery__track" tabindex="0" role="region" aria-label="[micr|ok] Spiele, seitlich verschiebbar">
+        {{ gameTile(microk.overviewTile) }}
+        {%- for s in collections.spiel | sort(false, false, "data.order") %}
+        {{ gameTile({ name: s.data.name, art: s.data.art, text: s.data.kurz, href: s.url, linkText: "Zu " + s.data.name, tile: s.data.tile, icon: s.data.icon }) }}
+        {%- endfor %}
+        {%- for t in microk.comingSoon %}{{ gameTile(t) }}{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container stack center" style="max-width: 820px">
+    <h2>Partner und Netzwerk</h2>
+    <p class="lead">Wir sind dein digitaler Dienstleister und Sparringspartner für neue Projektideen. Wir arbeiten für dich und mit dir – ob wir nur einen Teil übernehmen oder den kompletten Full-Service. Zuverlässig, schnell, professionell und mit ordentlich Begeisterung. Kein langes Gesabbel, sondern machen.</p>
+    <a class="btn btn--primary" href="/kontakt/">Kontakt aufnehmen</a>
   </div>
 </section>

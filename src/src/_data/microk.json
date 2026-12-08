@@ -1,0 +1,29 @@
+{
+  "intro": "[micr|ok] kommt von Microgames: kleine Spiele, mit denen du Kunden, Partner und Freunde spielerisch erreichst – und deine Inhalte leichter hängen bleiben. Du bestimmst Bilder, Texte und Sounds, ganz in deiner CI, mit Timer und Rangliste, online wie offline. Ohne Abo, ganz nach Bedarf buchbar.",
+  "overviewTile": {
+    "name": "Über [micr|ok]",
+    "art": "Microgames",
+    "text": "Kleine Spiele fürs Marketing – mit deinen Bildern, Texten und Sounds, ganz in deiner CI.",
+    "href": "/microk/",
+    "linkText": "Mehr erfahren",
+    "tile": "orange",
+    "icon": "controller"
+  },
+  "comingSoon": [
+    {
+      "name": "Herzensspiele",
+      "art": "Bald mehr",
+      "text": "Hier tut sich gerade was. Neugierig? Frag uns einfach.",
+      "href": "/kontakt/",
+      "linkText": "Frag uns",
+      "tile": "coral",
+      "icon": "heart"
+    }
+  ],
+  "costs": [
+    { "label": "Hosting", "value": "ab 3 € / Monat pro Lizenz" },
+    { "label": "Laufzeit", "value": "1 Monat zum Monatsende kündbar" },
+    { "label": "Grafische Bearbeitung", "value": "80 € / Stunde" },
+    { "label": "Weitere Programmierung", "value": "85 € / Stunde" }
+  ]
+}
