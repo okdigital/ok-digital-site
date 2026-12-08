@@ -167,7 +167,7 @@ p { margin: 0; }
 .site-nav .btn { margin-left: 6px; padding: 12px 20px; min-height: 44px; border-radius: 6px 18px 6px 6px; }
 @media (max-width: 600px) {
   .site-header { position: static; }
-  .site-nav { width: 100%; justify-content: space-between; }
+  .site-nav { width: calc(100% + 12px); margin-inline: -6px; justify-content: space-between; }
   .site-nav a { padding: 10px 6px; }
 }
 
@@ -297,7 +297,7 @@ p { margin: 0; }
 .site-footer__inner { max-width: var(--container); margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
 .site-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; }
 .site-footer__top img { height: 28px; width: auto; display: block; }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 0.9375rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 0.9375rem; margin-inline: -10px; } /* Innenabstand der Links ausgleichen, damit Text bündig mit dem Logo steht */
 .site-footer nav a { color: var(--white); padding: 12px 10px; }
 .site-footer__legal { border-top: 1px solid var(--slate); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 0.8125rem; line-height: 1.6; }
 .site-footer__legal p:first-child { color: var(--white); }
@@ -354,3 +354,32 @@ p { margin: 0; }
   width: 56px; height: 56px; border-radius: 50%; background: var(--orange); color: var(--navy);
   display: flex; align-items: center; justify-content: center;
 }
+
+/* 16 ─ Fließtext (Impressum, Datenschutz, AGB) ───────────── */
+.prose { max-width: 760px; color: var(--ink-soft); line-height: 1.7; }
+.prose > * + * { margin-top: 1em; }
+.prose h2 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); margin-top: 2.2em; padding-top: .4em; }
+.prose h3 { font-size: 1.125rem; margin-top: 1.6em; }
+.prose h2 + *, .prose h3 + * { margin-top: .5em; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li + li { margin-top: .35em; }
+.prose strong { color: var(--ink); }
+.prose dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; }
+.prose dt { font-weight: bold; color: var(--ink); }
+.prose dd { margin: 0; }
+.prose .toc { background: var(--sand); border-radius: var(--radius-md); padding: 20px 28px; }
+.prose .toc ol { margin: 0; columns: 2 240px; }
+.prose .to-top { font-size: var(--fs-small); }
+@media (max-width: 600px) { .prose dl { grid-template-columns: 1fr; } .prose dd { margin-bottom: 8px; } }
+
+/* 17 ─ FAQ & Termine ─────────────────────────────────────── */
+.faq-search { max-width: 520px; }
+.faq-group { display: flex; flex-direction: column; gap: 12px; }
+.faq-group h2 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); }
+.faq-group[hidden], .accordion[hidden] { display: none; }
+.accordion__body p + p { margin-top: .6em; }
+.event { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 24px; align-items: center; }
+.event__date { font-weight: bold; color: var(--navy); white-space: nowrap; }
+@media (max-width: 600px) { .event { grid-template-columns: 1fr; } }
+h1, h2 { hyphens: auto; overflow-wrap: break-word; }
+.prose { overflow-wrap: break-word; hyphens: auto; }

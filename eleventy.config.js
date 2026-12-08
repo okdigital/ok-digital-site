@@ -16,6 +16,17 @@ export default function (eleventyConfig) {
     return pageUrl.startsWith(href);
   });
 
+  // Nur Termine ab heute (Stand: Zeitpunkt des Builds), nach Datum sortiert
+  eleventyConfig.addFilter("upcoming", (events = []) => {
+    const today = new Date().toISOString().slice(0, 10);
+    return events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  });
+
+  // Datum im deutschen Format, z. B. 13. März 2026
+  eleventyConfig.addFilter("dateDE", (iso) =>
+    new Date(iso + "T12:00:00").toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" })
+  );
+
   return {
     dir: {
       input: "src",

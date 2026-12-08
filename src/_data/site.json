@@ -13,9 +13,27 @@
     "href": "/tongen/"
   },
   "legalLinks": [
-    { "label": "Kontakt", "href": "/kontakt/" },
-    { "label": "Impressum", "href": "/impressum/" },
-    { "label": "Datenschutz", "href": "/datenschutz/" }
+    {
+      "label": "Kontakt",
+      "href": "/kontakt/"
+    },
+    {
+      "label": "FAQ",
+      "href": "/faq/"
+    },
+    {
+      "label": "AGB",
+      "href": "/agb/"
+    },
+    {
+      "label": "Impressum",
+      "href": "/impressum/"
+    },
+    {
+      "label": "Datenschutz",
+      "href": "/datenschutz/"
+    }
   ],
-  "products": "[stage], [space], [ok-lager], [ok-bits], [ok-sampler], [ok-time], [ok-table], [micr|ok], [slid|ok], [mem|ok], [jump|ok] und tongen"
+  "products": "[stage], [space], [ok-lager], [ok-bits], [ok-sampler], [ok-time], [ok-table], [micr|ok], [slid|ok], [mem|ok], [jump|ok] und tongen",
+  "appsBase": "https://ok-digital.net"
 }

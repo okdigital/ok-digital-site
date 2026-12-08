@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+title: "[stage] einrichten"
+description: "Richte jetzt deine persönliche [stage] ein – [stage] Personal ab 4,50 € im Monat oder [stage] Business mit individueller Preisgestaltung."
+permalink: /setup-stage/
+footerProducts: "[stage] und [space]"
+---
+<section class="hero">
+  <div class="hero__inner stack stack--sm">
+    <nav class="breadcrumb" aria-label="Brotkrumen"><a href="/main-stage/">[stage]</a> › Set-up</nav>
+    <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem)">Richte jetzt deine [stage] ein!</h1>
+    <p class="hero__lead" style="color: var(--on-dark-soft)">[stage] Personal ab 4,50 € im Monat · [stage] Business mit individueller Preisgestaltung</p>
+  </div>
+</section>
+
+<section class="band">
+  <form class="form container" action="/formular/senden.php" method="post" aria-label="[stage] Set-up anfragen" style="max-width: 820px">
+    <input type="hidden" name="formular" value="setup-stage">
+    <label class="field">[stage]-Paket *
+      <select name="paket" required>
+        <option value="">Bitte wählen …</option>
+        <option>[stage] Personal – ab 4,50 € / Monat</option>
+        <option>[stage] Business – auf Anfrage</option>
+      </select>
+    </label>
+    <div class="form__row">
+      <label class="field">Name / Firma *<input type="text" name="name" required autocomplete="organization"></label>
+      <label class="field">E-Mail *<input type="email" name="email" required autocomplete="email"></label>
+    </div>
+    <label class="field">Telefon (optional)<input type="tel" name="telefon" autocomplete="tel"></label>
+    <fieldset class="field" style="border: 0; padding: 0; margin: 0">
+      <legend style="margin-bottom: 10px">Gewünschte Module (optional)</legend>
+      <div class="grid" style="--min: 220px; gap: 10px">
+        {%- for m in stage.personalModules %}
+        <label class="check"><input type="checkbox" name="module[]" value="{{ m }}">{{ m }}</label>
+        {%- endfor %}
+      </div>
+    </fieldset>
+    <label class="field">Weitere Wünsche<textarea name="wuensche" rows="4"></textarea></label>
+    <div class="hp-field" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="check"><input type="checkbox" name="datenschutz" value="ja" required><span>Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a> gelesen und bin einverstanden. *</span></label>
+    <p class="small">* Pflichtfeld</p>
+    <button class="btn btn--primary" type="submit" style="align-self: flex-start">Set-up anfragen</button>
+  </form>
+</section>

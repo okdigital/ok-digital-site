@@ -8,7 +8,7 @@ art: Jump-and-Run
 icon: jump
 tile: petrol
 kurz: Im Firmen-CI oder zu aktuellen Themen – für Challenges, Gewinnspiele und Teambuilding.
-app: /apps/jumpok
+app: /apps/jumpok/
 ratio: "650 / 550"
 lead: Das Jump-and-Run aus der Gaming-Welt – simpel, spannend und in deiner CI.
 intro: Gestaltet im Firmen-CI oder zu aktuellen Themen ist [jump|ok] ein kreatives Werkzeug für Challenges und motivierende Gewinnspiele. Im Team-Alltag fördert es die Zusammenarbeit und stärkt den Teamgeist – und macht einfach Spaß.

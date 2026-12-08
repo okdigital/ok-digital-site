@@ -32,6 +32,9 @@ src/
 ├─ microk.njk          [micr|ok]-Übersicht
 ├─ hosting.njk, tongen.njk, ok-sampler.njk, bits.njk
 ├─ kontakt.njk, minute-service.njk
+├─ main-stage.njk, setup-stage.njk, registration.njk, faq.njk
+├─ impressum.md, datenschutz.md, agb.md   reine Textseiten (Markdown)
+├─ ok-sampler-preise.njk, v-mix.njk
 └─ styleguide.njk      alle Bausteine auf einer Seite (/styleguide/, nicht indexiert)
 ```
 
@@ -44,6 +47,10 @@ src/
 - **Neues Spiel:** Kopie von `src/spiele/memok.md` anlegen, Felder anpassen – erscheint automatisch auf Startseite, Übersicht und unter „Weitere Microgames“
 - **„Bald mehr“-Spiele (z. B. Herzensspiele) und Kosten der Übersicht:** `src/_data/microk.json`
 - **Bestell- und Download-Links:** oben in `tongen.njk` (`orderApp`, `orderEditor`) und `ok-sampler.njk` (`downloadWin`, `downloadMac`)
+- **FAQ-Fragen:** `src/_data/faq.json` – jede Frage ist unter `/faq/#<id>` direkt verlinkbar
+- **stage-Termine:** `src/_data/stage.json` → `events` (vergangene Termine blendet die Seite beim Bauen automatisch aus)
+- **ok-sampler-Preise und Digistore24-Links:** oben in `src/ok-sampler-preise.njk`
+- **Spiele-Server:** `appsBase` in `src/_data/site.json`
 - **Neue Seite:** Datei in `src/` anlegen, oben `layout: layouts/base.njk` und `title:` angeben
 
 ## Seitenoptionen (Front Matter)
@@ -58,5 +65,5 @@ src/
 
 ## Stand
 
-Phase 2 von 6 (Seiten aus dem Entwurf). Nächste Phase: stage-Seiten, FAQ, Impressum, Datenschutz, AGB, vMix, ok-sampler-Preise.
-Offen: Digistore24-Links (tongen, ok-sampler), Formular-Versand (Phase 4).
+Phase 3 von 6 (alle Seiten). Nächste Phase: Formular-Versand (PHP/SMTP), .htaccess mit Weiterleitungen, Sitemap, 404-Seite.
+Offen: Digistore24-Links (tongen, Visualizer-Modul), Download-Links ok-sampler, AGB-PDF lokal ablegen.

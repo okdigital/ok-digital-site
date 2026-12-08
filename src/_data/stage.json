@@ -1,0 +1,20 @@
+{
+  "events": [
+    { "name": "[stage] Einführung Webinar", "text": "Erfahre alles über die Grundlagen der Nutzung von [stage].", "date": "2026-03-13" },
+    { "name": "[stage] Business Workshop", "text": "Vertiefe dein Wissen mit erweiterten Funktionen von [stage] Business.", "date": "2026-02-27" },
+    { "name": "[stage] Networking Event", "text": "Verbinde dich mit anderen Nutzer:innen und tausche Erfahrungen aus.", "date": "2026-03-06" }
+  ],
+  "eventTypes": ["[stage] Einführung Webinar", "[stage] Business Workshop", "[stage] Networking Event"],
+  "personalBasis": ["Dashboard", "Profil-Editor", "Foto-Archiv inkl. Editor", "Synchronisation von Desktop und Mobil", "250 GB Online-Speicher", "SSL-zertifiziert", "2-Faktor-Authentifizierung", "Backup + Restore wöchentlich"],
+  "personalModules": ["[space] Speichermodul", "Mail (IMAP-Client)", "Kalender", "Aufgaben", "Zeiterfassung", "Deck", "OpenOffice (private Nutzung)", "Kochbuch", "Backup + Restore Plan"],
+  "businessModules": [
+    { "name": "[meet]", "text": "Flexible Open-Source-Videokonferenzen, die sich einfach in bestehende Systeme einbinden lassen – HD-Video und -Audio, sichere Verbindungen, einfache Bedienung. Für Teams, die volle Kontrolle wollen." },
+    { "name": "[talk]", "text": "Open-Source-Kommunikation mit Chat, Sprach- und Videoanrufen und Dateiübertragung – damit interne Kommunikation auch wirklich intern bleibt." },
+    { "name": "[WaWi]", "text": "Open-Source-Warenwirtschaft für den E-Commerce: Bestände, Aufträge und Kunden verwalten und problemlos an bestehende Shops anbinden." },
+    { "name": "[GPS]", "text": "Open-Source-Tracking für Material und Fahrzeuge – als Fahrtenbuch, zur Diebstahlsicherung oder zur Verfolgung von Waren." },
+    { "name": "[Online-Speicher]", "text": "Frei skalierbarer Cloud-Speicher mit Zugriff über WebDAV, SFTP und weitere Dienste, je nach Plan mit automatischen Snapshots und Backups." },
+    { "name": "[OpenOffice]", "text": "Eigener Collabora-Server für gemeinsames Bearbeiten von Dokumenten in Echtzeit – selbst gehostet, mit voller Kontrolle über deine Daten." },
+    { "name": "[Mail-Server]", "text": "Selbst gehosteter Mail-Server auf Basis von Mailcow – als primärer Mail-Server, mit voller Kontrolle über Reputation, Zustellbarkeit und Sicherheit." },
+    { "name": "[Web-Server]", "text": "Individuell konfigurierbarer, selbst gehosteter Web-Server für deine Seiten und Anwendungen – Leistung und Sicherheit in deiner Hand." }
+  ]
+}

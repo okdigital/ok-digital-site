@@ -8,7 +8,7 @@ art: Schiebepuzzle
 icon: slide
 tile: orange-light
 kurz: Teile verschieben, bis das Bild steht – so kommt deine Botschaft mit Aha-Moment an. Auch per QR-Code aufs Handy.
-app: /apps/heart_iframe
+app: /apps/heart_iframe/
 ratio: "650 / 550"
 lead: Das Schiebepuzzle bringt Bewegung in deine Kommunikation.
 intro: Statt Infos einfach nur zu lesen, schieben deine Nutzer:innen Teile eines Bildes oder einer Nachricht an die richtige Stelle – bis das Gesamtbild steht. Das weckt Aufmerksamkeit, fördert das Mitdenken und bedient ganz nebenbei unser Belohnungssystem.

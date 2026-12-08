@@ -1,7 +1,7 @@
 {#- Spielfenster: das Unity-Spiel lädt erst nach Klick (spart Ladezeit und Datenvolumen) -#}
 {% from "macros/icons.njk" import icon %}
 <div class="game-frame{% if portrait %} game-frame--portrait{% endif %}" style="--ratio: {{ ratio or '650 / 550' }}" data-game>
-  <button class="game-frame__start" type="button" data-game-src="{{ app }}" data-game-title="{{ name }}">
+  <button class="game-frame__start" type="button" data-game-src="{{ site.appsBase }}{{ app }}" data-game-title="{{ name }}">
     <span class="game-frame__play">{{ icon("play", 34) }}</span>
     <span class="game-frame__title">{{ name }} jetzt spielen</span>
     <span class="game-frame__hint">Das Spiel lädt erst nach dem Klick – so bleibt die Seite schnell.</span>

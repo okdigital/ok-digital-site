@@ -1,0 +1,72 @@
+---
+layout: layouts/base.njk
+title: "FAQ zu [stage]"
+description: "Häufige Fragen zu [stage]: Was ist [stage], Module, Datenschutz, Hosting und Einrichtung."
+permalink: /faq/
+footerProducts: "[stage] und [space]"
+---
+{#- Inhalte: src/_data/faq.json – jede Frage hat eine eigene Sprungadresse (#id) -#}
+<section class="hero">
+  <div class="hero__inner stack stack--md">
+    <nav class="breadcrumb" aria-label="Brotkrumen"><a href="/main-stage/">[stage]</a> › FAQ</nav>
+    <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem)">Schön, dass du mehr über [stage] wissen möchtest.</h1>
+    <label class="field faq-search" style="color: var(--white)">Frage suchen
+      <input type="search" id="faq-filter" placeholder="z. B. Backup, Domain, Module …" autocomplete="off">
+    </label>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container stack" id="faq">
+    <nav class="row" aria-label="Themen" style="gap: 10px">
+      {%- for g in faq %}
+      <a class="chip chip--info" href="#thema-{{ loop.index }}" style="text-decoration: none">{{ g.name }} ({{ g.items | length }})</a>
+      {%- endfor %}
+    </nav>
+    {%- for g in faq %}
+    <div class="faq-group" id="thema-{{ loop.index }}">
+      <h2>{{ g.name }}</h2>
+      {%- for it in g.items %}
+      <details class="accordion" id="{{ it.id }}">
+        <summary>{{ it.q }}</summary>
+        <div class="accordion__body">{% for p in it.a %}<p>{{ p }}</p>{% endfor %}</div>
+      </details>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+    <p id="faq-empty" class="lead" hidden>Dazu haben wir noch keine Antwort. <a href="/kontakt/">Frag uns einfach.</a></p>
+  </div>
+</section>
+
+<section class="band band--sand">
+  <div class="container stack center" style="max-width: 760px">
+    <h2>Deine Frage war nicht dabei?</h2>
+    <p class="lead">Schreib uns oder buch eine kurze Beratung über den [minute|service].</p>
+    <div class="row" style="justify-content: center">
+      <a class="btn btn--primary" href="/kontakt/">Kontakt</a>
+      <a class="btn btn--ghost" href="/minute-service/">[minute|service]</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // FAQ-Suche und Öffnen per Sprungadresse
+  (() => {
+    const input = document.getElementById("faq-filter");
+    const items = [...document.querySelectorAll("#faq .accordion")];
+    const groups = [...document.querySelectorAll("#faq .faq-group")];
+    const empty = document.getElementById("faq-empty");
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      items.forEach((d) => {
+        const hit = !q || d.textContent.toLowerCase().includes(q);
+        d.hidden = !hit;
+        d.open = !!q && hit;
+      });
+      groups.forEach((g) => { g.hidden = !g.querySelector(".accordion:not([hidden])"); });
+      empty.hidden = items.some((d) => !d.hidden);
+    });
+    const openHash = () => { const el = document.getElementById(location.hash.slice(1)); if (el && el.tagName === "DETAILS") el.open = true; };
+    window.addEventListener("hashchange", openHash); openHash();
+  })();
+</script>

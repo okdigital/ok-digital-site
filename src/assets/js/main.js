@@ -3,15 +3,9 @@
  * © ok-digital UG (haftungsbeschränkt). Alle Rechte vorbehalten.
  */
 (() => {
-  // Hinweisleiste schließen und für die Sitzung merken
+  // Hinweisleiste schließen (es wird nichts gespeichert)
   const notice = document.getElementById("notice");
-  if (notice) {
-    try { if (sessionStorage.getItem("okd-notice-closed") === "1") notice.hidden = true; } catch (e) {}
-    notice.querySelector("[data-close-notice]")?.addEventListener("click", () => {
-      notice.hidden = true;
-      try { sessionStorage.setItem("okd-notice-closed", "1"); } catch (e) {}
-    });
-  }
+  notice?.querySelector("[data-close-notice]")?.addEventListener("click", () => { notice.hidden = true; });
 
   // Galerien: Vor/Zurück-Buttons
   document.querySelectorAll("[data-gallery]").forEach((gallery) => {
