@@ -383,3 +383,16 @@ p { margin: 0; }
 @media (max-width: 600px) { .event { grid-template-columns: 1fr; } }
 h1, h2 { hyphens: auto; overflow-wrap: break-word; }
 .prose { overflow-wrap: break-word; hyphens: auto; }
+
+/* 18 ─ Nach-oben-Button ─────────────────────────────────── */
+.to-top-btn {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 60;
+  width: 48px; height: 48px; border-radius: 6px 18px 6px 6px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--orange); color: var(--navy); box-shadow: 0 4px 16px rgba(21,31,51,.3);
+  transition: opacity .2s, transform .2s;
+}
+.to-top-btn:hover { background: var(--orange-light); color: var(--navy); transform: translateY(-2px); }
+.to-top-btn[hidden] { display: none; }
+@media print { .to-top-btn { display: none; } }
+main:focus { outline: none; }

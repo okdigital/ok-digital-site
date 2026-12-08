@@ -7,6 +7,19 @@
   const notice = document.getElementById("notice");
   notice?.querySelector("[data-close-notice]")?.addEventListener("click", () => { notice.hidden = true; });
 
+  // Nach-oben-Button: erscheint nach etwas Scrollen
+  const toTop = document.querySelector("[data-to-top]");
+  if (toTop) {
+    const toggle = () => { toTop.hidden = window.scrollY < 600; };
+    window.addEventListener("scroll", toggle, { passive: true }); toggle();
+    toTop.addEventListener("click", (e) => {
+      e.preventDefault();
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+      document.getElementById("inhalt")?.focus({ preventScroll: true });
+    });
+  }
+
   // Galerien: Vor/Zurück-Buttons
   document.querySelectorAll("[data-gallery]").forEach((gallery) => {
     const track = gallery.querySelector(".gallery__track");

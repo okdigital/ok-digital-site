@@ -21,10 +21,13 @@
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
   {% if showNotice and site.notice.show %}{% include "partials/notice.njk" %}{% endif %}
   {% include "partials/header.njk" %}
-  <main id="inhalt">
+  <main id="inhalt" tabindex="-1">
     {{ content | safe }}
   </main>
   {% include "partials/footer.njk" %}
+  <a class="to-top-btn" href="#inhalt" aria-label="Nach oben" data-to-top hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </a>
 </div>
 <script src="/assets/js/main.js" defer></script>
 </body>
