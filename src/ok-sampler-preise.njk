@@ -4,21 +4,6 @@ title: "[ok-sampler] – Preise und Module"
 description: "[ok-sampler] als Einmalkauf: Core 25 €, Studio 49 €, Ultimate 89 € – oder einzelne Module nachkaufen. 7 Tage kostenlos testen."
 permalink: /ok-sampler-preise/
 footerProducts: "[ok-sampler]"
-# Digistore24-Bestelllinks – bitte je Paket/Modul die richtige Produkt-ID eintragen
-packages:
-  - { tag: Core, name: "[ok-sampler] Core", text: "Pad-Grid, Step-Sequencer und Song-Arranger – der komplette Sampler-Kern.", price: "25 €", items: ["Pad-Grid & Step-Sequencer", "Song-Arranger", "Sound-Editor (Reverb, Rückwärts, Filter)", "Windows & Mac"], cta: "Core kaufen", href: "https://www.checkout-ds24.com/product/729125" }
-  - { tag: Am beliebtesten, name: "[ok-sampler] Studio", text: "Core plus Synth-Module, Farb-Visualizer und die komplette Handy-Companion-Suite.", price: "49 €", highlight: true, items: ["Alles aus Core", "Synthesizer-Module", "Farb-Audio-Visualizer", "Handy-Companion-Suite (Pads, Aufnahme, Skizzer, Ton-Generator)"], cta: "Studio kaufen", href: "https://www.checkout-ds24.com/product/729125" }
-  - { tag: Ultimate, name: "[ok-sampler] Ultimate", text: "Alles aus Studio, plus MIDI-Import und alle zukünftigen Erweiterungen inklusive.", price: "89 €", items: ["Alles aus Studio", "MIDI-Import", "Alle zukünftigen Module inklusive", "Priorisierter Support"], cta: "Ultimate kaufen", href: "https://www.checkout-ds24.com/product/729125" }
-modules:
-  - { name: Synthesizer-Module, text: "Eigene Synth-Engine für Bässe, Leads und Flächen direkt im Sampler.", price: "19 €", href: "https://www.checkout-ds24.com/product/729125" }
-  - { name: Farb-Audio-Visualizer, text: "Reaktiver Visualizer für Streams, Videos oder einfach zum Zusehen.", price: "15 €", href: "#" }
-  - { name: Handy-Companion-Suite, text: "Pads, Mikro-Aufnahme, Melodie-Skizzer und Ton-Generator fürs Handy.", price: "25 €", href: "https://www.checkout-ds24.com/product/729125" }
-  - { name: MIDI-Import, text: "Bestehende MIDI-Dateien und Melodien direkt als Presets laden.", price: "12 €", href: "https://www.checkout-ds24.com/product/729125" }
-faqs:
-  - ["Wie aktiviere ich meine Lizenz?", "Nach dem Kauf bekommst du deinen Lizenzschlüssel per E-Mail von Digistore24. Trag ihn beim ersten Start von [ok-sampler] ein, um dein Paket freizuschalten."]
-  - ["Läuft [ok-sampler] auf Windows und Mac?", "Ja, mit derselben Lizenz auf beiden Plattformen – der Mac-Build ist signiert und notarisiert, lässt sich also ohne Sicherheitswarnung öffnen."]
-  - ["Ist das ein Abo?", "Nein. Alle Pakete und Module sind Einmalkäufe ohne wiederkehrende Kosten."]
-  - ["Kann ich später von Core auf Studio oder Ultimate upgraden?", "Ja, einzelne Module lassen sich jederzeit nachkaufen, ohne die bestehende Lizenz zu verlieren."]
 ---
 <section class="hero">
   <div class="hero__inner stack stack--md">
@@ -32,7 +17,7 @@ faqs:
 <section class="band band--sand">
   <div class="container stack">
     <div class="grid grid--fit">
-      {%- for p in packages %}
+      {%- for p in sampler.packages %}
       <article class="card{% if p.highlight %} card--dark{% endif %}">
         <span class="kicker"{% if p.highlight %} style="color: var(--orange-light)"{% endif %}>{{ p.tag }}</span>
         <h3>{{ p.name }}</h3>
@@ -50,7 +35,7 @@ faqs:
   <div class="container stack">
     <div class="section-head"><p class="kicker">Module</p><h2>Oder einzeln erweitern.</h2><p class="lead">Schon Core im Einsatz? Diese Module kannst du jederzeit einzeln nachkaufen.</p></div>
     <div class="grid grid--fit" style="--min: 240px">
-      {%- for m in modules %}
+      {%- for m in sampler.modules %}
       <article class="card"><h3>{{ m.name }}</h3><p class="card__text">{{ m.text }}</p><p class="price"><span class="price__amount" style="font-size: 2rem">{{ m.price }}</span></p><a class="btn btn--ghost" href="{{ m.href }}" style="align-self: flex-start">Hinzufügen</a></article>
       {%- endfor %}
     </div>
@@ -61,8 +46,8 @@ faqs:
   <div class="container split split--top">
     <div class="section-head"><h2>Fragen zum Kauf</h2></div>
     <div class="stack stack--sm">
-      {%- for f in faqs %}
-      <details class="accordion"><summary>{{ f[0] }}</summary><div class="accordion__body"><p>{{ f[1] }}</p></div></details>
+      {%- for f in sampler.faqs %}
+      <details class="accordion"><summary>{{ f.q }}</summary><div class="accordion__body"><p>{{ f.a }}</p></div></details>
       {%- endfor %}
     </div>
   </div>

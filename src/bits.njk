@@ -4,15 +4,6 @@ title: "[ok-bits] – Stammdaten, die zuhause bleiben"
 description: "[ok-bits] verwaltet Kunden, Projekte, Zugangsdaten und Dokumente auf deinem eigenen Server. 30 Tage kostenlos testen, danach ab 54 € im Jahr."
 permalink: /bits/
 footerProducts: "[ok-bits]"
-versions:
-  - { tag: Solo, name: bits Solo, sub: "Für Einzelunternehmer:innen & Freelancer", price: "54 €", items: ["1 Nutzer-Login", "Unbegrenzte Kunden & Projekte", "Freitext-, Listen- & Code-Felder", "HTML-Export einzelner Einträge", "Mobile Bedienung"] }
-  - { tag: Team, name: bits Team, sub: "Für Kleinbetriebe mit mehreren Zugängen", price: "89 €", highlight: true, items: ["Alles aus Solo", "Bis zu 5 Nutzer-Logins", "Rollen: Admin, Editor, Viewer", "Tab-genaue Berechtigungen", "Einträge zusammenführen & verknüpfen"] }
-  - { tag: Business, name: bits Business, sub: "Für Betriebe mit Belegen & Server-Verwaltung", price: "149 €", items: ["Alles aus Team", "Beleg-Assistent inklusive (OCR)", "Server-Tresor inklusive", "Tägliches Off-Site-Backup", "Bevorzugter Support"] }
-addons:
-  - { name: Beleg-Assistent, price: "+ 29 € / Jahr", text: "Belege fotografieren oder scannen – die Texterkennung per OCR erkennt Datum, IBAN oder PLZ direkt und legt einen Eintrag in bits an." }
-  - { name: Server-Tresor, price: "+ 19 € / Jahr", text: "Eigener Tab für Zugangsdaten, Passwörter und SSH-Zugänge – als Code-Feld mit Kopier-Button, nur für berechtigte Rollen sichtbar." }
-  - { name: Backup-Plus, price: "+ 15 € / Jahr", text: "Tägliches automatisches Backup deiner gesamten Datenbank in den Object Storage des Rechenzentrums, getrennt von deinem Server." }
-  - { name: Team-Paket, price: "+ 24 € / Jahr", text: "Fünf zusätzliche Nutzer-Logins mit eigenen Rollen – wenn dein Team über die Grundausstattung hinauswächst." }
 ---
 <section class="hero">
   <div class="hero__inner split">
@@ -59,7 +50,7 @@ addons:
       <p class="lead">Jede Version startet mit 30 Tagen kostenlosem Test auf deinem eigenen Server – keine Kreditkarte nötig, keine automatische Abbuchung danach.</p>
     </div>
     <div class="grid grid--fit">
-      {%- for v in versions %}
+      {%- for v in bits.versions %}
       <article class="card{% if v.highlight %} card--dark{% endif %}">
         <span class="kicker"{% if v.highlight %} style="color: var(--orange-light)"{% endif %}>{{ v.tag }}</span>
         <h3>{{ v.name }}</h3>
@@ -82,7 +73,7 @@ addons:
       <p class="lead">Jedes Add-on lässt sich einzeln zu Solo oder Team dazubuchen – in Business ist alles schon drin.</p>
     </div>
     <div class="grid grid--fit" style="--min: 250px">
-      {%- for a in addons %}
+      {%- for a in bits.addons %}
       <article class="card"><h3>{{ a.name }}</h3><p class="card__text">{{ a.text }}</p><strong style="color: var(--navy)">{{ a.price }}</strong></article>
       {%- endfor %}
     </div>

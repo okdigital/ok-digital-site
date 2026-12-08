@@ -1,0 +1,280 @@
+# © ok-digital UG (haftungsbeschränkt) – Editor-Konfiguration (Sveltia CMS)
+# Anmeldung: "Sign In with Token" mit einem GitHub-Token (Recht: Contents read/write)
+# Jede gespeicherte Änderung ist ein Commit auf main → GitHub Action baut und lädt hoch.
+
+backend:
+  name: github
+  repo: okdigital/ok-digital-site
+  branch: main
+  commit_messages:
+    create: "Neu: {{collection}} „{{slug}}“"
+    update: "Geändert: {{collection}} „{{slug}}“"
+    delete: "Gelöscht: {{collection}} „{{slug}}“"
+    uploadMedia: "Bild hochgeladen: {{path}}"
+    deleteMedia: "Bild gelöscht: {{path}}"
+
+media_folder: src/assets/img/uploads
+public_folder: /assets/img/uploads
+
+site_url: https://ok-digital.net
+display_url: https://ok-digital.net
+
+collections:
+  # ── Spiele ───────────────────────────────────────────────────────────
+  - name: spiele
+    label: "[micr|ok] Spiele"
+    label_singular: Spiel
+    folder: src/spiele
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: name
+    summary: "{{name}} – {{art}}"
+    fields:
+      - { name: name, label: "Name (z. B. [mem|ok])" }
+      - { name: title, label: "Seitentitel (Browser-Tab)" }
+      - { name: description, label: "Beschreibung für Suchmaschinen", widget: text }
+      - { name: permalink, label: "Adresse (z. B. /memok/)" }
+      - { name: order, label: "Reihenfolge", widget: number, value_type: int }
+      - { name: art, label: "Spielart (z. B. Memory)" }
+      - { name: icon, label: "Symbol", widget: select, options: [slide, memory, heart, controller] }
+      - { name: tile, label: "Kachelfarbe", widget: select, options: [orange, orange-light, slate, petrol, coral] }
+      - { name: kurz, label: "Kurztext für Kacheln", widget: text }
+      - { name: app, label: "Spiel-Adresse unter /apps/ (z. B. /apps/memok/)" }
+      - { name: gameW, label: "Spielbreite in px", widget: number, value_type: int }
+      - { name: gameH, label: "Spielhöhe in px", widget: number, value_type: int }
+      - { name: lead, label: "Unterzeile oben" }
+      - { name: intro, label: "Einleitung", widget: text }
+      - { name: einsatz, label: "„So setzt du … ein“", widget: text }
+      - { name: kosten_intro, label: "Kosten: Einleitung", widget: text }
+      - { name: lizenz_label, label: "Lizenz: Bezeichnung" }
+      - { name: lizenz, label: "Lizenz: Preis" }
+      - { name: lizenz_hinweis, label: "Lizenz: Hinweis", widget: text }
+      - { name: hosting, label: "Hosting-Preis" }
+      - { name: footerProducts, label: "Produkte im Copyright-Hinweis" }
+
+  # ── Produktkarten der Startseite ─────────────────────────────────────
+  - name: produkte
+    label: Produkte (Startseite)
+    label_singular: Produkt
+    file: src/_data/products.json
+    identifier_field: name
+    fields:
+      - { name: name, label: Name }
+      - { name: logo, label: "Logo (optional)", widget: image, required: false }
+      - { name: icon, label: "Symbol (optional)", widget: select, options: [wave], required: false }
+      - { name: chip, label: "Hinweis-Chip (z. B. Bald mehr)", required: false }
+      - { name: chipStyle, label: "Chip-Stil", widget: select, options: [accent, info], required: false }
+      - { name: text, label: Text, widget: text }
+      - { name: link, label: "Link" }
+      - { name: linkText, label: "Linktext" }
+
+  # ── Menü ─────────────────────────────────────────────────────────────
+  - name: menu
+    label: Hauptmenü
+    label_singular: Menüpunkt
+    file: src/_data/menu.json
+    identifier_field: label
+    fields:
+      - { name: label, label: Bezeichnung }
+      - { name: href, label: Link }
+
+  # ── FAQ ──────────────────────────────────────────────────────────────
+  - name: faq
+    label: FAQ ([stage])
+    label_singular: Thema
+    file: src/_data/faq.json
+    identifier_field: name
+    fields:
+      - { name: name, label: Thema }
+      - name: items
+        label: Fragen
+        widget: list
+        summary: "{{fields.q}}"
+        fields:
+          - { name: id, label: "Sprungadresse (nur a–z, 0–9, Bindestrich)" }
+          - { name: q, label: Frage }
+          - { name: a, label: "Antwort (ein Eintrag pro Absatz)", widget: list, field: { name: p, label: Absatz, widget: text } }
+
+  # ── Einstellungen und Produktdaten ───────────────────────────────────
+  - name: daten
+    label: Einstellungen & Preise
+    files:
+      - name: site
+        label: Allgemein (Hinweisleiste, Footer)
+        file: src/_data/site.json
+        fields:
+          - { name: name, label: Name }
+          - { name: company, label: Firma }
+          - { name: url, label: Website-Adresse }
+          - { name: lang, label: Sprache }
+          - { name: description, label: "Beschreibung für Suchmaschinen", widget: text }
+          - { name: contactUrl, label: Kontakt-Link }
+          - { name: appsBase, label: "Server der Spiele (für /apps/)" }
+          - name: notice
+            label: Hinweisleiste (Startseite)
+            widget: object
+            fields:
+              - { name: show, label: Anzeigen, widget: boolean }
+              - { name: label, label: "Kennzeichnung (z. B. Neu:)" }
+              - { name: text, label: Text }
+              - { name: linkText, label: Button-Text }
+              - { name: href, label: Button-Link }
+          - name: legalLinks
+            label: Footer-Links
+            widget: list
+            fields: [{ name: label, label: Bezeichnung }, { name: href, label: Link }]
+          - { name: products, label: "Produktliste im Copyright-Hinweis", widget: text }
+
+      - name: microk
+        label: "[micr|ok] Übersicht & Kosten"
+        file: src/_data/microk.json
+        fields:
+          - { name: intro, label: Einleitung (Startseite), widget: text }
+          - name: overviewTile
+            label: Kachel „Über [micr|ok]“
+            widget: object
+            fields:
+              - { name: name, label: Titel }
+              - { name: art, label: Kennzeichnung }
+              - { name: text, label: Text, widget: text }
+              - { name: href, label: Link }
+              - { name: linkText, label: Linktext }
+              - { name: tile, label: Farbe, widget: select, options: [orange, orange-light, slate, petrol, coral] }
+              - { name: icon, label: Symbol, widget: select, options: [controller, slide, memory, heart] }
+          - name: comingSoon
+            label: "„Bald mehr“-Spiele"
+            widget: list
+            fields:
+              - { name: name, label: Titel }
+              - { name: art, label: Kennzeichnung }
+              - { name: text, label: Text, widget: text }
+              - { name: href, label: Link }
+              - { name: linkText, label: Linktext }
+              - { name: tile, label: Farbe, widget: select, options: [orange, orange-light, slate, petrol, coral] }
+              - { name: icon, label: Symbol, widget: select, options: [heart, controller, slide, memory] }
+          - name: costs
+            label: Kosten (Übersicht)
+            widget: list
+            fields: [{ name: label, label: Bezeichnung }, { name: value, label: Wert }]
+
+      - name: stage
+        label: "[stage] Termine & Module"
+        file: src/_data/stage.json
+        fields:
+          - name: events
+            label: Termine (vergangene werden automatisch ausgeblendet)
+            widget: list
+            fields:
+              - { name: name, label: Titel }
+              - { name: text, label: Text, widget: text }
+              - { name: date, label: Datum, widget: datetime, type: date, format: "YYYY-MM-DD" }
+          - { name: eventTypes, label: Auswahl im Anmeldeformular, widget: list }
+          - { name: personalBasis, label: "Personal: Basis-Ausstattung", widget: list }
+          - { name: personalModules, label: "Personal: Zusatzmodule", widget: list }
+          - name: businessModules
+            label: Business-Module
+            widget: list
+            fields: [{ name: name, label: Name }, { name: text, label: Text, widget: text }]
+
+      - name: sampler
+        label: "[ok-sampler] Preise & Downloads"
+        file: src/_data/sampler.json
+        fields:
+          - { name: downloadWin, label: Download Windows }
+          - { name: downloadMac, label: Download Mac }
+          - name: packages
+            label: Pakete
+            widget: list
+            fields:
+              - { name: tag, label: Kennzeichnung }
+              - { name: name, label: Name }
+              - { name: text, label: Text, widget: text }
+              - { name: price, label: Preis }
+              - { name: highlight, label: Hervorheben, widget: boolean, required: false }
+              - { name: items, label: Leistungen, widget: list }
+              - { name: cta, label: Button-Text }
+              - { name: href, label: "Digistore24-Link" }
+          - name: modules
+            label: Einzelmodule
+            widget: list
+            fields:
+              - { name: name, label: Name }
+              - { name: text, label: Text, widget: text }
+              - { name: price, label: Preis }
+              - { name: href, label: "Digistore24-Link" }
+          - name: faqs
+            label: Fragen zum Kauf
+            widget: list
+            fields: [{ name: q, label: Frage }, { name: a, label: Antwort, widget: text }]
+
+      - name: bits
+        label: "[ok-bits] Versionen & Add-ons"
+        file: src/_data/bits.json
+        fields:
+          - name: versions
+            label: Versionen
+            widget: list
+            fields:
+              - { name: tag, label: Kennzeichnung }
+              - { name: name, label: Name }
+              - { name: sub, label: Zielgruppe }
+              - { name: price, label: Preis pro Jahr }
+              - { name: highlight, label: Hervorheben, widget: boolean, required: false }
+              - { name: items, label: Leistungen, widget: list }
+          - name: addons
+            label: Add-ons
+            widget: list
+            fields: [{ name: name, label: Name }, { name: price, label: Preis }, { name: text, label: Text, widget: text }]
+
+      - name: tongen
+        label: tongen
+        file: src/_data/tongen.json
+        fields:
+          - { name: orderApp, label: "Bestell-Link App (Digistore24)" }
+          - { name: orderEditor, label: "Bestell-Link Editor (Digistore24)" }
+          - name: features
+            label: Funktionen
+            widget: list
+            fields: [{ name: title, label: Titel }, { name: text, label: Text, widget: text }]
+          - name: sets
+            label: Vorlagen-Sets
+            widget: list
+            fields: [{ name: count, label: Anzahl Übungen, widget: number, value_type: int }, { name: name, label: Name }, { name: text, label: Text }]
+
+  # ── Rechtstexte ──────────────────────────────────────────────────────
+  # Rohtext-Modus, damit die Sprungmarken und Tabellen (HTML) erhalten bleiben
+  - name: rechtliches
+    label: Impressum, Datenschutz, AGB
+    files:
+      - name: impressum
+        label: Impressum
+        file: src/impressum.md
+        fields:
+          - { name: layout, label: Layout, widget: hidden }
+          - { name: title, label: Titel }
+          - { name: description, label: Beschreibung, widget: text }
+          - { name: permalink, label: Adresse, widget: hidden }
+          - { name: intro, label: Einleitung }
+          - { name: body, label: Text, widget: markdown, modes: [raw] }
+      - name: datenschutz
+        label: Datenschutzerklärung
+        file: src/datenschutz.md
+        fields:
+          - { name: layout, label: Layout, widget: hidden }
+          - { name: title, label: Titel }
+          - { name: description, label: Beschreibung, widget: text }
+          - { name: permalink, label: Adresse, widget: hidden }
+          - { name: intro, label: "Stand (z. B. Stand: 8. Dezember 2026)" }
+          - { name: body, label: Text, widget: markdown, modes: [raw] }
+      - name: agb
+        label: AGB
+        file: src/agb.md
+        fields:
+          - { name: layout, label: Layout, widget: hidden }
+          - { name: title, label: Titel }
+          - { name: heading, label: Überschrift }
+          - { name: description, label: Beschreibung, widget: text }
+          - { name: permalink, label: Adresse, widget: hidden }
+          - { name: agbPdf, label: "Link zum AGB-PDF" }
+          - { name: body, label: Text, widget: markdown, modes: [raw] }

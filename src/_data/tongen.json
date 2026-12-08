@@ -1,0 +1,77 @@
+{
+  "orderApp": "#",
+  "orderEditor": "#",
+  "features": [
+    {
+      "title": "Kurve statt Knopfdruck",
+      "text": "Tonhöhe und Lautstärke folgen einem Verlauf über die Zeit – mit Text- oder Emoji-Markierungen und Countdown an jedem Punkt."
+    },
+    {
+      "title": "Anpassen beim Abspielen",
+      "text": "Sitzungsdauer, Tempo, Hintergrund und Punktfarbe änderst du direkt in der laufenden Übung – mit einem Fingertipp."
+    },
+    {
+      "title": "Gehirnwellen-Schicht",
+      "text": "Binaurale Schwebung und ruhige Klangsphären als eigene Klangebene unter der Übung. Am besten mit Kopfhörern."
+    },
+    {
+      "title": "Eigenes Hintergrundbild",
+      "text": "Fotos hochladen, mehrfach wechseln – plus die Blume des Lebens als animierte Extra-Ebene."
+    },
+    {
+      "title": "Teilen & übernehmen",
+      "text": "Eine tongen mit allen Einstellungen als Datei verschicken – andere importieren sie mit einem Tipp und atmen mit."
+    },
+    {
+      "title": "Einmal installiert, immer dabei",
+      "text": "Als PWA direkt vom Homescreen startbar und auch offline nutzbar."
+    }
+  ],
+  "sets": [
+    {
+      "count": 3,
+      "name": "Atemübungen",
+      "text": "4-7-8, Box-Atmung, ruhige Einsteiger-Übung"
+    },
+    {
+      "count": 7,
+      "name": "Chakren-Atmung",
+      "text": "Solfeggio-Frequenzen, Punkt auf Höhe des jeweiligen Chakras"
+    },
+    {
+      "count": 7,
+      "name": "Crossfit-Training",
+      "text": "40/20-Intervalle für einzelne Körperregionen"
+    },
+    {
+      "count": 5,
+      "name": "Leistungsatmung",
+      "text": "Box Breathing, Wim Hof & mehr für Extremsituationen"
+    },
+    {
+      "count": 6,
+      "name": "Gehirnwellen & Klangsphären",
+      "text": "Binaurale Schwebung von Delta bis Beta, Kopfhörer empfohlen"
+    },
+    {
+      "count": 6,
+      "name": "Tiefe Klangsphären",
+      "text": "Sehr tiefe Klangteppiche – Erdung, Ozean, Höhle, Nachtflug"
+    },
+    {
+      "count": 1,
+      "name": "Meditation",
+      "text": "Eine lange, ruhige Übung zum Entspannen"
+    },
+    {
+      "count": 2,
+      "name": "Sport & Aktivität",
+      "text": "Intervall-Timer und Glocke für Aktivitätswechsel"
+    },
+    {
+      "count": 3,
+      "name": "Verspielt",
+      "text": "Abwechslungsreiche Klang- und Bewegungsmuster"
+    }
+  ]
+}

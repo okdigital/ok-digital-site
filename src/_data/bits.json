@@ -1,0 +1,66 @@
+{
+  "versions": [
+    {
+      "tag": "Solo",
+      "name": "bits Solo",
+      "sub": "Für Einzelunternehmer:innen & Freelancer",
+      "price": "54 €",
+      "items": [
+        "1 Nutzer-Login",
+        "Unbegrenzte Kunden & Projekte",
+        "Freitext-, Listen- & Code-Felder",
+        "HTML-Export einzelner Einträge",
+        "Mobile Bedienung"
+      ]
+    },
+    {
+      "tag": "Team",
+      "name": "bits Team",
+      "sub": "Für Kleinbetriebe mit mehreren Zugängen",
+      "price": "89 €",
+      "highlight": true,
+      "items": [
+        "Alles aus Solo",
+        "Bis zu 5 Nutzer-Logins",
+        "Rollen: Admin, Editor, Viewer",
+        "Tab-genaue Berechtigungen",
+        "Einträge zusammenführen & verknüpfen"
+      ]
+    },
+    {
+      "tag": "Business",
+      "name": "bits Business",
+      "sub": "Für Betriebe mit Belegen & Server-Verwaltung",
+      "price": "149 €",
+      "items": [
+        "Alles aus Team",
+        "Beleg-Assistent inklusive (OCR)",
+        "Server-Tresor inklusive",
+        "Tägliches Off-Site-Backup",
+        "Bevorzugter Support"
+      ]
+    }
+  ],
+  "addons": [
+    {
+      "name": "Beleg-Assistent",
+      "price": "+ 29 € / Jahr",
+      "text": "Belege fotografieren oder scannen – die Texterkennung per OCR erkennt Datum, IBAN oder PLZ direkt und legt einen Eintrag in bits an."
+    },
+    {
+      "name": "Server-Tresor",
+      "price": "+ 19 € / Jahr",
+      "text": "Eigener Tab für Zugangsdaten, Passwörter und SSH-Zugänge – als Code-Feld mit Kopier-Button, nur für berechtigte Rollen sichtbar."
+    },
+    {
+      "name": "Backup-Plus",
+      "price": "+ 15 € / Jahr",
+      "text": "Tägliches automatisches Backup deiner gesamten Datenbank in den Object Storage des Rechenzentrums, getrennt von deinem Server."
+    },
+    {
+      "name": "Team-Paket",
+      "price": "+ 24 € / Jahr",
+      "text": "Fünf zusätzliche Nutzer-Logins mit eigenen Rollen – wenn dein Team über die Grundausstattung hinauswächst."
+    }
+  ]
+}

@@ -4,7 +4,8 @@
 export default function (eleventyConfig) {
   // Statische Dateien 1:1 übernehmen
   eleventyConfig.addPassthroughCopy("src/assets");
-  eleventyConfig.addPassthroughCopy({ "src/static": "/" }); // z. B. .htaccess, robots.txt
+  eleventyConfig.addPassthroughCopy({ "src/static": "/" }); // z. B. .htaccess
+  eleventyConfig.ignores.add("src/static/**"); // nur kopieren, nicht als Vorlage verarbeiten (z. B. /admin/)
 
   // Aktuelles Jahr, z. B. für den Copyright-Hinweis
   eleventyConfig.addShortcode("year", () => String(new Date().getFullYear()));

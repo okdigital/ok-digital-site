@@ -78,7 +78,33 @@ Mindest-Ausfüllzeit, max. 5 Anfragen pro 10 Minuten und IP.
 - Der Ordner `/apps/` (Spiele) auf dem Server bleibt unberührt.
 - `sitemap.xml` und `robots.txt` werden beim Bauen erzeugt.
 
+## Editor im Browser (/admin/)
+
+Unter `https://ok-digital.net/admin/` (lokal: `http://localhost:8080/admin/`) läuft Sveltia CMS.
+Bearbeitbar: Spiele, Produktkarten, Menü, FAQ, Hinweisleiste, Footer, micr|ok-Kosten,
+stage-Termine und -Module, Preise von ok-sampler/bits, tongen, Impressum, Datenschutz, AGB.
+Seitenaufbau und Layout bleiben in den `.njk`-Dateien.
+
+Anmeldung: „Sign In with Token“ → GitHub-Token (Fine-grained, nur dieses Repository,
+Recht „Contents: Read and write“). Jedes Speichern ist ein Commit auf `main`.
+
+## Automatisch hochladen (GitHub Action)
+
+`.github/workflows/deploy.yml` baut bei jedem Push auf `main` und lädt `_site/` per FTPS
+zu Alfahosting – nur geänderte Dateien. Einmalig in GitHub unter
+*Settings → Secrets and variables → Actions* anlegen:
+
+| Secret | Beispiel |
+| --- | --- |
+| `FTP_SERVER` | FTP-Server aus dem Alfahosting-Kundenbereich |
+| `FTP_USERNAME` | FTP-Benutzer |
+| `FTP_PASSWORD` | FTP-Passwort |
+| `FTP_SERVER_DIR` | erst Vorschau-Ordner (z. B. `/neu/`), nach Abnahme das Webverzeichnis |
+
+Unterstützt der Tarif kein FTPS, unter *Variables* `FTP_PROTOCOL = ftp` setzen.
+Die Action löscht nur Dateien, die sie selbst hochgeladen hat (`/apps/` bleibt).
+
 ## Stand
 
-Phase 4 von 6 (Technik). Nächste Phase: Editor (Sveltia CMS) und automatisches Hochladen per GitHub Action.
+Phase 5 von 6 (Editor + automatisches Hochladen). Nächste Phase: Vorschau testen, Abnahme, Umschalten.
 Offen: Digistore24-Links (tongen, Visualizer-Modul), Download-Links ok-sampler, AGB-PDF lokal ablegen.
