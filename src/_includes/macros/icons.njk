@@ -27,7 +27,7 @@
   <span class="tile__icon">{{ icon(t.icon) }}</span>
   <span class="tile__art">{{ t.art }}</span>
   <strong>{{ t.name }}</strong>
-  <span class="tile__text">{{ t.text }}</span>
-  <span class="tile__more">{{ t.linkText }} →</span>
+  <span class="tile__text">{{ t.text_sie if (tone == "sie" and t.text_sie) else t.text }}</span>
+  <span class="tile__more">{{ t.linkText_sie if (tone == "sie" and t.linkText_sie) else t.linkText }} →</span>
 </a>
 {% endmacro %}

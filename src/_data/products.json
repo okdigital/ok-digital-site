@@ -4,14 +4,16 @@
     "logo": "/assets/img/stage-logo.png",
     "text": "Die smarte Daten-Management-Lösung für dein Unternehmen. [stage] verwaltet User-, Kunden- und Projektdaten genau so, wie du sie brauchst. Mit dem Speichermodul [space] und automatischem Back-up sind deine Daten sicher – und dank Offline-Tools auch ohne Internet erreichbar.",
     "link": "/main-stage/",
-    "linkText": "Zu [stage]"
+    "linkText": "Zu [stage]",
+    "text_sie": "Die smarte Daten-Management-Lösung für Ihr Unternehmen. [stage] verwaltet User-, Kunden- und Projektdaten genau so, wie Sie sie brauchen. Mit dem Speichermodul [space] und automatischem Back-up sind Ihre Daten sicher – und dank Offline-Tools auch ohne Internet erreichbar."
   },
   {
     "name": "tongen",
     "icon": "wave",
     "text": "Dein persönlicher Atem- & Rhythmus-Trainer als App. Einmal tief durchatmen – und dann im eigenen Takt weiter.",
     "link": "/tongen/",
-    "linkText": "tongen entdecken"
+    "linkText": "tongen entdecken",
+    "text_sie": "Ihr persönlicher Atem- & Rhythmus-Trainer als App. Einmal tief durchatmen – und dann im eigenen Takt weiter."
   },
   {
     "name": "[ok-lager] WAWI",
@@ -19,7 +21,8 @@
     "chipStyle": "info",
     "text": "Flexible Open-Source-Warenwirtschaft für den E-Commerce. Bestände, Aufträge und Kunden an einem Ort – und problemlos an deinen bestehenden Shop angebunden.",
     "link": "/main-stage/",
-    "linkText": "Mehr bei [stage]"
+    "linkText": "Mehr bei [stage]",
+    "text_sie": "Flexible Open-Source-Warenwirtschaft für den E-Commerce. Bestände, Aufträge und Kunden an einem Ort – und problemlos an Ihren bestehenden Shop angebunden."
   },
   {
     "name": "[ok-bits]",
@@ -27,7 +30,8 @@
     "chipStyle": "accent",
     "text": "Stammdaten, die zuhause bleiben. Kunden, Projekte, Zugangsdaten und Dokumente – aufgeräumt auf deinem eigenen Server, mit Rollen fürs Team. Solo ab 54 € im Jahr.",
     "link": "/bits/",
-    "linkText": "Zu [ok-bits]"
+    "linkText": "Zu [ok-bits]",
+    "text_sie": "Stammdaten, die im Haus bleiben. Kunden, Projekte, Zugangsdaten und Dokumente – geordnet auf Ihrem eigenen Server, mit Rollen fürs Team. Solo ab 54 € im Jahr."
   },
   {
     "name": "[ok-sampler]",
@@ -35,7 +39,8 @@
     "chipStyle": "accent",
     "text": "Dein Studio passt in ein Fenster: Desktop-Sampler für Windows und Mac mit Pad-Grid, Step-Sequencer, Song-Arranger und Synth – plus Handy-App für Ideen unterwegs. Einmalkauf, kein Abo.",
     "link": "/ok-sampler/",
-    "linkText": "Zum [ok-sampler]"
+    "linkText": "Zum [ok-sampler]",
+    "text_sie": "Ihr Studio passt in ein Fenster: Desktop-Sampler für Windows und Mac mit Pad-Grid, Step-Sequencer, Song-Arranger und Synth – plus Handy-App für Ideen unterwegs. Einmalkauf, kein Abo."
   },
   {
     "name": "[ok-time]",
@@ -50,6 +55,8 @@
     "chip": "Bald mehr",
     "text": "Die Details folgen in Kürze – wenn du jetzt schon neugierig bist, sprich uns einfach an.",
     "link": "/kontakt/",
-    "linkText": "Frag uns"
+    "linkText": "Frag uns",
+    "text_sie": "Die Details folgen in Kürze – wenn Sie schon jetzt neugierig sind, sprechen Sie uns gern an.",
+    "linkText_sie": "Fragen Sie uns"
   }
 ]

@@ -55,12 +55,14 @@
     {
       "name": "Backup-Plus",
       "price": "+ 15 € / Jahr",
-      "text": "Tägliches automatisches Backup deiner gesamten Datenbank in den Object Storage des Rechenzentrums, getrennt von deinem Server."
+      "text": "Tägliches automatisches Backup deiner gesamten Datenbank in den Object Storage des Rechenzentrums, getrennt von deinem Server.",
+      "text_sie": "Tägliches automatisches Backup Ihrer gesamten Datenbank in den Object Storage des Rechenzentrums, getrennt von Ihrem Server."
     },
     {
       "name": "Team-Paket",
       "price": "+ 24 € / Jahr",
-      "text": "Fünf zusätzliche Nutzer-Logins mit eigenen Rollen – wenn dein Team über die Grundausstattung hinauswächst."
+      "text": "Fünf zusätzliche Nutzer-Logins mit eigenen Rollen – wenn dein Team über die Grundausstattung hinauswächst.",
+      "text_sie": "Fünf zusätzliche Nutzer-Logins mit eigenen Rollen – wenn Ihr Team über die Grundausstattung hinauswächst."
     }
   ]
 }

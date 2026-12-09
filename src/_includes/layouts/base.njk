@@ -1,20 +1,31 @@
 <!doctype html>
-<html lang="{{ site.lang }}">
+<html lang="{{ site.lang }}" data-anrede="{{ tone }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
-  <meta name="description" content="{{ description or site.description }}">
+  <title>{% set t = (title_sie if tone == "sie" and title_sie) or title %}{% if t %}{{ t }} | {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ (description_sie if tone == "sie" and description_sie) or description or site.description }}">
   <meta name="author" content="{{ site.company }}">
   <meta name="copyright" content="© {% year %} {{ site.company }}">
   {% if noindex %}<meta name="robots" content="noindex">{% endif %}
-  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  {%- set duUrl = page.url.slice(4) if tone == "sie" else page.url %}
+  <link rel="canonical" href="{{ site.url }}{{ duUrl }}">
+  <meta name="ok-anrede-alt" content="{{ duUrl if tone == 'sie' else '/sie' + page.url }}">
   <meta property="og:title" content="{{ title or site.name }}">
-  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:description" content="{{ (description_sie if tone == "sie" and description_sie) or description or site.description }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <meta property="og:locale" content="de_DE">
   <link rel="icon" href="/assets/img/favicon.png">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    // Menü per JS + gewählte Anrede (Moin/Guten Tag) – nur im Browser gespeichert, kein Cookie
+    (function () {
+      var d = document.documentElement; d.classList.add("js");
+      try {
+        var p = localStorage.getItem("ok-anrede"), m = document.querySelector('meta[name="ok-anrede-alt"]');
+        if (p && m && p !== d.getAttribute("data-anrede")) location.replace(m.content + location.search + location.hash);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>

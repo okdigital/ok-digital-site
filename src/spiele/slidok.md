@@ -8,6 +8,7 @@ art: Schiebepuzzle
 icon: slide
 tile: orange-light
 kurz: Teile verschieben, bis das Bild steht – so kommt deine Botschaft mit Aha-Moment an. Auch per QR-Code aufs Handy.
+kurz_sie: Teile verschieben, bis das Bild steht – so kommt Ihre Botschaft mit Aha-Moment an. Auch per QR-Code aufs Handy.
 app: /apps/heart_iframe/
 gameW: 650
 gameH: 550

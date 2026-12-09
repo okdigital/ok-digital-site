@@ -75,7 +75,8 @@
   "faqs": [
     {
       "q": "Wie aktiviere ich meine Lizenz?",
-      "a": "Nach dem Kauf bekommst du deinen Lizenzschlüssel per E-Mail von Digistore24. Trag ihn beim ersten Start von [ok-sampler] ein, um dein Paket freizuschalten."
+      "a": "Nach dem Kauf bekommst du deinen Lizenzschlüssel per E-Mail von Digistore24. Trag ihn beim ersten Start von [ok-sampler] ein, um dein Paket freizuschalten.",
+      "a_sie": "Nach dem Kauf erhalten Sie Ihren Lizenzschlüssel per E-Mail von Digistore24. Tragen Sie ihn beim ersten Start von [ok-sampler] ein, um Ihr Paket freizuschalten."
     },
     {
       "q": "Läuft [ok-sampler] auf Windows und Mac?",

@@ -4,6 +4,7 @@
       <img src="/assets/img/logo-weiss.png" alt="{{ site.name }} – zur Startseite" width="650" height="117">
     </a>
     <div class="site-header__actions">
+      {% set cls = "tone-switch--header" %}{% include "partials/tone-switch.njk" %}
       <a class="btn btn--primary site-header__contact" href="{{ site.contactUrl }}"{% if site.contactUrl | isActive(page.url) %} aria-current="page"{% endif %}>Kontakt</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hauptmenue" aria-label="Menü öffnen" data-menu-btn hidden>
         <span class="menu-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -13,6 +14,7 @@
       {%- for item in menu %}
       <a href="{{ item.href }}"{% if item.href | isActive(page.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
+      {% set cls = "tone-switch--menu" %}{% include "partials/tone-switch.njk" %}
     </nav>
   </div>
 </header>

@@ -60,7 +60,8 @@ function finish(bool $ok, string $form = '', string $message = ''): never
         echo json_encode(['ok' => $ok, 'message' => $message], JSON_UNESCAPED_UNICODE);
         exit;
     }
-    $target = $ok ? '/danke/' . ($form ? '?formular=' . rawurlencode($form) : '') : '/formular-fehler/';
+    $prefix = (($_POST['anrede'] ?? '') === 'sie') ? '/sie' : '';
+    $target = $prefix . ($ok ? '/danke/' . ($form ? '?formular=' . rawurlencode($form) : '') : '/formular-fehler/');
     header('Location: ' . $target, true, 303);
     exit;
 }

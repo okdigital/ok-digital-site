@@ -7,7 +7,8 @@
     "href": "/microk/",
     "linkText": "Mehr erfahren",
     "tile": "orange",
-    "icon": "controller"
+    "icon": "controller",
+    "text_sie": "Kleine Spiele fürs Marketing – mit Ihren Bildern, Texten und Sounds, ganz in Ihrer CI."
   },
   "comingSoon": [
     {
@@ -17,13 +18,27 @@
       "href": "https://herzensspiele.ok-digital.net/",
       "linkText": "Jetzt spielen",
       "tile": "coral",
-      "icon": "heart"
+      "icon": "heart",
+      "text_sie": "Spiele für Sie und Ihre Liebsten: Send Hearts, Domino, Pfeilwerk, Leitwerk und Gleisweichen – allein oder zu mehreren im WLAN, auch offline."
     }
   ],
   "costs": [
-    { "label": "Hosting", "value": "ab 3 € / Monat pro Lizenz" },
-    { "label": "Laufzeit", "value": "1 Monat zum Monatsende kündbar" },
-    { "label": "Grafische Bearbeitung", "value": "80 € / Stunde" },
-    { "label": "Weitere Programmierung", "value": "85 € / Stunde" }
-  ]
+    {
+      "label": "Hosting",
+      "value": "ab 3 € / Monat pro Lizenz"
+    },
+    {
+      "label": "Laufzeit",
+      "value": "1 Monat zum Monatsende kündbar"
+    },
+    {
+      "label": "Grafische Bearbeitung",
+      "value": "80 € / Stunde"
+    },
+    {
+      "label": "Weitere Programmierung",
+      "value": "85 € / Stunde"
+    }
+  ],
+  "intro_sie": "[micr|ok] kommt von Microgames: kleine Spiele, mit denen Sie Kunden, Partner und Freunde spielerisch erreichen – und Ihre Inhalte besser in Erinnerung bleiben. Sie bestimmen Bilder, Texte und Sounds, ganz in Ihrer CI, mit Timer und Rangliste, online wie offline. Ohne Abo, ganz nach Bedarf buchbar."
 }

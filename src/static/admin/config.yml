@@ -40,6 +40,7 @@ collections:
       - { name: icon, label: "Symbol", widget: select, options: [slide, memory, heart, controller] }
       - { name: tile, label: "Kachelfarbe", widget: select, options: [orange, orange-light, slate, petrol, coral] }
       - { name: kurz, label: "Kurztext für Kacheln", widget: text }
+      - { name: kurz_sie, label: "Kurztext – Sie-Fassung (optional)", widget: text, required: false }
       - { name: app, label: "Spiel-Adresse unter /apps/ (z. B. /apps/memok/)" }
       - { name: gameW, label: "Spielbreite in px", widget: number, value_type: int }
       - { name: gameH, label: "Spielhöhe in px", widget: number, value_type: int }
@@ -66,8 +67,10 @@ collections:
       - { name: chip, label: "Hinweis-Chip (z. B. Bald mehr)", required: false }
       - { name: chipStyle, label: "Chip-Stil", widget: select, options: [accent, info], required: false }
       - { name: text, label: Text, widget: text }
+      - { name: text_sie, label: "Text – Sie-Fassung (optional)", widget: text, required: false }
       - { name: link, label: "Link" }
       - { name: linkText, label: "Linktext" }
+      - { name: linkText_sie, label: "Linktext – Sie-Fassung (optional)", widget: string, required: false }
 
   # ── Menü ─────────────────────────────────────────────────────────────
   - name: menu
@@ -118,6 +121,7 @@ collections:
               - { name: show, label: Anzeigen, widget: boolean }
               - { name: label, label: "Kennzeichnung (z. B. Neu:)" }
               - { name: text, label: Text }
+              - { name: text_sie, label: "Text – Sie-Fassung (optional)", widget: string, required: false }
               - { name: linkText, label: Button-Text }
               - { name: href, label: Button-Link }
           - name: legalLinks
@@ -131,6 +135,7 @@ collections:
         file: src/_data/microk.json
         fields:
           - { name: intro, label: Einleitung (Startseite), widget: text }
+          - { name: intro_sie, label: "Einleitung – Sie-Fassung (optional)", widget: text, required: false }
           - name: overviewTile
             label: Kachel „Über [micr|ok]“
             widget: object
@@ -138,17 +143,19 @@ collections:
               - { name: name, label: Titel }
               - { name: art, label: Kennzeichnung }
               - { name: text, label: Text, widget: text }
+              - { name: text_sie, label: "Text – Sie-Fassung (optional)", widget: text, required: false }
               - { name: href, label: Link }
               - { name: linkText, label: Linktext }
               - { name: tile, label: Farbe, widget: select, options: [orange, orange-light, slate, petrol, coral] }
               - { name: icon, label: Symbol, widget: select, options: [controller, slide, memory, heart] }
           - name: comingSoon
-            label: "„Bald mehr“-Spiele"
+            label: "Weitere Spiele (z. B. Herzensspiele, „Bald mehr“)"
             widget: list
             fields:
               - { name: name, label: Titel }
               - { name: art, label: Kennzeichnung }
               - { name: text, label: Text, widget: text }
+              - { name: text_sie, label: "Text – Sie-Fassung (optional)", widget: text, required: false }
               - { name: href, label: Link }
               - { name: linkText, label: Linktext }
               - { name: tile, label: Farbe, widget: select, options: [orange, orange-light, slate, petrol, coral] }
@@ -168,6 +175,7 @@ collections:
             fields:
               - { name: name, label: Titel }
               - { name: text, label: Text, widget: text }
+              - { name: text_sie, label: "Text – Sie-Fassung (optional)", widget: text, required: false }
               - { name: date, label: Datum, widget: datetime, type: date, format: "YYYY-MM-DD" }
           - { name: eventTypes, label: Auswahl im Anmeldeformular, widget: list }
           - { name: personalBasis, label: "Personal: Basis-Ausstattung", widget: list }
@@ -175,7 +183,7 @@ collections:
           - name: businessModules
             label: Business-Module
             widget: list
-            fields: [{ name: name, label: Name }, { name: text, label: Text, widget: text }]
+            fields: [{ name: name, label: Name }, { name: text, label: Text, widget: text }, { name: text_sie, label: "Text – Sie-Fassung (optional)", widget: text, required: false }]
 
       - name: sampler
         label: "[ok-sampler] Preise & Downloads"
@@ -206,7 +214,7 @@ collections:
           - name: faqs
             label: Fragen zum Kauf
             widget: list
-            fields: [{ name: q, label: Frage }, { name: a, label: Antwort, widget: text }]
+            fields: [{ name: q, label: Frage }, { name: a, label: Antwort, widget: text }, { name: a_sie, label: "Antwort – Sie-Fassung (optional)", widget: text, required: false }]
 
       - name: bits
         label: "[ok-bits] Versionen & Add-ons"
@@ -225,7 +233,7 @@ collections:
           - name: addons
             label: Add-ons
             widget: list
-            fields: [{ name: name, label: Name }, { name: price, label: Preis }, { name: text, label: Text, widget: text }]
+            fields: [{ name: name, label: Name }, { name: price, label: Preis }, { name: text, label: Text, widget: text }, { name: text_sie, label: "Text – Sie-Fassung (optional)", widget: text, required: false }]
 
       - name: oktime
         label: "[ok-time] Funktionen & Vorteile"
@@ -240,7 +248,7 @@ collections:
           - name: benefits
             label: Vorteile
             widget: list
-            fields: [{ name: title, label: Titel }, { name: text, label: Text }]
+            fields: [{ name: title, label: Titel }, { name: text, label: Text }, { name: title_sie, label: "Titel – Sie-Fassung (optional)", widget: string, required: false }, { name: text_sie, label: "Text – Sie-Fassung (optional)", widget: string, required: false }]
 
       - name: tongen
         label: tongen
@@ -251,7 +259,7 @@ collections:
           - name: features
             label: Funktionen
             widget: list
-            fields: [{ name: title, label: Titel }, { name: text, label: Text, widget: text }]
+            fields: [{ name: title, label: Titel }, { name: text, label: Text, widget: text }, { name: text_sie, label: "Text – Sie-Fassung (optional)", widget: text, required: false }]
           - name: sets
             label: Vorlagen-Sets
             widget: list

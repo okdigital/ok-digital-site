@@ -1,0 +1,6 @@
+{%- set duUrl = page.url.slice(4) if tone == "sie" else page.url -%}
+{%- set sieUrl = page.url if tone == "sie" else "/sie" + page.url -%}
+<div class="tone-switch {{ cls }}" role="group" aria-label="Anrede wählen">
+  <a data-no-tone href="{{ duUrl }}" data-anrede-set="du"{% if tone != "sie" %} aria-current="true"{% endif %} title="Norddeutsch, per Du">Moin</a>
+  <a data-no-tone href="{{ sieUrl }}" data-anrede-set="sie"{% if tone == "sie" %} aria-current="true"{% endif %} title="Förmlich, per Sie">Guten Tag</a>
+</div><!--/tone-switch-->

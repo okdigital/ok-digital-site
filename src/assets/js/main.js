@@ -7,6 +7,11 @@
   const notice = document.getElementById("notice");
   notice?.querySelector("[data-close-notice]")?.addEventListener("click", () => { notice.hidden = true; });
 
+  // Anrede merken (Moin | Guten Tag) – nur im Browser, kein Cookie
+  document.querySelectorAll("[data-anrede-set]").forEach((a) =>
+    a.addEventListener("click", () => { try { localStorage.setItem("ok-anrede", a.dataset.anredeSet); } catch (e) {} })
+  );
+
   // Hamburger-Menü
   const menuBtn = document.querySelector("[data-menu-btn]");
   const menu = document.getElementById("hauptmenue");

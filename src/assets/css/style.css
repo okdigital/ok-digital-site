@@ -166,16 +166,28 @@ p { margin: 0; }
 .site-header__actions { display: flex; align-items: center; gap: 10px; }
 .site-header__contact {
   padding: 8px 18px; min-height: 44px; border-radius: 6px 18px 6px 6px;
-  background: transparent; color: var(--white); border: 2px solid var(--orange);
+  background: transparent; color: var(--white); border: 2px solid var(--white);
 }
-.site-header__contact:hover { background: var(--orange); color: var(--navy); }
-.site-header__contact[aria-current="page"] { background: var(--orange); color: var(--navy); }
+.site-header__contact:hover { border-color: var(--orange); background: var(--orange); color: var(--navy); }
+.site-header__contact[aria-current="page"] { border-color: var(--orange); background: var(--orange); color: var(--navy); }
 
 .menu-btn {
   width: 46px; height: 44px; display: grid; place-items: center; cursor: pointer;
-  background: transparent; border: 2px solid var(--slate); border-radius: 6px 18px 6px 6px; color: var(--white);
+  background: transparent; border: 2px solid var(--white); border-radius: 6px 18px 6px 6px; color: var(--white);
 }
-.menu-btn:hover, .menu-btn[aria-expanded="true"] { border-color: var(--orange); }
+.menu-btn:hover, .menu-btn[aria-expanded="true"] { border-color: var(--orange); color: var(--orange); }
+
+/* Anrede-Umschalter Moin | Guten Tag */
+.tone-switch { display: inline-flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 2px; font-size: .8125rem; white-space: nowrap; }
+.tone-switch a { color: var(--on-dark-soft); text-decoration: none; padding: 6px 11px; border-radius: 999px; line-height: 1.2; }
+.tone-switch a:hover { color: var(--orange-light); }
+.tone-switch a[aria-current="true"] { background: rgba(255,255,255,.14); color: var(--white); font-weight: bold; }
+.tone-switch--menu { display: none; }
+@media (max-width: 760px) {
+  .tone-switch--header { display: none; }
+  .js .tone-switch--menu { display: inline-flex; align-self: flex-start; margin: 10px 6px 4px; }
+  .js .site-nav .tone-switch a { padding: 8px 14px; font-size: .875rem; border-top: 0; }
+}
 .menu-btn__bars { position: relative; width: 20px; height: 14px; display: block; }
 .menu-btn__bars span {
   position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor;

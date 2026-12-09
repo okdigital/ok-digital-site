@@ -3,8 +3,9 @@ layout: layouts/base.njk
 title: Software, Hosting und Microgames aus dem Norden
 description: ok-digital entwickelt Software, die Menschen, Daten und Abläufe zusammenbringt – und hostet sie gleich mit. Von der Idee bis zum laufenden Betrieb.
 showNotice: true
+sie: true
 ---
-{% from "macros/icons.njk" import icon, gameTile %}
+{% from "macros/icons.njk" import icon, gameTile with context %}
 <section class="hero hero--landscape">
   <svg class="hero__mountains" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 210 C120 170 220 190 330 150 C440 110 520 160 640 130 C760 100 860 140 980 110 C1100 80 1220 130 1340 105 L1440 95 L1440 420 L0 420 Z" fill="#55677F" opacity="0.55"/>
@@ -14,10 +15,10 @@ showNotice: true
   <div class="hero__inner stack stack--md">
     <p class="kicker">Open Minds | Open Code</p>
     <h1 class="hero__claim">real | hybrid | digital</h1>
-    <p class="hero__lead">Moin! Wir entwickeln Software, die Menschen, Daten und Abläufe zusammenbringt – und hosten sie dir gleich mit. Von der Idee bis zum laufenden Betrieb.</p>
+    <p class="hero__lead">{% du %}Moin! Wir entwickeln Software, die Menschen, Daten und Abläufe zusammenbringt – und hosten sie dir gleich mit. Von der Idee bis zum laufenden Betrieb.{% enddu %}{% sie %}Guten Tag! Wir entwickeln Software, die Menschen, Daten und Abläufe zusammenbringt – und hosten sie auf Wunsch gleich mit. Von der Idee bis zum laufenden Betrieb.{% endsie %}</p>
     <div class="row mt-s">
       <a class="btn btn--primary" href="#produkte">Produkte ansehen</a>
-      <a class="btn btn--ghost-light" href="/kontakt/">Lass uns schnacken</a>
+      <a class="btn btn--ghost-light" href="/kontakt/"{% du %}>Lass uns schnacken</a>{% enddu %}{% sie %}>Sprechen Sie uns an</a>{% endsie %}
     </div>
   </div>
 </section>
@@ -26,7 +27,7 @@ showNotice: true
   <div class="container stack">
     <div class="section-head">
       <h2>Unsere Produkte</h2>
-      <p class="lead">Software aus dem Norden – gebaut für echte Abläufe. Einige Produkte sind schon live, andere stehen kurz vor dem Ablegen.</p>
+      <p class="lead">Software aus dem Norden – gebaut für echte Abläufe. {% du %}Einige Produkte sind schon live, andere stehen kurz vor dem Ablegen.{% enddu %}{% sie %}Einige Produkte sind bereits verfügbar, andere stehen kurz vor dem Start.{% endsie %}</p>
     </div>
     <div class="grid" style="--min: 340px">
       {%- for p in products %}
@@ -35,8 +36,8 @@ showNotice: true
         {%- elif p.icon %}<span class="icon-badge">{{ icon(p.icon, 28) }}</span>
         {%- elif p.chip %}<span class="chip{% if p.chipStyle %} chip--{{ p.chipStyle }}{% endif %}">{{ p.chip }}</span>{% endif %}
         <h3>{{ p.name }}</h3>
-        <p class="card__text">{{ p.text }}</p>
-        <a class="more" href="{{ p.link }}">{{ p.linkText }}</a>
+        <p class="card__text">{{ p | tx("text") }}</p>
+        <a class="more" href="{{ p.link }}">{{ p | tx("linkText") }}</a>
       </article>
       {%- endfor %}
     </div>
@@ -48,7 +49,7 @@ showNotice: true
     <img class="picture-slot" src="/assets/img/webhosting.jpg" alt="" width="800" height="600" loading="lazy">
     <div class="stack stack--md">
       <h2>Web-Hosting und Webseiten</h2>
-      <p class="lead">Ob skalierbares Datenvolumen, Mail-Server, temporäre Landingpages oder komplette Server-Strukturen – bei uns findest du die Lösung, die zu deinen Anforderungen passt. Je nach Bedarf in passenden Rechenzentren, sauber betreut.</p>
+      <p class="lead">Ob skalierbares Datenvolumen, Mail-Server, temporäre Landingpages oder komplette Server-Strukturen – {% du %}bei uns findest du die Lösung, die zu deinen Anforderungen passt.{% enddu %}{% sie %}bei uns finden Sie die Lösung, die zu Ihren Anforderungen passt.{% endsie %} Je nach Bedarf in passenden Rechenzentren, sauber betreut.</p>
       <ul class="checklist">
         <li>Webseiten – entwickelt und gehostet aus einer Hand</li>
         <li>Mail-Server und skalierbarer Speicher</li>
@@ -68,7 +69,7 @@ showNotice: true
     <div class="stack stack--md">
       <p class="kicker">Open Minds | Open Code</p>
       <h2>Digitale Aktion für eine Welt in Bewegung</h2>
-      <p class="lead">ok-digital entwickelt Software, die Interaktionen steuert – zwischen Menschen, Daten und Systemen. Mit einem breiten Portfolio an Leistungen bauen wir dir maßgeschneiderte Lösungen, ganz gleich, wie unterschiedlich deine Anforderungen sind.</p>
+      <p class="lead">ok-digital entwickelt Software, die Interaktionen steuert – zwischen Menschen, Daten und Systemen. Mit einem breiten Portfolio an Leistungen {% du %}bauen wir dir maßgeschneiderte Lösungen, ganz gleich, wie unterschiedlich deine Anforderungen sind.{% enddu %}{% sie %}bauen wir Ihnen maßgeschneiderte Lösungen, ganz gleich, wie unterschiedlich Ihre Anforderungen sind.{% endsie %}</p>
     </div>
     <div class="stack stack--sm">
       <details class="accordion" open>
@@ -76,7 +77,7 @@ showNotice: true
         <div class="accordion__body">
           <ul>
             <li>Entwicklung und Programmierung von Software zur Interaktionssteuerung</li>
-            <li>Webseiten-Programmierung und Hosting für deinen kompletten Online-Auftritt</li>
+            <li>{% du %}Webseiten-Programmierung und Hosting für deinen kompletten Online-Auftritt{% enddu %}{% sie %}Webseiten-Programmierung und Hosting für Ihren kompletten Online-Auftritt{% endsie %}</li>
             <li>Livestreaming-Plattformen mit passenden Add-ons</li>
             <li>Cloud-Programmierung und Open Source für innovative Lösungen</li>
           </ul>
@@ -84,7 +85,7 @@ showNotice: true
       </details>
       <details class="accordion">
         <summary>Erfahrung aus Live &amp; Events</summary>
-        <div class="accordion__body"><p>Wir kommen aus der Veranstaltungs- und Medientechnik. Wir wissen also, wie es ist, wenn um Punkt 20 Uhr alles laufen muss: virtuelle Planung, Bild- und Medientechnik, Show Calling, Dokumentation und Nachbearbeitung. Diese Erfahrung steckt heute in unserer Software – zuverlässig, auch wenn's mal eng wird.</p></div>
+        <div class="accordion__body"><p>Wir kommen aus der Veranstaltungs- und Medientechnik. Wir wissen also, wie es ist, wenn um Punkt 20 Uhr alles laufen muss: virtuelle Planung, Bild- und Medientechnik, Show Calling, Dokumentation und Nachbearbeitung. Diese Erfahrung steckt heute in unserer Software – {% du %}zuverlässig, auch wenn's mal eng wird.{% enddu %}{% sie %}zuverlässig, auch wenn es einmal eng wird.{% endsie %}</p></div>
       </details>
     </div>
   </div>
@@ -95,7 +96,7 @@ showNotice: true
     <div class="section-head">
       <p class="kicker">Gamification</p>
       <h2 style="font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.05">[micr|ok]</h2>
-      <p class="lead">{{ microk.intro }}</p>
+      <p class="lead">{{ microk | tx("intro") }}</p>
     </div>
     <div class="stack stack--md" data-gallery>
       <div class="gallery__controls">
@@ -105,7 +106,7 @@ showNotice: true
       <div class="gallery__track" tabindex="0" role="region" aria-label="[micr|ok] Spiele, seitlich verschiebbar">
         {{ gameTile(microk.overviewTile) }}
         {%- for s in collections.spiel | sort(false, false, "data.order") %}
-        {{ gameTile({ name: s.data.name, art: s.data.art, text: s.data.kurz, href: s.url, linkText: "Zu " + s.data.name, tile: s.data.tile, icon: s.data.icon }) }}
+        {{ gameTile({ name: s.data.name, art: s.data.art, text: (s.data.kurz_sie if tone == "sie" and s.data.kurz_sie else s.data.kurz), href: s.url, linkText: "Zu " + s.data.name, tile: s.data.tile, icon: s.data.icon }) }}
         {%- endfor %}
         {%- for t in microk.comingSoon %}{{ gameTile(t) }}{% endfor %}
       </div>
@@ -116,7 +117,7 @@ showNotice: true
 <section class="band">
   <div class="container stack center" style="max-width: 820px">
     <h2>Partner und Netzwerk</h2>
-    <p class="lead">Wir sind dein digitaler Dienstleister und Sparringspartner für neue Projektideen. Wir arbeiten für dich und mit dir – ob wir nur einen Teil übernehmen oder den kompletten Full-Service. Zuverlässig, schnell, professionell und mit ordentlich Begeisterung. Kein langes Gesabbel, sondern machen.</p>
+    <p class="lead">{% du %}Wir sind dein digitaler Dienstleister und Sparringspartner für neue Projektideen. Wir arbeiten für dich und mit dir – ob wir nur einen Teil übernehmen oder den kompletten Full-Service. Zuverlässig, schnell, professionell und mit ordentlich Begeisterung. Kein langes Gesabbel, sondern machen.{% enddu %}{% sie %}Wir sind Ihr digitaler Dienstleister und Sparringspartner für neue Projektideen. Wir arbeiten für Sie und mit Ihnen – ob wir nur einen Teil übernehmen oder den kompletten Full-Service. Zuverlässig, schnell, professionell und mit echter Begeisterung. Nicht lange reden, sondern umsetzen.{% endsie %}</p>
     <a class="btn btn--primary" href="/kontakt/">Kontakt aufnehmen</a>
   </div>
 </section>

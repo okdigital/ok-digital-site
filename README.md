@@ -108,3 +108,16 @@ Die Action löscht nur Dateien, die sie selbst hochgeladen hat (`/apps/` bleibt)
 
 Phase 5 von 6 (Editor + automatisches Hochladen). Nächste Phase: Vorschau testen, Abnahme, Umschalten.
 Offen: Digistore24-Links (tongen, Visualizer-Modul), Download-Links ok-sampler, AGB-PDF lokal ablegen.
+
+## Anrede: Moin | Guten Tag (Du / Sie)
+
+Seiten mit `sie: true` im Kopf werden zweimal gebaut: `/pfad/` (norddeutsch, per Du) und `/sie/pfad/` (per Sie).
+Der Pfad steht dann unter `path:` statt `permalink:`.
+
+- Text im Template: `{% du %}Lass uns schnacken{% enddu %}{% sie %}Sprechen Sie uns an{% endsie %}`
+- Text aus Daten: `{{ produkt | tx("text") }}` nimmt `text_sie`, falls vorhanden (im CMS: Felder „Sie-Fassung“).
+- Seitentitel/Beschreibung: `title_sie:` / `description_sie:` im Kopf der Seite.
+- Links in Sie-Seiten zeigen automatisch auf Sie-Seiten, sofern es sie gibt (eleventy.config.js, nach dem Bauen).
+- Der Umschalter erscheint nur, wo es beide Fassungen gibt. Die Wahl merkt sich der Browser (localStorage, kein Cookie).
+- Google: Sie-Seiten verweisen per canonical auf die Du-Seite, in der Sitemap steht nur die Du-Fassung.
+- Formulare schicken `anrede` mit, `senden.php` leitet dann auf `/sie/danke/` bzw. `/sie/formular-fehler/`.

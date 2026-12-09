@@ -2,14 +2,15 @@
 layout: layouts/base.njk
 title: "[ok-sampler] – Preise und Module"
 description: "[ok-sampler] als Einmalkauf: Core 25 €, Studio 49 €, Ultimate 89 € – oder einzelne Module nachkaufen. 7 Tage kostenlos testen."
-permalink: /ok-sampler-preise/
+path: /ok-sampler-preise/
+sie: true
 footerProducts: "[ok-sampler]"
 ---
 <section class="hero">
   <div class="hero__inner stack stack--md">
     <nav class="breadcrumb" aria-label="Brotkrumen"><a href="/ok-sampler/">[ok-sampler]</a> › Preise</nav>
-    <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem)">Preise, die zu deinem Setup passen.</h1>
-    <p class="hero__text">Einmalkauf statt Abo. Wähl ein Paket oder stell dir [ok-sampler] aus einzelnen Erweiterungen zusammen – die Lizenz kommt nach dem Kauf automatisch über Digistore24. Noch unsicher? 7 Tage kostenlos testen, bevor du dich entscheidest.</p>
+    <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem)">{% du %}Preise, die zu deinem Setup passen.{% enddu %}{% sie %}Preise, die zu Ihrem Setup passen.{% endsie %}</h1>
+    <p class="hero__text">{% du %}Einmalkauf statt Abo. Wähl ein Paket oder stell dir [ok-sampler] aus einzelnen Erweiterungen zusammen – die Lizenz kommt nach dem Kauf automatisch über Digistore24. Noch unsicher? 7 Tage kostenlos testen, bevor du dich entscheidest.{% enddu %}{% sie %}Einmalkauf statt Abo. Wählen Sie ein Paket oder stellen Sie sich [ok-sampler] aus einzelnen Erweiterungen zusammen – die Lizenz kommt nach dem Kauf automatisch über Digistore24. Noch unsicher? 7 Tage kostenlos testen, bevor Sie sich entscheiden.{% endsie %}</p>
     <div class="row"><a class="btn btn--ghost-light" href="/ok-sampler/#testen">Erst 7 Tage testen</a></div>
   </div>
 </section>
@@ -33,7 +34,7 @@ footerProducts: "[ok-sampler]"
 
 <section class="band">
   <div class="container stack">
-    <div class="section-head"><p class="kicker">Module</p><h2>Oder einzeln erweitern.</h2><p class="lead">Schon Core im Einsatz? Diese Module kannst du jederzeit einzeln nachkaufen.</p></div>
+    <div class="section-head"><p class="kicker">Module</p><h2>Oder einzeln erweitern.</h2><p class="lead">{% du %}Schon Core im Einsatz? Diese Module kannst du jederzeit einzeln nachkaufen.{% enddu %}{% sie %}Sie nutzen bereits Core? Diese Module können Sie jederzeit einzeln nachkaufen.{% endsie %}</p></div>
     <div class="grid grid--fit" style="--min: 240px">
       {%- for m in sampler.modules %}
       <article class="card"><h3>{{ m.name }}</h3><p class="card__text">{{ m.text }}</p><p class="price"><span class="price__amount" style="font-size: 2rem">{{ m.price }}</span></p><a class="btn btn--ghost" href="{{ m.href }}" style="align-self: flex-start">Hinzufügen</a></article>
@@ -47,7 +48,7 @@ footerProducts: "[ok-sampler]"
     <div class="section-head"><h2>Fragen zum Kauf</h2></div>
     <div class="stack stack--sm">
       {%- for f in sampler.faqs %}
-      <details class="accordion"><summary>{{ f.q }}</summary><div class="accordion__body"><p>{{ f.a }}</p></div></details>
+      <details class="accordion"><summary>{{ f.q }}</summary><div class="accordion__body"><p>{{ f | tx("a") }}</p></div></details>
       {%- endfor %}
     </div>
   </div>

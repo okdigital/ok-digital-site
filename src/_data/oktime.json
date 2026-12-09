@@ -56,11 +56,33 @@
     "Unternehmen mit mehreren Standorten oder Einsätzen bei Kunden"
   ],
   "benefits": [
-    { "title": "Keine Stundenzettel mehr", "text": "Zeiten werden direkt am Einsatzort erfasst." },
-    { "title": "Pausen nach Gesetz", "text": "ok-time zieht sie automatisch nach Arbeitszeitgesetz ab." },
-    { "title": "Lohn und Auslagen getrennt", "text": "Deine Lohnbuchhaltung bekommt sauber vorbereitete Daten." },
-    { "title": "Freigabe ohne Umwege", "text": "Deine Auftraggeber bestätigen Schichten selbst." },
-    { "title": "Deine eigene Instanz", "text": "Deine Daten liegen getrennt von denen anderer Kunden." },
-    { "title": "Ein Ansprechpartner", "text": "ok-digital entwickelt, betreibt und betreut das System." }
+    {
+      "title": "Keine Stundenzettel mehr",
+      "text": "Zeiten werden direkt am Einsatzort erfasst."
+    },
+    {
+      "title": "Pausen nach Gesetz",
+      "text": "ok-time zieht sie automatisch nach Arbeitszeitgesetz ab."
+    },
+    {
+      "title": "Lohn und Auslagen getrennt",
+      "text": "Deine Lohnbuchhaltung bekommt sauber vorbereitete Daten.",
+      "text_sie": "Ihre Lohnbuchhaltung erhält sauber vorbereitete Daten."
+    },
+    {
+      "title": "Freigabe ohne Umwege",
+      "text": "Deine Auftraggeber bestätigen Schichten selbst.",
+      "text_sie": "Ihre Auftraggeber bestätigen Schichten selbst."
+    },
+    {
+      "title": "Deine eigene Instanz",
+      "text": "Deine Daten liegen getrennt von denen anderer Kunden.",
+      "title_sie": "Ihre eigene Instanz",
+      "text_sie": "Ihre Daten liegen getrennt von denen anderer Kunden."
+    },
+    {
+      "title": "Ein Ansprechpartner",
+      "text": "ok-digital entwickelt, betreibt und betreut das System."
+    }
   ]
 }

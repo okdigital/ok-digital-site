@@ -1,15 +1,17 @@
 ---
 layout: layouts/base.njk
 title: Danke
-permalink: /danke/
+path: /danke/
+sie: true
 noindex: true
 eleventyExcludeFromCollections: true
+title_sie: "Vielen Dank"
 ---
 <section class="hero" style="min-height: 60vh; display: flex; align-items: center">
   <div class="hero__inner stack stack--md" style="width: 100%">
-    <p class="kicker">Angekommen</p>
-    <h1>Danke!</h1>
-    <p class="hero__lead">Deine Nachricht ist bei uns gelandet. Wir melden uns so schnell wie möglich – meist innerhalb eines Werktags.</p>
+    {% du %}<p class="kicker">Angekommen</p>{% enddu %}{% sie %}<p class="kicker">Eingegangen</p>{% endsie %}
+    {% du %}<h1>Danke!</h1>{% enddu %}{% sie %}<h1>Vielen Dank!</h1>{% endsie %}
+    <p class="hero__lead">{% du %}Deine Nachricht ist bei uns gelandet. Wir melden uns so schnell wie möglich – meist innerhalb eines Werktags.{% enddu %}{% sie %}Ihre Nachricht ist bei uns eingegangen. Wir melden uns so schnell wie möglich – in der Regel innerhalb eines Werktags.{% endsie %}</p>
     <div class="row"><a class="btn btn--primary" href="/">Zur Startseite</a><a class="btn btn--ghost-light" href="/microk/">[micr|ok] ansehen</a></div>
   </div>
 </section>

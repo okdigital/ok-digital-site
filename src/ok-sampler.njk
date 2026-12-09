@@ -2,7 +2,8 @@
 layout: layouts/base.njk
 title: "[ok-sampler] – Dein Studio passt in ein Fenster"
 description: "[ok-sampler] – Desktop-Sampler für Windows und Mac mit Pad-Grid, Step-Sequencer, Song-Arranger, Synth und Handy-App. 7 Tage kostenlos testen, danach Einmalkauf."
-permalink: /ok-sampler/
+path: /ok-sampler/
+sie: true
 footerProducts: "[ok-sampler]"
 pads: [["Kick", "orange"], ["Snare", "orange-light"], ["Hi-Hat", "coral"], ["Clap", "orange"], ["Bass", "teal"], ["Lead", "slate"], ["Sub", "teal"], ["Arp", "slate"]]
 modules:
@@ -12,17 +13,18 @@ modules:
   - ["Sound-Editor", "Reverb, Rückwärts-Wiedergabe, Filter und Pitch pro Pad – jeder Sound lässt sich direkt formen."]
   - ["Farb-Audio-Visualizer", "Musik wird sichtbar: ein reaktiver Visualizer für Lautstärke und Frequenz jedes Pads – für Streams, Videos oder zum Zuschauen."]
 app:
-  - ["Pads als Fernbedienung", "Alle Sounds deines Projekts live vom Handy triggern – mit echten Namen und Farben."]
+  - ["Pads als Fernbedienung", "Alle Sounds deines Projekts live vom Handy triggern – mit echten Namen und Farben.", "Alle Sounds Ihres Projekts live vom Handy triggern – mit echten Namen und Farben."]
   - ["Aufnahme unterwegs", "Melodie ins Handy-Mikro summen – landet automatisch als neues Pad im Projekt."]
   - ["Melodie-Skizzer", "Ein Step-Grid auf dem Handy, direkt als neues Pattern importierbar."]
   - ["Ton-Generator", "Lange, sich entwickelnde Töne bauen, speichern und zu Sequenzen verketten."]
+title_sie: "[ok-sampler] – Ihr Studio passt in ein Fenster"
 ---
 <section class="hero">
   <div class="hero__inner split">
     <div class="stack stack--md">
       <p class="kicker">Windows &amp; Mac</p>
       <h1>[ok-sampler]</h1>
-      <p class="hero__lead">Dein Studio passt in ein Fenster.</p>
+      {% du %}<p class="hero__lead">Dein Studio passt in ein Fenster.</p>{% enddu %}{% sie %}<p class="hero__lead">Ihr Studio passt in ein Fenster.</p>{% endsie %}
       <p class="hero__text">Ein vollständiger Desktop-Sampler: Pad-Grid, Step-Sequencer, Song-Arranger und Synth-Module in einer Oberfläche – plus eine eigene App fürs Handy, um Ideen unterwegs festzuhalten.</p>
       <div class="row">
         <a class="btn btn--primary" href="#testen">7 Tage kostenlos testen</a>
@@ -63,10 +65,10 @@ app:
     <div class="section-head">
       <p class="kicker">Handy-Suite</p>
       <h2>Die Idee kommt selten am Schreibtisch.</h2>
-      <p class="lead">Die kostenlos enthaltene Companion-App verbindet dein Handy per WLAN mit [ok-sampler] – kein Kabel, kein Cloud-Konto, nur ein QR-Code. Läuft im Handy-Browser, kein App-Store nötig.</p>
+      <p class="lead">{% du %}Die kostenlos enthaltene Companion-App verbindet dein Handy per WLAN{% enddu %}{% sie %}Die kostenlos enthaltene Companion-App verbindet Ihr Handy per WLAN{% endsie %} mit [ok-sampler] – kein Kabel, kein Cloud-Konto, nur ein QR-Code. Läuft im Handy-Browser, kein App-Store nötig.</p>
     </div>
     <div class="grid grid--fit" style="--min: 220px; gap: 16px">
-      {%- for a in app %}<article class="card card--plain" style="border: 0; padding: 22px; gap: 6px"><h3 style="font-size: 1.0625rem">{{ a[0] }}</h3><p class="card__text small">{{ a[1] }}</p></article>{% endfor %}
+      {%- for a in app %}<article class="card card--plain" style="border: 0; padding: 22px; gap: 6px"><h3 style="font-size: 1.0625rem">{{ a[0] }}</h3><p class="card__text small">{{ a[2] if (tone == "sie" and a[2]) else a[1] }}</p></article>{% endfor %}
     </div>
   </div>
 </section>
@@ -77,7 +79,7 @@ app:
     <ol class="steps" style="list-style: none; padding: 0; margin: 0">
       <li class="step"><span class="step__num" aria-hidden="true">1</span><h3>Herunterladen &amp; installieren</h3><p>Installer für Windows oder Mac laden, öffnen, fertig.</p></li>
       <li class="step"><span class="step__num" aria-hidden="true">2</span><h3>7 Tage voll nutzen</h3><p>Alle Module ohne Einschränkung – Beats bauen, Sounds formen, Handy verbinden.</p></li>
-      <li class="step"><span class="step__num" aria-hidden="true">3</span><h3>Lizenz aktivieren</h3><p>Gefällt's? Code kaufen und im Programm eintragen – dauerhaft freigeschaltet.</p></li>
+      <li class="step"><span class="step__num" aria-hidden="true">3</span><h3>Lizenz aktivieren</h3><p>{% du %}Gefällt's? Code kaufen und im Programm eintragen – dauerhaft freigeschaltet.{% enddu %}{% sie %}Überzeugt? Code kaufen und im Programm eintragen – dauerhaft freigeschaltet.{% endsie %}</p></li>
     </ol>
     <div class="row">
       <a class="btn btn--primary" href="{{ sampler.downloadWin }}">Für Windows herunterladen</a>

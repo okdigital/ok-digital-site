@@ -2,16 +2,18 @@
 layout: layouts/base.njk
 title: tongen – Atemübungen mit Ton und Bild
 description: tongen – deine Atemübungen mit Ton und Bild. Box-Atmung, 4-7-8 und eigene Übungen mit dem tongen-Editor erstellen, teilen und übernehmen. Als PWA, auch offline.
-permalink: /tongen/
+path: /tongen/
+sie: true
 footerProducts: tongen
+description_sie: "tongen – Ihre Atemübungen mit Ton und Bild. Box-Atmung, 4-7-8 und eigene Übungen mit dem tongen-Editor erstellen, teilen und übernehmen. Als PWA, auch offline."
 ---
 <section class="hero">
   <div class="hero__inner split">
     <div class="stack stack--md">
       <p class="kicker">Atemübungen erstellen. Teilen. Übernehmen.</p>
       <h1>tongen</h1>
-      <p class="hero__lead">Deine Atemübungen mit Ton und Bild.</p>
-      <p class="hero__text">Atme nach bekannten Techniken wie Box-Atmung oder 4-7-8, übernimm die Übung deines Trainers, Lehrers oder Vorbilds – oder erstelle mit dem tongen-Editor deine eigene und teile sie.</p>
+      <p class="hero__lead">{% du %}Deine Atemübungen mit Ton und Bild.{% enddu %}{% sie %}Ihre Atemübungen mit Ton und Bild.{% endsie %}</p>
+      <p class="hero__text">{% du %}Atme nach bekannten Techniken wie Box-Atmung oder 4-7-8, übernimm die Übung deines Trainers, Lehrers oder Vorbilds – oder erstelle mit dem tongen-Editor deine eigene und teile sie.{% enddu %}{% sie %}Atmen Sie nach bekannten Techniken wie Box-Atmung oder 4-7-8, übernehmen Sie die Übung Ihres Trainers, Lehrers oder Vorbilds – oder erstellen Sie mit dem tongen-Editor Ihre eigene und teilen Sie sie.{% endsie %}</p>
       <div class="row">
         <a class="btn btn--primary" href="#preise">Jetzt als PWA installieren</a>
         <a class="btn btn--ghost-light" href="#editor">Der tongen-Editor</a>
@@ -26,7 +28,7 @@ footerProducts: tongen
     <div class="section-head"><p class="kicker">Funktionen</p><h2>Alles, was eine tongen ausmacht</h2></div>
     <div class="grid grid--fit">
       {%- for f in tongen.features %}
-      <article class="card"><h3>{{ f.title }}</h3><p class="card__text">{{ f.text }}</p></article>
+      <article class="card"><h3>{{ f.title }}</h3><p class="card__text">{{ f | tx("text") }}</p></article>
       {%- endfor %}
     </div>
   </div>
@@ -36,8 +38,8 @@ footerProducts: tongen
   <div class="container split split--top">
     <div class="section-head">
       <p class="kicker">Zusatz · tongen-Editor</p>
-      <h2>Deine eigenen tongens – gestaltet am Computer</h2>
-      <p class="lead">Mit dem tongen-Editor erschaffst du Übungen von Grund auf: Ton, Bild und Bewegung, Punkt für Punkt auf einer Zeitleiste. Eine Vorschau zeigt dir, wie alles später auf dem Smartphone aussieht.</p>
+      <h2>{% du %}Deine eigenen tongens – gestaltet am Computer{% enddu %}{% sie %}Ihre eigenen tongens – gestaltet am Computer{% endsie %}</h2>
+      <p class="lead">{% du %}Mit dem tongen-Editor erschaffst du Übungen von Grund auf: Ton, Bild und Bewegung, Punkt für Punkt auf einer Zeitleiste. Eine Vorschau zeigt dir, wie alles später auf dem Smartphone aussieht.{% enddu %}{% sie %}Mit dem tongen-Editor erschaffen Sie Übungen von Grund auf: Ton, Bild und Bewegung, Punkt für Punkt auf einer Zeitleiste. Eine Vorschau zeigt Ihnen, wie alles später auf dem Smartphone aussieht.{% endsie %}</p>
     </div>
     <div class="price-list stack stack--md" style="padding: 30px">
       <ul class="checklist">
@@ -48,7 +50,7 @@ footerProducts: tongen
         <li>Übungen in Sammlungen ordnen und zu Sequenzen verketten</li>
         <li>Fertige tongens exportieren und in der App abspielen</li>
       </ul>
-      <p class="small" style="border-top: 1px solid var(--mist); padding-top: 14px">Gebaut für Computer und Tablet im Querformat – auf dem Smartphone spielst du deine tongens ab und passt sie an. Der Editor ist ein Zusatzkauf und wird mit deinem Code in der App freigeschaltet.</p>
+      <p class="small" style="border-top: 1px solid var(--mist); padding-top: 14px">Gebaut für Computer und Tablet im Querformat – {% du %}auf dem Smartphone spielst du deine tongens ab und passt sie an. Der Editor ist ein Zusatzkauf und wird mit deinem Code in der App freigeschaltet.{% enddu %}{% sie %}auf dem Smartphone spielen Sie Ihre tongens ab und passen sie an. Der Editor ist ein Zusatzkauf und wird mit Ihrem Code in der App freigeschaltet.{% endsie %}</p>
     </div>
   </div>
 </section>
@@ -69,12 +71,12 @@ footerProducts: tongen
     <div class="section-head">
       <p class="kicker">Vision · noch nicht live</p>
       <h2>Die tongen-Community</h2>
-      <p class="lead">Heute erschaffst du mit tongen schon deine eigenen Übungen. Unsere Vision geht weiter: Teile deine tongens mit anderen – und entdecke ihre.</p>
+      <p class="lead">{% du %}Heute erschaffst du mit tongen schon deine eigenen Übungen. Unsere Vision geht weiter: Teile deine tongens mit anderen – und entdecke ihre.{% enddu %}{% sie %}Schon heute erschaffen Sie mit tongen Ihre eigenen Übungen. Unsere Vision geht weiter: Teilen Sie Ihre tongens mit anderen – und entdecken Sie deren Kreationen.{% endsie %}</p>
     </div>
     <ul class="checklist" style="color: var(--on-dark-soft)">
       <li>Eigene tongens veröffentlichen und mit der Community teilen</li>
       <li>Die Kreationen anderer entdecken, laden und ausprobieren</li>
-      <li>tongens tauschen – deine gegen ihre, ganz ohne Umwege</li>
+      <li>{% du %}tongens tauschen – deine gegen ihre, ganz ohne Umwege{% enddu %}{% sie %}tongens tauschen – Ihre gegen die der anderen, ganz ohne Umwege{% endsie %}</li>
       <li>Gemeinsam wachsende Vorlagen-Sets zu jedem erdenklichen Thema</li>
     </ul>
   </div>

@@ -2,12 +2,14 @@
 layout: layouts/base.njk
 title: Kontakt
 description: Schreib uns – ok-digital meldet sich mit einem passenden Vorschlag für Software, Hosting oder Microgames.
-permalink: /kontakt/
+path: /kontakt/
+sie: true
+description_sie: "Schreiben Sie uns – ok-digital meldet sich mit einem passenden Vorschlag für Software, Hosting oder Microgames."
 ---
 <section class="hero">
   <div class="hero__inner stack stack--sm">
-    <h1>Lass uns schnacken.</h1>
-    <p class="hero__lead" style="color: var(--on-dark-soft)">Erzähl uns kurz, was du vorhast. Wir freuen uns auf deine Nachricht und melden uns mit einem passenden Vorschlag.</p>
+    {% du %}<h1>Lass uns schnacken.</h1>{% enddu %}{% sie %}<h1>Sprechen Sie uns an.</h1>{% endsie %}
+    <p class="hero__lead" style="color: var(--on-dark-soft)">{% du %}Erzähl uns kurz, was du vorhast. Wir freuen uns auf deine Nachricht und melden uns mit einem passenden Vorschlag.{% enddu %}{% sie %}Erzählen Sie uns kurz, was Sie vorhaben. Wir freuen uns auf Ihre Nachricht und melden uns mit einem passenden Vorschlag.{% endsie %}</p>
   </div>
 </section>
 
@@ -16,6 +18,7 @@ permalink: /kontakt/
     {#- Versand über formular/senden.php (Phase 4) -#}
     <form class="form" action="/formular/senden.php" method="post" aria-label="Kontaktformular">
       <input type="hidden" name="formular" value="kontakt">
+      <input type="hidden" name="anrede" value="{{ tone }}">
       <div class="form__row">
         <label class="field">Name *<input type="text" name="name" required autocomplete="name"></label>
         <label class="field">E-Mail *<input type="email" name="email" required autocomplete="email"></label>
@@ -24,7 +27,7 @@ permalink: /kontakt/
         <label class="field">Telefon (optional)<input type="tel" name="telefon" autocomplete="tel"></label>
         <label class="field">Betreff *<input type="text" name="betreff" required></label>
       </div>
-      <label class="field">Deine Nachricht *<textarea name="nachricht" required rows="6"></textarea></label>
+      <label class="field">{% du %}Deine Nachricht *{% enddu %}{% sie %}Ihre Nachricht *{% endsie %}<textarea name="nachricht" required rows="6"></textarea></label>
       <div class="hp-field" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="check"><input type="checkbox" name="datenschutz" value="ja" required><span>Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a> gelesen und bin einverstanden. *</span></label>
       <p class="small">* Pflichtfeld</p>

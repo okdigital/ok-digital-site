@@ -23,6 +23,7 @@ permalink: /minute-service/
   {#- Versand über formular/senden.php (Phase 4) -#}
   <form class="form container" action="/formular/senden.php" method="post" aria-label="Anfrage Minute-Service" style="max-width: 820px">
     <input type="hidden" name="formular" value="minute-service">
+      <input type="hidden" name="anrede" value="{{ tone }}">
     <div class="form__row">
       <label class="field">Vorname *<input type="text" name="vorname" required autocomplete="given-name"></label>
       <label class="field">Nachname *<input type="text" name="nachname" required autocomplete="family-name"></label>
