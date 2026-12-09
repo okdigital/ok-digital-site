@@ -94,7 +94,7 @@ Die Demo-Spiele auf unseren Seiten werden erst geladen, wenn du auf „Spielen�
 
 ### Kontaktformular und Anfragen per E-Mail oder Telefon
 
-Wenn du uns kontaktierst – über ein Formular auf dieser Website, per E-Mail oder Telefon –, verarbeiten wir deine Angaben (z. B. Name, Kontaktdaten, Inhalt der Anfrage), um sie zu bearbeiten. Formulare werden als E-Mail über unseren Server bei Alfahosting (Abschnitt 2) an uns zugestellt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn die Anfrage mit einem Vertrag zusammenhängt, sonst Art. 6 Abs. 1 lit. f DSGVO. Die Daten löschen wir, sobald die Anfrage erledigt ist und keine Aufbewahrungspflichten bestehen. Ohne deine Einwilligung geben wir sie nicht weiter.
+Wenn du uns kontaktierst – über ein Formular auf dieser Website, per E-Mail oder Telefon –, verarbeiten wir deine Angaben (z. B. Name, Kontaktdaten, Inhalt der Anfrage), um sie zu bearbeiten. Formulare werden als E-Mail über unseren Server bei Alfahosting (Abschnitt 2) an uns zugestellt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn die Anfrage mit einem Vertrag zusammenhängt, sonst Art. 6 Abs. 1 lit. f DSGVO. Die Daten löschen wir, sobald die Anfrage erledigt ist und keine Aufbewahrungspflichten bestehen. Ohne deine Einwilligung geben wir sie nicht weiter. Zum Schutz vor Spam löst dein Browser beim Ausfüllen eines Formulars eine kleine Rechenaufgabe (ALTCHA). Die Aufgabe kommt von unserem eigenen Server, es werden dabei keine Cookies gesetzt und keine Daten an Dritte übertragen; Rechtsgrundlage ist unser berechtigtes Interesse an einem missbrauchsfreien Formularversand (Art. 6 Abs. 1 lit. f DSGVO).
 
 ### Schriftarten
 

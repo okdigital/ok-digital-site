@@ -18,6 +18,7 @@ use PHPMailer\PHPMailer\Exception as MailException;
 require __DIR__ . '/lib/PHPMailer/Exception.php';
 require __DIR__ . '/lib/PHPMailer/PHPMailer.php';
 require __DIR__ . '/lib/PHPMailer/SMTP.php';
+require __DIR__ . '/lib/schutz.php';
 
 // ── Formulare: welche Felder es gibt, welche Pflicht sind ────────────────
 const FORMS = [
@@ -146,6 +147,18 @@ foreach (['smtp_host', 'smtp_port', 'smtp_user', 'smtp_pass', 'from_address', 't
         error_log('Formular: Konfiguration unvollständig, es fehlt: ' . $key);
         finish(false, $formId, 'Der Versand ist gerade nicht möglich.', 'K2');
     }
+}
+
+// Spamschutz 1: keine Links in den Textfeldern
+foreach ($form['felder'] as $key => $label) {
+    if ($key !== 'email' && okdHasLink(clean($_POST[$key] ?? ''))) {
+        finish(false, $formId, 'Bitte schick uns deine Nachricht ohne Links.', 'L1');
+    }
+}
+
+// Spamschutz 2: gelöstes Rechenrätsel (ALTCHA, selbst gehostet)
+if (!okdAltchaVerify((string) ($_POST['altcha'] ?? ''), okdAltchaKey($config))) {
+    finish(false, $formId, 'Die Sicherheitsprüfung hat nicht geklappt. Bitte lade die Seite neu.', 'A1');
 }
 
 // ── Mail-Gestaltung ─────────────────────────────────────────────────────
@@ -278,6 +291,11 @@ try {
 }
 
 // ── 2. Bestätigung an den Absender (bewusst ohne Kopie der Nachricht) ──
+// Spamschutz 3: höchstens 30 Bestätigungen pro Stunde insgesamt
+if (!okdBudget('bestaetigung', 30, 3600)) {
+    error_log('Formular: Bestätigungs-Obergrenze erreicht, keine Bestätigung an ' . $email);
+    finish(true, $formId);
+}
 $anrede = $sie
     ? 'Guten Tag ' . ($name !== '' ? $name : '') . ','
     : 'Moin ' . ($vorname !== '' ? $vorname : (explode(' ', $name)[0] ?? '')) . ',';

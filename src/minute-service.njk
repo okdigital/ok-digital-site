@@ -45,11 +45,12 @@ sie: true
       </label>
     </div>
     <label class="field">Thema *<input type="text" name="thema" required></label>
-    <label class="field">{% du %}Deine Frage oder dein Problem *{% enddu %}{% sie %}Ihre Frage oder Ihr Anliegen *{% endsie %}<textarea name="frage" required rows="6"></textarea></label>
+    <label class="field">{% du %}Deine Frage oder dein Problem *{% enddu %}{% sie %}Ihre Frage oder Ihr Anliegen *{% endsie %}<textarea name="frage" required rows="6"></textarea>{% include "partials/keine-links.njk" %}</label>
     <div class="hp-field" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <label class="check"><input type="checkbox" name="preis" value="akzeptiert" required><span>Ich akzeptiere den Minutenpreis von 1,00 € zzgl. MwSt. *</span></label>
     <label class="check"><input type="checkbox" name="datenschutz" value="ja" required><span>Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a> gelesen und bin einverstanden. *</span></label>
     <p class="small">* Pflichtfeld</p>
+    {% include "partials/altcha.njk" %}
     <button class="btn btn--primary" type="submit" style="align-self: flex-start">Anfrage senden</button>
   </form>
 </section>

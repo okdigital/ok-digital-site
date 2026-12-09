@@ -38,10 +38,11 @@ description_sie: "Melden Sie sich kostenlos zu den [stage]-Veranstaltungen an: E
         </select>
       </label>
     </div>
-    <label class="field">Fragen / Anmerkungen (optional)<textarea name="anmerkungen" rows="4"></textarea></label>
+    <label class="field">Fragen / Anmerkungen (optional)<textarea name="anmerkungen" rows="4"></textarea>{% include "partials/keine-links.njk" %}</label>
     <div class="hp-field" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <label class="check"><input type="checkbox" name="datenschutz" value="ja" required><span>Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a> gelesen und bin einverstanden. *</span></label>
     <p class="small">* Pflichtfeld</p>
+    {% include "partials/altcha.njk" %}
     <button class="btn btn--primary" type="submit" style="align-self: flex-start">Jetzt anmelden</button>
   </form>
 </section>

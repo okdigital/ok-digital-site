@@ -1,0 +1,8 @@
+{#- Spamschutz: unsichtbares Rechenrätsel (ALTCHA, MIT-Lizenz, selbst gehostet – keine Cookies, keine Daten an Dritte) -#}
+{%- if tone == "sie" -%}
+{%- set altchaStrings = '{"label":"Sicherheitsprüfung","verified":"Geprüft – Sie können senden","verifying":"Wird geprüft …","waitAlert":"Einen Moment, die Prüfung läuft …","error":"Prüfung fehlgeschlagen. Bitte laden Sie die Seite neu.","expired":"Prüfung abgelaufen. Bitte erneut versuchen.","footer":"","ariaLinkLabel":""}' -%}
+{%- else -%}
+{%- set altchaStrings = '{"label":"Sicherheitsprüfung","verified":"Geprüft – du kannst senden","verifying":"Wird geprüft …","waitAlert":"Einen Moment, die Prüfung läuft …","error":"Prüfung fehlgeschlagen. Bitte lade die Seite neu.","expired":"Prüfung abgelaufen. Bitte nochmal versuchen.","footer":"","ariaLinkLabel":""}' -%}
+{%- endif %}
+<altcha-widget class="altcha-box" challengeurl="/formular/altcha.php" auto="onload" hidelogo hidefooter strings='{{ altchaStrings }}'></altcha-widget>
+<script type="module" src="/assets/js/altcha.js"></script>

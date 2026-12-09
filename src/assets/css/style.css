@@ -473,3 +473,12 @@ h1, h2 { hyphens: auto; overflow-wrap: break-word; }
 .to-top-btn[hidden] { display: none; }
 @media print { .to-top-btn { display: none; } }
 main:focus { outline: none; }
+
+/* Spamschutz-Hinweis und ALTCHA-Feld */
+.field__hint { font-weight: normal; }
+.altcha-box {
+  --altcha-border-width: 1.5px; --altcha-border-radius: 6px; --altcha-color-border: var(--slate);
+  --altcha-color-text: var(--ink); --altcha-color-base: var(--white); --altcha-color-border-focus: var(--orange);
+  --altcha-color-error-text: #b42318; --altcha-max-width: 100%;
+  font-size: .875rem;
+}
