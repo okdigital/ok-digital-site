@@ -7,6 +7,31 @@
   const notice = document.getElementById("notice");
   notice?.querySelector("[data-close-notice]")?.addEventListener("click", () => { notice.hidden = true; });
 
+  // Hamburger-Menü
+  const menuBtn = document.querySelector("[data-menu-btn]");
+  const menu = document.getElementById("hauptmenue");
+  if (menuBtn && menu) {
+    const setOpen = (open, focusBtn) => {
+      menu.classList.toggle("is-open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+      if (open) menu.querySelector("a")?.focus();
+      else if (focusBtn) menuBtn.focus();
+    };
+    menuBtn.addEventListener("click", () => setOpen(menuBtn.getAttribute("aria-expanded") !== "true"));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.classList.contains("is-open")) setOpen(false, true);
+    });
+    document.addEventListener("click", (e) => {
+      if (menu.classList.contains("is-open") && !menu.contains(e.target) && !menuBtn.contains(e.target)) setOpen(false);
+    });
+    // Fokus verlässt das Menü per Tab → schließen
+    menu.addEventListener("focusout", (e) => {
+      if (menu.classList.contains("is-open") && e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== menuBtn) setOpen(false);
+    });
+  }
+
   // Nach-oben-Button: erscheint nach etwas Scrollen
   const toTop = document.querySelector("[data-to-top]");
   if (toTop) {

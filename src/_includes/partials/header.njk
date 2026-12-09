@@ -3,11 +3,16 @@
     <a class="site-header__logo" href="/">
       <img src="/assets/img/logo-weiss.png" alt="{{ site.name }} – zur Startseite" width="650" height="117">
     </a>
-    <nav class="site-nav" aria-label="Hauptmenü">
+    <div class="site-header__actions">
+      <a class="btn btn--primary site-header__contact" href="{{ site.contactUrl }}"{% if site.contactUrl | isActive(page.url) %} aria-current="page"{% endif %}>Kontakt</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hauptmenue" aria-label="Menü öffnen" data-menu-btn hidden>
+        <span class="menu-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <nav class="site-nav" id="hauptmenue" aria-label="Hauptmenü">
       {%- for item in menu %}
       <a href="{{ item.href }}"{% if item.href | isActive(page.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
-      <a class="btn btn--primary" href="{{ site.contactUrl }}"{% if site.contactUrl | isActive(page.url) %} aria-current="page"{% endif %}>Kontakt</a>
     </nav>
   </div>
 </header>
