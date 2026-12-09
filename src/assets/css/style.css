@@ -40,8 +40,8 @@
   --fs-h3: 1.25rem;
 
   /* Form */
-  --radius: 6px 48px 6px 6px;      /* das Markenzeichen: Ecke oben rechts */
-  --radius-md: 6px 32px 6px 6px;
+  --radius: 6px 36px 6px 6px;      /* das Markenzeichen: Ecke oben rechts */
+  --radius-md: 6px 26px 6px 6px;
   --radius-sm: 6px 22px 6px 6px;
   --container: 1200px;
   --gutter: max(4vw, 16px);
@@ -96,9 +96,9 @@ a:hover { color: var(--petrol); }
 .split--top { align-items: start; }
 .grid {
   display: grid; gap: 24px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min, 300px)), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--min, 300px) * .875)), 1fr));
 }
-.grid--fit { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 300px)), 1fr)); }
+.grid--fit { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--min, 300px) * .875)), 1fr)); }
 .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .center { text-align: center; align-items: center; }
 
@@ -194,11 +194,13 @@ p { margin: 0; }
 
 /* 8 ─ Karten & Chips ─────────────────────────────────────── */
 .card {
-  border: 1.5px solid var(--teal); border-radius: var(--radius);
-  padding: 28px; background: var(--white);
+  border: 1px solid var(--teal); border-radius: var(--radius);
+  padding: 22px; background: var(--white);
   display: flex; flex-direction: column; gap: 12px;
 }
-.card__text { color: var(--ink-soft); flex-grow: 1; }
+.card__text { color: var(--ink-soft); flex-grow: 1; font-size: .9375rem; }
+.card h3, .tile strong, .tile h3 { font-size: 1.0625rem; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+.card, .tile { min-width: 0; }
 .card--dark { background: var(--navy); color: var(--white); border-color: var(--navy); }
 .card--dark h3 { color: var(--white); }
 .card--dark .card__text { color: var(--on-dark-soft); }
@@ -210,15 +212,14 @@ p { margin: 0; }
 .chip--accent { background: var(--orange); color: var(--navy); }
 .chip--info { background: var(--mist); color: var(--petrol); }
 .tile {
-  border-radius: var(--radius-md); padding: 24px; text-decoration: none;
-  display: flex; flex-direction: column; gap: 8px; min-height: 130px;
+  border-radius: var(--radius-md); padding: 20px; text-decoration: none;
+  display: flex; flex-direction: column; gap: 8px; min-height: 110px;
 }
-.tile strong { font-size: 1.25rem; }
 .tile .small, .tile:not(.tile--game) span { color: inherit; font-size: 0.8125rem; font-weight: bold; }
 .tile--orange { background: var(--orange); color: var(--navy); }
 .tile--orange-light { background: var(--orange-light); color: var(--navy); }
 .tile--slate { background: var(--slate); color: var(--white); }
-.tile--petrol { background: var(--petrol); color: var(--white); border: 1.5px solid var(--slate); }
+.tile--petrol { background: var(--petrol); color: var(--white); border: 1px solid var(--slate); }
 .tile--coral { background: var(--coral); color: var(--navy); }
 .tile:hover { filter: brightness(1.05); color: inherit; }
 .tile--slate:hover, .tile--petrol:hover { color: var(--white); }
@@ -257,7 +258,7 @@ p { margin: 0; }
   display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
   scroll-behavior: smooth; padding: 4px 4px 16px; scrollbar-color: var(--slate) transparent;
 }
-.gallery__track > * { flex: 0 0 min(82%, 320px); scroll-snap-align: start; min-height: 280px; }
+.gallery__track > * { flex: 0 0 min(82%, 270px); scroll-snap-align: start; min-height: 236px; }
 
 /* 11 ─ Listen & Preise ───────────────────────────────────── */
 .checklist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
@@ -307,12 +308,12 @@ p { margin: 0; }
 .maxw-prose { max-width: 70ch; }
 
 /* 15 ─ Spiel-Kacheln & Spielfenster ──────────────────────── */
-.tile--game { padding: 28px; gap: 12px; min-height: 280px; border-radius: 6px 40px 6px 6px; }
-.tile--game strong { font-size: 1.5rem; }
+.tile--game { padding: 22px; gap: 10px; min-height: 236px; border-radius: 6px 32px 6px 6px; }
+.tile--game strong { font-size: 1.25rem; }
 .tile__icon { display: block; line-height: 0; }
 .tile__art { font-size: 0.8125rem; font-weight: bold; }
 .tile--petrol .tile__art, .tile--petrol .tile__icon { color: var(--orange-light); }
-.tile__text { font-size: 0.9375rem; line-height: 1.55; flex-grow: 1; font-weight: normal; }
+.tile__text { font-size: 0.875rem; line-height: 1.55; flex-grow: 1; font-weight: normal; }
 .tile__more { font-size: 0.9375rem; font-weight: bold; }
 .game-frame {
   /* Unity-Spiele haben eine feste Größe: Fenster nie größer als das Spiel, kleiner wird skaliert */
