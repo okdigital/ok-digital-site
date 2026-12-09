@@ -52,16 +52,17 @@ function wantsJson(): bool
     return str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
 }
 
-function finish(bool $ok, string $form = '', string $message = ''): never
+function finish(bool $ok, string $form = '', string $message = '', string $code = ''): never
 {
     if (wantsJson()) {
         header('Content-Type: application/json; charset=utf-8');
         http_response_code($ok ? 200 : 400);
-        echo json_encode(['ok' => $ok, 'message' => $message], JSON_UNESCAPED_UNICODE);
+        echo json_encode(['ok' => $ok, 'message' => $message, 'code' => $code], JSON_UNESCAPED_UNICODE);
         exit;
     }
     $prefix = (($_POST['anrede'] ?? '') === 'sie') ? '/sie' : '';
-    $target = $prefix . ($ok ? '/danke/' . ($form ? '?formular=' . rawurlencode($form) : '') : '/formular-fehler/');
+    // Fehlercode (z. B. K1) – nur ein Kürzel, keine Pfade, Server oder Passwörter
+    $target = $prefix . ($ok ? '/danke/' . ($form ? '?formular=' . rawurlencode($form) : '') : '/formular-fehler/' . ($code !== '' ? '?code=' . rawurlencode($code) : ''));
     header('Location: ' . $target, true, 303);
     exit;
 }
@@ -101,7 +102,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 $formId = clean($_POST['formular'] ?? '');
 $form   = FORMS[$formId] ?? null;
 if ($form === null) {
-    finish(false, '', 'Unbekanntes Formular.');
+    finish(false, '', 'Unbekanntes Formular.', 'U1');
 }
 
 // Spam-Schutz: Honeypot muss leer sein, Formular nicht zu schnell abgeschickt
@@ -113,27 +114,33 @@ if ($started > 0 && (time() - intdiv($started, 1000)) < MIN_SECONDS) {
     finish(true, $formId);
 }
 if (rateLimited()) {
-    finish(false, $formId, 'Zu viele Anfragen. Bitte versuch es in ein paar Minuten noch einmal.');
+    finish(false, $formId, 'Zu viele Anfragen. Bitte versuch es in ein paar Minuten noch einmal.', 'R1');
 }
 
 // Pflichtfelder und E-Mail prüfen
 foreach ($form['pflicht'] as $field) {
     if (clean($_POST[$field] ?? '') === '') {
-        finish(false, $formId, 'Bitte fülle alle Pflichtfelder aus.');
+        finish(false, $formId, 'Bitte fülle alle Pflichtfelder aus.', 'P1');
     }
 }
 $email = clean($_POST['email'] ?? '');
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    finish(false, $formId, 'Bitte gib eine gültige E-Mail-Adresse an.');
+    finish(false, $formId, 'Bitte gib eine gültige E-Mail-Adresse an.', 'E1');
 }
 
 // Konfiguration laden (außerhalb des Webverzeichnisses)
 $configFile = getenv('OKD_FORM_CONFIG') ?: dirname(__DIR__, 2) . '/formular-config.php';
 if (!is_file($configFile)) {
     error_log('Formular: Konfiguration fehlt: ' . $configFile);
-    finish(false, $formId, 'Der Versand ist gerade nicht möglich.');
+    finish(false, $formId, 'Der Versand ist gerade nicht möglich.', 'K1');
 }
 $config = require $configFile;
+foreach (['smtp_host', 'smtp_port', 'smtp_user', 'smtp_pass', 'from_address', 'to_address'] as $key) {
+    if (!is_array($config) || empty($config[$key])) {
+        error_log('Formular: Konfiguration unvollständig, es fehlt: ' . $key);
+        finish(false, $formId, 'Der Versand ist gerade nicht möglich.', 'K2');
+    }
+}
 
 // Nachricht zusammenbauen
 $lines = [];
@@ -169,8 +176,17 @@ try {
     $mail->Body    = $body;
     $mail->send();
 } catch (MailException $e) {
-    error_log('Formular: Versand fehlgeschlagen: ' . $e->getMessage());
-    finish(false, $formId, 'Der Versand hat leider nicht geklappt.');
+    $msg = $e->getMessage();
+    error_log('Formular: Versand fehlgeschlagen: ' . $msg);
+    $code = match (true) {
+        stripos($msg, 'authenticate') !== false            => 'S2', // Benutzer/Passwort
+        stripos($msg, 'connect') !== false                 => 'S1', // Host/Port nicht erreichbar
+        stripos($msg, 'from address') !== false,
+        stripos($msg, 'sender') !== false                  => 'S3', // Absender abgelehnt
+        stripos($msg, 'recipient') !== false               => 'S4', // Empfänger abgelehnt
+        default                                            => 'S9',
+    };
+    finish(false, $formId, 'Der Versand hat leider nicht geklappt.', $code);
 }
 
 finish(true, $formId, 'Danke! Deine Nachricht ist bei uns angekommen.');
