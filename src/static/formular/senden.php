@@ -10,6 +10,8 @@
 
 declare(strict_types=1);
 
+date_default_timezone_set('Europe/Berlin');
+
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception as MailException;
 
@@ -21,21 +23,25 @@ require __DIR__ . '/lib/PHPMailer/SMTP.php';
 const FORMS = [
     'kontakt' => [
         'betreff' => 'Kontaktanfrage',
+        'tag'     => 'Kontakt',
         'felder'  => ['name' => 'Name', 'email' => 'E-Mail', 'telefon' => 'Telefon', 'betreff' => 'Betreff', 'nachricht' => 'Nachricht'],
         'pflicht' => ['name', 'email', 'betreff', 'nachricht', 'datenschutz'],
     ],
     'minute-service' => [
         'betreff' => '[minute|service] Anfrage',
+        'tag'     => '[minute|service]',
         'felder'  => ['vorname' => 'Vorname', 'nachname' => 'Nachname', 'email' => 'E-Mail', 'telefon' => 'Telefon', 'termin' => 'Wunschtermin', 'kontaktart' => 'Kontaktart', 'thema' => 'Thema', 'frage' => 'Frage/Problem', 'preis' => 'Minutenpreis akzeptiert'],
         'pflicht' => ['vorname', 'nachname', 'email', 'termin', 'kontaktart', 'thema', 'frage', 'preis', 'datenschutz'],
     ],
     'setup-stage' => [
         'betreff' => '[stage] Set-up Anfrage',
+        'tag'     => '[stage] Set-up',
         'felder'  => ['paket' => 'Paket', 'name' => 'Name/Firma', 'email' => 'E-Mail', 'telefon' => 'Telefon', 'module' => 'Gewünschte Module', 'wuensche' => 'Weitere Wünsche'],
         'pflicht' => ['paket', 'name', 'email', 'datenschutz'],
     ],
     'registration' => [
         'betreff' => '[stage] Anmeldung Veranstaltung',
+        'tag'     => '[stage] Anmeldung',
         'felder'  => ['veranstaltung' => 'Veranstaltung', 'name' => 'Name', 'email' => 'E-Mail', 'telefon' => 'Telefon', 'status' => 'Status', 'anmerkungen' => 'Fragen/Anmerkungen'],
         'pflicht' => ['veranstaltung', 'name', 'email', 'status', 'datenschutz'],
     ],
@@ -142,22 +148,50 @@ foreach (['smtp_host', 'smtp_port', 'smtp_user', 'smtp_pass', 'from_address', 't
     }
 }
 
-// Nachricht zusammenbauen
-$lines = [];
-foreach ($form['felder'] as $key => $label) {
-    $value = clean($_POST[$key] ?? '');
-    if ($value !== '') {
-        $lines[] = $label . ":\n" . $value . "\n";
-    }
+// ── Mail-Gestaltung ─────────────────────────────────────────────────────
+const C_NAVY = '#151F33'; const C_ORANGE = '#FF9F3F'; const C_SAND = '#F3F1EA'; const C_INK = '#1f2633'; const C_SOFT = '#55677F';
+
+// Pflichtangaben für geschäftliche E-Mails (§ 35a GmbHG i. V. m. UG)
+const FIRMA_FUSS = [
+    'ok-digital UG (haftungsbeschränkt) · Waldweg 7 · 23747 Dahme',
+    'Geschäftsführerin: Kathrin Mack · Sitz: Dahme · Amtsgericht Lübeck, HRB 20694',
+    'USt-IdNr.: DE339813289',
+    'Tel. +49 4364 5759998 · webseite@ok-digital.net · ok-digital.net',
+];
+
+function h(string $v): string
+{
+    return htmlspecialchars($v, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 }
-$lines[] = '—';
-$lines[] = 'Datenschutz akzeptiert: ' . (clean($_POST['datenschutz'] ?? '') !== '' ? 'ja' : 'nein');
-$lines[] = 'Gesendet: ' . date('d.m.Y H:i') . ' über ' . ($_SERVER['HTTP_HOST'] ?? 'ok-digital.net') . '/' . $formId . '/';
-$body = implode("\n", $lines);
 
-$name = clean($_POST['name'] ?? trim(clean($_POST['vorname'] ?? '') . ' ' . clean($_POST['nachname'] ?? '')));
+/** Gemeinsamer Rahmen: Logo-Kopf, Inhalt, Pflicht-Fuß. Tabellen + Inline-Styles für alle Mailprogramme. */
+function mailHtml(string $preheader, string $inner, bool $logo): string
+{
+    $fuss = implode('<br>', array_map('h', FIRMA_FUSS))
+        . '<br><a href="https://ok-digital.net/impressum/" style="color:' . C_SOFT . '">Impressum</a> · '
+        . '<a href="https://ok-digital.net/datenschutz/" style="color:' . C_SOFT . '">Datenschutz</a>';
+    $kopf = $logo
+        ? '<img src="cid:logo" width="180" height="32" alt="ok-digital" style="display:block;border:0;width:180px;height:auto">'
+        : '<span style="color:#fff;font-size:22px;font-family:Courier New,monospace">ok-digital</span>';
+    return '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        . '<meta name="color-scheme" content="light"><title>ok-digital</title></head>'
+        . '<body style="margin:0;padding:0;background:' . C_SAND . '">'
+        . '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' . h($preheader) . '</div>'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' . C_SAND . ';padding:24px 12px"><tr><td align="center">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:6px 28px 6px 6px;overflow:hidden;font-family:Verdana,Geneva,sans-serif;color:' . C_INK . '">'
+        . '<tr><td style="background:' . C_NAVY . ';padding:22px 28px;border-bottom:3px solid ' . C_ORANGE . '">' . $kopf . '</td></tr>'
+        . '<tr><td style="padding:28px;font-size:15px;line-height:1.6">' . $inner . '</td></tr>'
+        . '<tr><td style="padding:18px 28px 24px;background:#f7f7f5;font-size:11px;line-height:1.6;color:' . C_SOFT . '">' . $fuss . '</td></tr>'
+        . '</table></td></tr></table></body></html>';
+}
 
-try {
+function firmaText(): string
+{
+    return "\n\n—\n" . implode("\n", FIRMA_FUSS) . "\nImpressum: https://ok-digital.net/impressum/\nDatenschutz: https://ok-digital.net/datenschutz/";
+}
+
+function newMailer(array $config): PHPMailer
+{
     $mail = new PHPMailer(true);
     $mail->isSMTP();
     $mail->Host       = $config['smtp_host'];
@@ -169,11 +203,65 @@ try {
     $mail->SMTPSecure = $config['smtp_secure'] ?? (((int) $config['smtp_port'] === 465) ? PHPMailer::ENCRYPTION_SMTPS : PHPMailer::ENCRYPTION_STARTTLS);
     $mail->SMTPAutoTLS = ($mail->SMTPSecure !== '');
     $mail->CharSet    = 'UTF-8';
+    $mail->Encoding   = 'base64';
+    $mail->isHTML(true);
     $mail->setFrom($config['from_address'], $config['from_name'] ?? 'ok-digital.net');
+    return $mail;
+}
+
+function addLogo(PHPMailer $mail): bool
+{
+    $logo = dirname(__DIR__) . '/assets/img/logo-weiss.png';
+    if (!is_file($logo)) {
+        return false;
+    }
+    $mail->addEmbeddedImage($logo, 'logo', 'ok-digital.png', PHPMailer::ENCODING_BASE64, 'image/png');
+    return true;
+}
+
+// ── Angaben einsammeln ──────────────────────────────────────────────────
+$sie     = clean($_POST['anrede'] ?? '') === 'sie';
+$vorname = clean($_POST['vorname'] ?? '');
+$name    = clean($_POST['name'] ?? trim($vorname . ' ' . clean($_POST['nachname'] ?? '')));
+$telefon = clean($_POST['telefon'] ?? '');
+$betreffFeld = clean($_POST['betreff'] ?? ($_POST['thema'] ?? ($_POST['veranstaltung'] ?? ($_POST['paket'] ?? ''))));
+
+$rows = ''; $text = [];
+foreach ($form['felder'] as $key => $label) {
+    $value = clean($_POST[$key] ?? '');
+    if ($value === '') {
+        continue;
+    }
+    $text[] = $label . ":\n" . $value . "\n";
+    $cell = nl2br(h($value));
+    if ($key === 'email') {
+        $cell = '<a href="mailto:' . h($value) . '" style="color:' . C_NAVY . '">' . h($value) . '</a>';
+    } elseif ($key === 'telefon') {
+        $cell = '<a href="tel:' . h(preg_replace('/[^0-9+]/', '', $value)) . '" style="color:' . C_NAVY . '">' . h($value) . '</a>';
+    }
+    $rows .= '<tr><td style="padding:10px 12px 10px 0;vertical-align:top;color:' . C_SOFT . ';font-size:13px;white-space:nowrap;border-bottom:1px solid #e6e8ec">' . h($label) . '</td>'
+        . '<td style="padding:10px 0;vertical-align:top;border-bottom:1px solid #e6e8ec">' . $cell . '</td></tr>';
+}
+$meta = 'Formular: ' . $formId . ' · Fassung: ' . ($sie ? 'Guten Tag (Sie)' : 'Moin (Du)')
+    . ' · Datenschutz akzeptiert: ' . (clean($_POST['datenschutz'] ?? '') !== '' ? 'ja' : 'nein')
+    . ' · ' . date('d.m.Y, H:i') . ' Uhr';
+
+// ── 1. Mail an uns ──────────────────────────────────────────────────────
+$subject = (str_starts_with($form['tag'], '[') ? $form['tag'] : '[' . $form['tag'] . ']') . ' ' . ($betreffFeld !== '' ? mb_substr($betreffFeld, 0, 80) . ' – ' : '') . $name;
+$antwortLink = 'mailto:' . rawurlencode($email) . '?subject=' . rawurlencode('Re: ' . ($betreffFeld !== '' ? $betreffFeld : $form['betreff']));
+$inner = '<p style="margin:0 0 4px;font-size:12px;font-weight:bold;color:' . C_SOFT . ';text-transform:uppercase;letter-spacing:.5px">' . h($form['betreff']) . '</p>'
+    . '<h1 style="margin:0 0 18px;font-size:22px;font-weight:normal;color:' . C_NAVY . '">' . h($name !== '' ? $name : $email) . '</h1>'
+    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.5">' . $rows . '</table>'
+    . '<p style="margin:24px 0 0"><a href="' . h($antwortLink) . '" style="display:inline-block;background:' . C_ORANGE . ';color:' . C_NAVY . ';font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:6px 16px 6px 6px">Antworten</a></p>'
+    . '<p style="margin:20px 0 0;font-size:11px;color:' . C_SOFT . '">' . h($meta) . '</p>';
+
+try {
+    $mail = newMailer($config);
     $mail->addAddress($config['to_address']);
     $mail->addReplyTo($email, $name);
-    $mail->Subject = $form['betreff'] . ($name !== '' ? ' – ' . $name : '');
-    $mail->Body    = $body;
+    $mail->Subject = $subject;
+    $mail->Body    = mailHtml($form['betreff'] . ' von ' . $name, $inner, addLogo($mail));
+    $mail->AltBody = $form['betreff'] . "\n\n" . implode("\n", $text) . "\n" . $meta . firmaText();
     $mail->send();
 } catch (MailException $e) {
     $msg = $e->getMessage();
@@ -187,6 +275,34 @@ try {
         default                                            => 'S9',
     };
     finish(false, $formId, 'Der Versand hat leider nicht geklappt.', $code);
+}
+
+// ── 2. Bestätigung an den Absender (bewusst ohne Kopie der Nachricht) ──
+$anrede = $sie
+    ? 'Guten Tag ' . ($name !== '' ? $name : '') . ','
+    : 'Moin ' . ($vorname !== '' ? $vorname : (explode(' ', $name)[0] ?? '')) . ',';
+$anrede = preg_replace('/\s+,$/', ',', $anrede);
+$absatz = $sie
+    ? 'vielen Dank für Ihre Nachricht – sie ist bei uns eingegangen. Wir melden uns so schnell wie möglich, in der Regel innerhalb eines Werktags.'
+    : 'danke für deine Nachricht – sie ist gut bei uns angekommen. Wir melden uns so schnell wie möglich, meist innerhalb eines Werktags.';
+$gruss  = 'Mit frischen Grüßen von der Küste';
+$team   = $sie ? 'Ihr Team von ok-digital' : 'Dein Team von ok-digital';
+$web    = $sie ? 'https://ok-digital.net/sie/' : 'https://ok-digital.net/';
+$inner2 = '<h1 style="margin:0 0 16px;font-size:22px;font-weight:normal;color:' . C_NAVY . '">' . h($anrede) . '</h1>'
+    . '<p style="margin:0 0 20px">' . h($absatz) . '</p>'
+    . '<p style="margin:0 0 24px">' . h($gruss) . '<br><strong style="color:' . C_NAVY . '">' . h($team) . '</strong></p>'
+    . '<p style="margin:0"><a href="' . $web . '" style="display:inline-block;background:' . C_NAVY . ';color:#ffffff;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:6px 16px 6px 6px">ok-digital.net</a></p>';
+try {
+    $conf = newMailer($config);
+    $conf->addAddress($email, $name);
+    $conf->addReplyTo($config['to_address'], $config['from_name'] ?? 'ok-digital');
+    $conf->Subject = $sie ? 'Vielen Dank für Ihre Nachricht – ok-digital' : 'Danke für deine Nachricht – ok-digital';
+    $conf->Body    = mailHtml($absatz, $inner2, addLogo($conf));
+    $conf->AltBody = $anrede . "\n\n" . $absatz . "\n\n" . $gruss . "\n" . $team . "\n" . $web . firmaText();
+    $conf->send();
+} catch (MailException $e) {
+    // Unsere Mail ist angekommen – Fehler nur protokollieren
+    error_log('Formular: Bestätigung fehlgeschlagen: ' . $e->getMessage());
 }
 
 finish(true, $formId, 'Danke! Deine Nachricht ist bei uns angekommen.');
