@@ -164,8 +164,12 @@ p { margin: 0; }
 .site-header__logo { display: flex; align-items: center; padding: 6px 0; }
 .site-header__logo img { height: 34px; width: auto; display: block; }
 .site-header__actions { display: flex; align-items: center; gap: 10px; }
-.site-header__contact { padding: 10px 20px; min-height: 44px; border-radius: 6px 18px 6px 6px; }
-.site-header__contact[aria-current="page"] { background: var(--orange-light); }
+.site-header__contact {
+  padding: 8px 18px; min-height: 44px; border-radius: 6px 18px 6px 6px;
+  background: transparent; color: var(--white); border: 2px solid var(--orange);
+}
+.site-header__contact:hover { background: var(--orange); color: var(--navy); }
+.site-header__contact[aria-current="page"] { background: var(--orange); color: var(--navy); }
 
 .menu-btn {
   width: 46px; height: 44px; display: grid; place-items: center; cursor: pointer;
@@ -233,6 +237,8 @@ p { margin: 0; }
 .hero__inner { position: relative; max-width: var(--container); margin: 0 auto; }
 .hero h1 { color: var(--white); }
 .hero--landscape h1 { font-size: clamp(2.5rem, 7vw, 5.25rem); text-shadow: 0 2px 24px rgba(21,31,51,.35); }
+/* Claim immer in einer Zeile – Schrift wächst mit der Breite */
+.hero--landscape .hero__claim { white-space: nowrap; font-size: clamp(1.25rem, 9vw, 5.25rem); }
 .hero__lead { font-size: clamp(1.0625rem, 1.7vw, 1.3125rem); line-height: 1.5; color: var(--white); max-width: 620px; }
 .hero__text { color: var(--on-dark-soft); max-width: 560px; line-height: 1.65; }
 .hero .kicker { color: var(--orange-light); }
