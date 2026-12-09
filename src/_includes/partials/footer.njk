@@ -1,16 +1,11 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <div class="site-footer__top">
-      <img src="/assets/img/logo-weiss.png" alt="{{ site.name }}" width="650" height="117">
-      <nav aria-label="Rechtliches">
-        {%- for link in site.legalLinks %}
-        <a href="{{ link.href }}">{{ link.label }}</a>
-        {%- endfor %}
-      </nav>
-    </div>
-    <div class="site-footer__legal">
-      <p>© {% year %} {{ site.company }}. Alle Rechte vorbehalten.</p>
-      <p>Produkte: {{ footerProducts or site.products }}. Produktnamen, Texte, Grafiken und Software dieser Seite sind Eigentum der {{ site.company }} und urheberrechtlich geschützt.</p>
-    </div>
+    <img src="/assets/img/logo-weiss.png" alt="{{ site.name }}" width="650" height="117">
+    <nav aria-label="Rechtliches">
+      {%- for link in site.legalLinks %}
+      <a href="{{ link.href }}">{{ link.label }}</a>
+      {%- endfor %}
+    </nav>
+    <p class="site-footer__legal">© {% year %} {{ site.company }} · Alle Rechte vorbehalten · <a href="/impressum/#rechte">Marken &amp; Urheberrecht</a></p>
   </div>
 </footer>

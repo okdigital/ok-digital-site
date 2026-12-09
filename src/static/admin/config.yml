@@ -34,7 +34,9 @@ collections:
       - { name: name, label: "Name (z. B. [mem|ok])" }
       - { name: title, label: "Seitentitel (Browser-Tab)" }
       - { name: description, label: "Beschreibung für Suchmaschinen", widget: text }
-      - { name: permalink, label: "Adresse (z. B. /memok/)" }
+      - { name: description_sie, label: "Beschreibung – Sie-Fassung (optional)", widget: text, required: false }
+      - { name: path, label: "Adresse (z. B. /memok/)" }
+      - { name: sie, label: "Auch als Sie-Fassung bauen", widget: boolean, default: true, required: false }
       - { name: order, label: "Reihenfolge", widget: number, value_type: int }
       - { name: art, label: "Spielart (z. B. Memory)" }
       - { name: icon, label: "Symbol", widget: select, options: [slide, memory, heart, controller] }
@@ -45,14 +47,17 @@ collections:
       - { name: gameW, label: "Spielbreite in px", widget: number, value_type: int }
       - { name: gameH, label: "Spielhöhe in px", widget: number, value_type: int }
       - { name: lead, label: "Unterzeile oben" }
+      - { name: lead_sie, label: "Unterzeile oben – Sie-Fassung (optional)", widget: text, required: false }
       - { name: intro, label: "Einleitung", widget: text }
+      - { name: intro_sie, label: "Einleitung – Sie-Fassung (optional)", widget: text, required: false }
       - { name: einsatz, label: "„So setzt du … ein“", widget: text }
+      - { name: einsatz_sie, label: "„So setzt du … ein“ – Sie-Fassung (optional)", widget: text, required: false }
       - { name: kosten_intro, label: "Kosten: Einleitung", widget: text }
+      - { name: kosten_intro_sie, label: "Kosten: Einleitung – Sie-Fassung (optional)", widget: text, required: false }
       - { name: lizenz_label, label: "Lizenz: Bezeichnung" }
       - { name: lizenz, label: "Lizenz: Preis" }
       - { name: lizenz_hinweis, label: "Lizenz: Hinweis", widget: text }
       - { name: hosting, label: "Hosting-Preis" }
-      - { name: footerProducts, label: "Produkte im Copyright-Hinweis" }
 
   # ── Produktkarten der Startseite ─────────────────────────────────────
   - name: produkte
@@ -98,6 +103,7 @@ collections:
           - { name: id, label: "Sprungadresse (nur a–z, 0–9, Bindestrich)" }
           - { name: q, label: Frage }
           - { name: a, label: "Antwort (ein Eintrag pro Absatz)", widget: list, field: { name: p, label: Absatz, widget: text } }
+          - { name: a_sie, label: "Antwort – Sie-Fassung (optional, gleiche Absätze)", widget: list, required: false, field: { name: p, label: Absatz, widget: text } }
 
   # ── Einstellungen und Produktdaten ───────────────────────────────────
   - name: daten
@@ -128,7 +134,6 @@ collections:
             label: Footer-Links
             widget: list
             fields: [{ name: label, label: Bezeichnung }, { name: href, label: Link }]
-          - { name: products, label: "Produktliste im Copyright-Hinweis", widget: text }
 
       - name: microk
         label: "[micr|ok] Übersicht & Kosten"

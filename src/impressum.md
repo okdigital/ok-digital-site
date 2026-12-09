@@ -2,7 +2,9 @@
 layout: layouts/text.njk
 title: Impressum
 description: Impressum der ok-digital UG (haftungsbeschränkt), Dahme.
-permalink: /impressum/
+path: /impressum/
+intro_sie: "Guten Tag! Hier steht, wer hinter ok-digital.net steht und wie Sie uns erreichen."
+sie: true
 intro: Moin! Hier steht, wer hinter ok-digital.net steckt und wie du uns erreichst.
 ---
 
@@ -33,9 +35,9 @@ Wir erstellen die Inhalte dieser Website mit großer Sorgfalt. Für ihre Richtig
 
 Unsere Website enthält Links zu Websites anderer Anbieter. Auf deren Inhalte haben wir keinen Einfluss; verantwortlich ist immer der jeweilige Anbieter. Beim Setzen der Links waren keine Rechtsverstöße erkennbar. Eine ständige Kontrolle der verlinkten Seiten ist ohne konkrete Hinweise nicht zumutbar. Erfahren wir von einer Rechtsverletzung, entfernen wir den Link umgehend.
 
-## Urheberrecht
+<h2 id="rechte">Urheberrecht</h2>
 
-Texte, Grafiken, Fotos, Logos, Software und Quellcode auf dieser Website sind urheberrechtlich geschützt und, soweit nicht anders gekennzeichnet, Eigentum der ok-digital UG (haftungsbeschränkt). Jede Vervielfältigung, Bearbeitung, Verbreitung oder sonstige Verwertung außerhalb der Grenzen des Urheberrechts braucht unsere vorherige schriftliche Zustimmung. Inhalte Dritter kennzeichnen wir als solche. Fällt dir trotzdem eine Urheberrechtsverletzung auf, sag uns bitte Bescheid.
+Texte, Grafiken, Fotos, Logos, Software und Quellcode auf dieser Website sind urheberrechtlich geschützt und, soweit nicht anders gekennzeichnet, Eigentum der ok-digital UG (haftungsbeschränkt). Jede Vervielfältigung, Bearbeitung, Verbreitung oder sonstige Verwertung außerhalb der Grenzen des Urheberrechts braucht unsere vorherige schriftliche Zustimmung. Inhalte Dritter kennzeichnen wir als solche. {% du %}Fällt dir trotzdem eine Urheberrechtsverletzung auf, sag uns bitte Bescheid.{% enddu %}{% sie %}Sollte Ihnen dennoch eine Urheberrechtsverletzung auffallen, geben Sie uns bitte Bescheid.{% endsie %}
 
 ## Produktnamen und Software
 
@@ -47,4 +49,4 @@ Der Nutzung der in diesem Impressum veröffentlichten Kontaktdaten zur Übersend
 
 ## Datenschutz
 
-Wie wir mit deinen Daten umgehen, liest du in unserer [Datenschutzerklärung](/datenschutz/).
+{% du %}Wie wir mit deinen Daten umgehen, liest du in unserer{% enddu %}{% sie %}Wie wir mit Ihren Daten umgehen, lesen Sie in unserer{% endsie %} [Datenschutzerklärung](/datenschutz/).

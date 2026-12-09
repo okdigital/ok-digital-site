@@ -360,14 +360,24 @@ p { margin: 0; }
 .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; } /* Honeypot */
 
 /* 13 ─ Footer ────────────────────────────────────────────── */
-.site-footer { background: var(--petrol); color: var(--on-dark-soft); padding: 40px var(--gutter) 32px; }
-.site-footer__inner { max-width: var(--container); margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
-.site-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; }
-.site-footer__top img { height: 28px; width: auto; display: block; }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 0.9375rem; margin-inline: -10px; } /* Innenabstand der Links ausgleichen, damit Text bündig mit dem Logo steht */
-.site-footer nav a { color: var(--white); padding: 12px 10px; }
-.site-footer__legal { border-top: 1px solid var(--slate); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 0.8125rem; line-height: 1.6; }
-.site-footer__legal p:first-child { color: var(--white); }
+.site-footer { background: var(--petrol); color: var(--on-dark-soft); padding: 24px var(--gutter) 20px; }
+.site-footer__inner {
+  max-width: var(--container); margin: 0 auto;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 32px;
+}
+.site-footer__inner > img { height: 24px; width: auto; display: block; }
+.site-footer nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 4px; font-size: 0.875rem; margin-right: -10px; }
+.site-footer nav a { color: var(--white); padding: 10px; text-decoration: none; }
+.site-footer nav a:hover { color: var(--orange-light); }
+.site-footer__legal { grid-column: 1 / -1; margin: 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.15); font-size: 0.75rem; line-height: 1.6; }
+.site-footer__legal a { color: var(--on-dark-soft); }
+.site-footer__legal a:hover { color: var(--orange-light); }
+@media (max-width: 700px) {
+  .site-footer { padding-bottom: 80px; } /* Platz für den Nach-oben-Button */
+  .site-footer__inner { grid-template-columns: 1fr; }
+  .site-footer nav { justify-content: flex-start; margin-inline: -6px; font-size: .8125rem; }
+  .site-footer nav a { padding: 10px 6px; }
+}
 
 /* 14 ─ Hilfsklassen ──────────────────────────────────────── */
 .mt-s { margin-top: 8px; }

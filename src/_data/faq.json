@@ -11,6 +11,13 @@
           "Sowohl als auch.",
           "Es beginnt mit dem Daten- und Online-Management aus einer Oberfläche heraus und geht bis hin zu komplexen Konstrukten verschiedener Unternehmen mit einem Management an Rollen und Rechten.",
           "[stage] ist der Weg alles aus einer Oberfläche heraus zu organisieren und von überall aus Zugriff auf deine Daten zu haben."
+        ],
+        "a_sie": [
+          "[stage] ist immer die Bühne für Ihre Vorstellung[en].",
+          "[stage] bietet eine Business-Lösung und|oder auch eine private Nutzung.",
+          "Sowohl als auch.",
+          "Es beginnt mit dem Daten- und Online-Management aus einer Oberfläche heraus und geht bis hin zu komplexen Konstrukten verschiedener Unternehmen mit einem Management an Rollen und Rechten.",
+          "[stage] ist der Weg, alles aus einer Oberfläche heraus zu organisieren und von überall aus Zugriff auf Ihre Daten zu haben."
         ]
       },
       {
@@ -21,6 +28,12 @@
           "Auf deiner [stage] führst du Regie. Du entscheidest welche Tools du gern nutzen möchtest. Wir beraten dich was für dich optimal ist und welche bisher genutzten separaten Dienste du zukünftig einsparen kannst.",
           "Du erhältst die Datenhoheit, da alles auf deinen eigenen Servern läuft und dort nach deinen Wünschen gespeichert wird oder eben auch genau nicht: Ein eigenes Video-Konferenz-System, ein interner Messenger, Zeiterfassung für deine Mitarbeiter, GPS-Tracking oder Warenwirtschaft für bewegliches Equipment, ein Online-Shop – es gibt zahlreiche Ergänzungen für deine [stage]. Das Beste ist: alle Tools und Module sind in puncto Dauer und Datenvolumen monatlich skalierbar.",
           "Für [stage] business führen wir im Vorfeld ausführliche Beratungsgespräche und erstellen dir dein persönliches Angebot mit dem du dich für deine Bühne bei uns entscheiden kannst."
+        ],
+        "a_sie": [
+          "Sie bietet alles wie [stage] personal und wird darüber hinaus zu Ihrem digitalen Office mit allen Funktionen des strukturierten Arbeitens aus einer Quelle. Sie integrieren Ihre Mailaccounts, legen für Projekte und Themen Ihre Boards an und teilen diese über diverse Sharing-Optionen temporär oder dauerhaft mit Ihrem Netzwerk. Ideal für kleine Unternehmen und Selbstständige, die in Netzwerkstrukturen und auf Projektbasis mit verschiedenen Personen auf Zeit zusammenarbeiten. Lästige Mail-Updates entfallen, da Sie entscheiden, wer in Ihren Ordnern, Dateien oder Listen mitarbeiten darf und welche Zugriffsrechte erteilt werden – alles mit wenigen Klicks einzurichten und auch zu beenden.",
+          "Auf Ihrer [stage] führen Sie Regie. Sie entscheiden, welche Tools Sie nutzen möchten. Wir beraten Sie, was für Sie optimal ist und welche bisher genutzten separaten Dienste Sie künftig einsparen können.",
+          "Sie erhalten die Datenhoheit, da alles auf Ihren eigenen Servern läuft und dort nach Ihren Wünschen gespeichert wird – oder eben genau nicht: ein eigenes Video-Konferenz-System, ein interner Messenger, Zeiterfassung für Ihre Mitarbeitenden, GPS-Tracking oder Warenwirtschaft für bewegliches Equipment, ein Online-Shop – es gibt zahlreiche Ergänzungen für Ihre [stage]. Das Beste ist: Alle Tools und Module sind in puncto Dauer und Datenvolumen monatlich skalierbar.",
+          "Für [stage] business führen wir im Vorfeld ausführliche Beratungsgespräche und erstellen Ihnen Ihr persönliches Angebot, mit dem Sie sich für Ihre Bühne bei uns entscheiden können."
         ]
       },
       {
@@ -28,6 +41,9 @@
         "q": "[stage] | personal",
         "a": [
           "Mit der bewusst einfach gehaltenen [stage] personal bekommst du einen Ort von dem aus du deine privaten Daten sicher speichern kannst ohne auf ausländische Cloud-Lösungen angewiesen zu sein, die nicht DSGVO-konform sind. Typisch werden hier Fotos gehortet und gleich direkt vom Mobil-Gerät in Ordnerstrukturen abgelegt, Zugriff auf deine Dateien, egal wo du bist. Unterwegs etwas gesehen, fotografiert und gleich ablegen für später, endlich in Echtzeit persönliche Informationen zur Verfügung haben und strukturieren. Alles über einen Account. Diverse Anwendungen können verknüpft werden und deine [stage] kann mit dir wachsen."
+        ],
+        "a_sie": [
+          "Mit der bewusst einfach gehaltenen [stage] personal erhalten Sie einen Ort, von dem aus Sie Ihre privaten Daten sicher speichern können, ohne auf ausländische Cloud-Lösungen angewiesen zu sein, die nicht DSGVO-konform sind. Typischerweise werden hier Fotos gesammelt und direkt vom Mobilgerät in Ordnerstrukturen abgelegt – Zugriff auf Ihre Dateien, egal wo Sie sind. Unterwegs etwas gesehen, fotografiert und gleich für später abgelegt: endlich persönliche Informationen in Echtzeit zur Verfügung haben und strukturieren. Alles über einen Account. Diverse Anwendungen können verknüpft werden, und Ihre [stage] kann mit Ihnen wachsen."
         ]
       },
       {
@@ -38,6 +54,12 @@
           "bei [stage] personal auf dir bekannten Servern.",
           "bei [stage] business auf deinen Servern.",
           "Dadurch kannst du lokal, remote oder in Teams arbeiten.Web-basiert oder über App-Anwendungen.Wir nennen diesen cloudbasierten Zugriff: [space] Es ist dein [space] und nicht irgendeine Cloud."
+        ],
+        "a_sie": [
+          "Ihre bisher genutzten Ordner-Strukturen sind in der [stage] verknüpft und liegen ab sofort",
+          "bei [stage] personal auf Ihnen bekannten Servern.",
+          "bei [stage] business auf Ihren eigenen Servern.",
+          "Dadurch können Sie lokal, remote oder in Teams arbeiten. Web-basiert oder über App-Anwendungen. Wir nennen diesen cloudbasierten Zugriff: [space]. Es ist Ihr [space] und nicht irgendeine Cloud."
         ]
       },
       {
@@ -46,6 +68,10 @@
         "a": [
           "Nein.",
           "Module haben in der Regel eine Laufzeit von 30 Tagen, mit einer automatischen Verlängerung um 30 Tage. Wenn Du 14 Tage vor Ende der 30 Tagen kündigst, wird das Modul beendet."
+        ],
+        "a_sie": [
+          "Nein.",
+          "Module haben in der Regel eine Laufzeit von 30 Tagen, mit einer automatischen Verlängerung um 30 Tage. Wenn Sie 14 Tage vor Ende der 30 Tage kündigen, wird das Modul beendet."
         ]
       },
       {
@@ -53,6 +79,10 @@
         "q": "Kann ich bereits genutzte Systeme, wie z.B. meine Mail-Accounts in [stage] integrieren?",
         "a": [
           "Das ist einfach möglich! [stage] ist deine Bühne und du kannst Integrationen von Bestehendem vornehmen. Du kannst auch den eigenen Kalender als Modul mit [stage] starten und dich damit z.B. von Google unabhängig machen.",
+          "Alle Kombinationen sind möglich."
+        ],
+        "a_sie": [
+          "Das ist einfach möglich! [stage] ist Ihre Bühne, und Sie können Bestehendes integrieren. Sie können auch den eigenen Kalender als Modul mit [stage] starten und sich damit z. B. von Google unabhängig machen.",
           "Alle Kombinationen sind möglich."
         ]
       }
@@ -67,6 +97,10 @@
         "a": [
           "Das Besondere an der [stage] und seiner Gestaltung ist, dass du nichts von der Stange nimmst, was du nicht vollumfänglich brauchst! Und so ist es auch mit dem Datenvolumen.",
           "Deine [stage] bieten wir dir für faire Preise mit soviel Speicherkapazitäten an, wie du es benötigst. Du kannst das Volumen monatlich erweitern oder verringern, ganz so wie es zu deinen Aktivitäten passt."
+        ],
+        "a_sie": [
+          "Das Besondere an der [stage] und ihrer Gestaltung ist, dass Sie nichts von der Stange nehmen, was Sie nicht vollumfänglich brauchen! Und so ist es auch mit dem Datenvolumen.",
+          "Ihre [stage] bieten wir Ihnen zu fairen Preisen mit so viel Speicherkapazität an, wie Sie benötigen. Sie können das Volumen monatlich erweitern oder verringern, ganz so, wie es zu Ihren Aktivitäten passt."
         ]
       },
       {
@@ -103,6 +137,9 @@
         "q": "Sind meine Daten immer erreichbar?",
         "a": [
           "Ja. Du hast 24/7 Zugriff auf deine Daten. Eventuelle Server-Wartungen und Administrationen finden meist im Hintergrund statt."
+        ],
+        "a_sie": [
+          "Ja. Sie haben rund um die Uhr Zugriff auf Ihre Daten. Eventuelle Server-Wartungen und Administrationen finden meist im Hintergrund statt."
         ]
       },
       {
@@ -110,6 +147,9 @@
         "q": "Sind meine Daten offline verfügbar?",
         "a": [
           "Es gibt Einstellungen zur Synchronisation der Daten, die du auch offline zur Verfügung haben möchtest."
+        ],
+        "a_sie": [
+          "Es gibt Einstellungen zur Synchronisation der Daten, die Sie auch offline zur Verfügung haben möchten."
         ]
       },
       {
@@ -117,6 +157,9 @@
         "q": "Kann das CI meiner Firma integriert werden?",
         "a": [
           "Ja, in [stage] business erhältst du deinen gewünschten Look.Font- und Farbvorgaben können auf Wunsch individuell dargestellt werden. Deine Schriften kannst du DSGVO-konform in deinen [space] hochladen und in deiner App benutzen."
+        ],
+        "a_sie": [
+          "Ja, in [stage] business erhalten Sie Ihren gewünschten Look. Schrift- und Farbvorgaben können auf Wunsch individuell umgesetzt werden. Ihre Schriften können Sie DSGVO-konform in Ihren [space] hochladen und in Ihrer App nutzen."
         ]
       },
       {
@@ -125,6 +168,10 @@
         "a": [
           "Ja, es kann jede verfügbare Domain genutzt werden. Es kann auch als Sub-Domain angelegt werden. Je nach deinen Anforderungen gibt es verschiedene Möglichkeiten des Set-Up.",
           "Wir beraten dich hier gern zur passenden Wahl."
+        ],
+        "a_sie": [
+          "Ja, es kann jede verfügbare Domain genutzt werden. Es kann auch eine Subdomain angelegt werden. Je nach Ihren Anforderungen gibt es verschiedene Möglichkeiten des Set-ups.",
+          "Wir beraten Sie hier gern zur passenden Wahl."
         ]
       },
       {
@@ -133,6 +180,10 @@
         "a": [
           "[stage] ist deine Bühne und dein Unternehmen bestimmt und verwaltet die Rollen und Rechte der Teilnehmer. Wer Zugriff auf alle Daten hat und wer einen zeitlich und inhaltlich begrenzten Zugriff erhält wird mit",
           "dem Rollen- und Rechtemanagement verwaltet. Für ein größeres Firmen-Konstrukt erstellen wir dir die [stage] entsprechend."
+        ],
+        "a_sie": [
+          "[stage] ist Ihre Bühne, und Ihr Unternehmen bestimmt und verwaltet die Rollen und Rechte der Teilnehmenden. Wer Zugriff auf alle Daten hat und wer einen zeitlich und inhaltlich begrenzten Zugriff erhält, wird mit",
+          "dem Rollen- und Rechtemanagement verwaltet. Für ein größeres Firmen-Konstrukt richten wir Ihnen die [stage] entsprechend ein."
         ]
       },
       {
@@ -141,6 +192,10 @@
         "a": [
           "Die Verwaltung der Zugänge und Berechtigungen für Mitarbeitende liegt vollumfänglich in deiner Administration.",
           "Die Integration in einzelne Bereiche, die temporäre Mitarbeit auf Projektebene oder wie auch immer – wir begleiten dich gern bei den ersten Schritten unterschiedliche Rollen und Rechte anzulegen."
+        ],
+        "a_sie": [
+          "Die Verwaltung der Zugänge und Berechtigungen für Mitarbeitende liegt vollumfänglich in Ihrer Administration.",
+          "Die Integration in einzelne Bereiche, die temporäre Mitarbeit auf Projektebene oder wie auch immer – wir begleiten Sie gern bei den ersten Schritten, unterschiedliche Rollen und Rechte anzulegen."
         ]
       },
       {
@@ -151,6 +206,13 @@
           "Für [stage] business erstellen wir dir ein Angebot, das die Einarbeitung beinhaltet. Für die Start-Phase passen wir die FAQ’s an eure Spezifikation an, bieten Starter-Tutorials oder Schulungen vor Ort an. Je nach Firmen-Struktur finden wir die passende Unterstützung.",
           "Fortführend haben wir einen bewährten Service für unsere Kunden eingerichtet, den Minute-Service.",
           "Hierzu findest du auf unserer Homepage ein kurzes Formular, in dem du uns zu deinem Anliegen informierst. Wir schauen uns das vorher an und sind dann bestens vorbereitet für den gemeinsamen Termin.",
+          "[stage] personal erfolgt über eine persönliche Erklärung, flankiert vom Zugang zu einem Information Hub, in dem wir die Nutzung der Tools detailliert aufgelistet haben."
+        ],
+        "a_sie": [
+          "Ja.",
+          "Für [stage] business erstellen wir Ihnen ein Angebot, das die Einarbeitung beinhaltet. Für die Startphase passen wir die FAQ an Ihre Anforderungen an und bieten Starter-Tutorials oder Schulungen vor Ort an. Je nach Firmenstruktur finden wir die passende Unterstützung.",
+          "Fortführend haben wir einen bewährten Service für unsere Kunden eingerichtet, den Minute-Service.",
+          "Hierzu finden Sie auf unserer Website ein kurzes Formular, in dem Sie uns Ihr Anliegen schildern. Wir schauen es uns vorher an und sind dann bestens vorbereitet für den gemeinsamen Termin.",
           "[stage] personal erfolgt über eine persönliche Erklärung, flankiert vom Zugang zu einem Information Hub, in dem wir die Nutzung der Tools detailliert aufgelistet haben."
         ]
       }
@@ -164,6 +226,9 @@
         "q": "Was für Module gibt es ?",
         "a": [
           "Wo sollen wir anfangen und wo aufhören bei dieser Frage 🙂 Module sind Anwendungen die deinen organisatorischen und administrativen Workflow erleichtern. Von Buchhaltung, Warenwirtschaft oder Shop-Einbindung. Vom GPS-Tracker bis zu Personal-Orga oder doch lieber Kochrezepte verwalten und den Reiseblog organisieren? Komm mit uns ins Gespräch, welche digitale Unterstützung dein Leben leichter machen kann."
+        ],
+        "a_sie": [
+          "Wo sollen wir anfangen und wo aufhören bei dieser Frage 🙂 Module sind Anwendungen, die Ihren organisatorischen und administrativen Workflow erleichtern. Von Buchhaltung, Warenwirtschaft oder Shop-Einbindung. Vom GPS-Tracker bis zur Personal-Organisation – oder doch lieber Kochrezepte verwalten und den Reiseblog organisieren? Kommen Sie mit uns ins Gespräch, welche digitale Unterstützung Ihren Alltag leichter machen kann."
         ]
       },
       {
@@ -172,6 +237,11 @@
         "a": [
           "Mit [space] wachsen deine Möglichkeiten deine alltäglichen Online-Anwendungen miteinander zu verknüpfen, dich mit anderen zu verbinden und Dateien, Projekte, Aufgaben, Termine oder Updates gezielt einzelnen Personen oder Gruppen temporär oder dauerhaft zu teilen oder Zugang zu geben. Hier kannst du deine bestehenden Mail-Accounts gespiegelt integrieren, ein Aufgaben-Management anlegen, das automatisch im Kalender aller freigeschalteten Personen aktualisiert wird oder in Boards und Decks gezielt Projekte bearbeiten ohne ständig alle mit aktualisierten Mails auf dem Laufenden halten zu müssen.",
           "Du integrierst Systeme mit denen du noch arbeiten möchtest dazu oder ersetzt sie durch günstige bis kostenlose Open-Source Optionen. Wir beraten dich hier gern für deinen Space und bieten ein wachsenden FAQ für die ersten Schritte.",
+          "[space] ist sowohl im peronal als unbedingt im business Modus nutzbar und bietet eine umfangreiche Unterstützung in der täglichen digitalen Arbeit."
+        ],
+        "a_sie": [
+          "Mit [space] wachsen Ihre Möglichkeiten, Ihre alltäglichen Online-Anwendungen miteinander zu verknüpfen, sich mit anderen zu verbinden und Dateien, Projekte, Aufgaben, Termine oder Updates gezielt mit einzelnen Personen oder Gruppen temporär oder dauerhaft zu teilen. Hier können Sie Ihre bestehenden Mail-Accounts gespiegelt integrieren, ein Aufgaben-Management anlegen, das automatisch im Kalender aller freigeschalteten Personen aktualisiert wird, oder in Boards und Decks gezielt Projekte bearbeiten, ohne ständig alle per Mail auf dem Laufenden halten zu müssen.",
+          "Sie integrieren Systeme, mit denen Sie weiter arbeiten möchten, oder ersetzen sie durch günstige bis kostenlose Open-Source-Optionen. Wir beraten Sie hier gern für Ihren [space] und bieten eine wachsende FAQ für die ersten Schritte.",
           "[space] ist sowohl im peronal als unbedingt im business Modus nutzbar und bietet eine umfangreiche Unterstützung in der täglichen digitalen Arbeit."
         ]
       },
@@ -188,6 +258,17 @@
           "[meet]Du nutzt gern Video-Meetings privat und beruflich? Professionelle Accounts bei den bekannten amerikanischen Anbietern sind teuer und die Datenschutzrichtlinien sind nicht DSGVO-konform. Wir bieten mit [meet] einen identischen Service für kleines Geld auf deutschen und/oder direkt deinen eigenen Servern.",
           "[talk]Für den internen Austausch via Messenger bieten wir [talk] an. Wie bei [meet] läuft er auf deutschen und/oder direkt deinen eigenen Servern und ist damit DSGVO-konform.",
           "Deine Möglichkeiten wachsen mit der [stage] in deinem [space]."
+        ],
+        "a_sie": [
+          "[space] wächst mit Ihren Anforderungen und bietet zahlreiche Add-ons! Wir geben hier einen kleinen Einblick – beim Aufbau Ihres [space] begleiten wir Sie.",
+          "AKTIVITÄTEN: Mit dem Login in Ihren [space] werden Sie proaktiv über Veränderungen informiert und müssen nicht suchen, ob es Neuigkeiten gibt. Sie sehen sofort, wenn geteilte Dokumente bearbeitet wurden, Sie für einen Ordner freigeschaltet wurden und Ähnliches. Das ist besonders sinnvoll, wenn Sie mit anderen zusammenarbeiten oder verknüpft sind.",
+          "AUFGABEN – BOARDS – DECKS – KALENDER: Es gibt hervorragende Tools, die im Projekt- und Aufgabenmanagement für Struktur, Timings und Sharing sorgen. Sie sind schnell angelegt und arbeiten direkt miteinander, sodass Sie keine zusätzlichen Kalendereinträge oder Info-Mails schreiben müssen. Ebenso fließen sie automatisch wieder in den Punkt AKTIVITÄTEN ein, s. o.",
+          "MAIL-ACCOUNT(S): Sie können Ihre bestehenden Mail-Accounts in [space] integrieren. Sie interagieren mit den oben vorgestellten Tools.",
+          "BUDGET – MINDMAP – WETTER: Was Sie in Ihrem [space] sehen möchten, bestimmen Sie. Ob Sie Budgets verwalten, Ideen schnell mit Mindmaps visualisieren oder Ihre gesammelten Rezepte und das Wochenendwetter sichten möchten … alles kann direkt in Ihrem [space] angelegt sein, und Sie haben mit einem Login alles Wichtige dabei. Sprechen Sie mit uns über Ihre Wünsche.",
+          "OPEN OFFICE: Sie nutzen bisher Microsoft Office und zahlen dafür? Das können Sie natürlich weiterhin tun. Mit [stage] | [space] erhalten Sie die Möglichkeit, mit dem kostenlosen Open Office zu arbeiten. Sie können mit beiden Systemen auf [stage] und [space] zugreifen, und sie sind hier miteinander kompatibel.",
+          "[meet]: Sie nutzen Video-Meetings privat und beruflich? Professionelle Accounts bei den bekannten amerikanischen Anbietern sind teuer, und deren Datenschutzrichtlinien sind nicht DSGVO-konform. Wir bieten mit [meet] einen gleichwertigen Service für wenig Geld auf deutschen und/oder direkt Ihren eigenen Servern.",
+          "[talk]: Für den internen Austausch per Messenger bieten wir [talk] an. Wie [meet] läuft er auf deutschen und/oder direkt Ihren eigenen Servern und ist damit DSGVO-konform.",
+          "Ihre Möglichkeiten wachsen mit der [stage] in Ihrem [space]."
         ]
       },
       {
@@ -196,6 +277,10 @@
         "a": [
           "Du planst oder betreibst bereits einen Online-Shop oder möchtest dein Inventar/Equipment im Blick haben oder direkt vermieten? In der [stage] kannst du ein Warenwirtschaftssystem integrieren, dass zu deinem Bedarf passt.",
           "Eine Erweiterung und Verlängerung von der Angebotserstellung bis in deine Buchhaltung ist natürlich möglich. Wir beraten hier gern und erstellen daraufhin ein Angebot."
+        ],
+        "a_sie": [
+          "Sie planen oder betreiben bereits einen Online-Shop oder möchten Ihr Inventar bzw. Equipment im Blick haben oder direkt vermieten? In der [stage] können Sie ein Warenwirtschaftssystem integrieren, das zu Ihrem Bedarf passt.",
+          "Eine Erweiterung von der Angebotserstellung bis in Ihre Buchhaltung ist natürlich möglich. Wir beraten Sie gern und erstellen daraufhin ein Angebot."
         ]
       },
       {
@@ -203,6 +288,9 @@
         "q": "Zusammenarbeit | Kontakte – Kalender – Mail",
         "a": [
           "[stage] beinhaltet Lösungen für Kontakte, Kalender, Mail-Accounts. Du entscheidest welche bisher genutzten Systeme du integrieren möchtest oder wie unabhängig von Drittanbietern deine [stage] agiert."
+        ],
+        "a_sie": [
+          "[stage] beinhaltet Lösungen für Kontakte, Kalender und Mail-Accounts. Sie entscheiden, welche bisher genutzten Systeme Sie integrieren möchten oder wie unabhängig von Drittanbietern Ihre [stage] arbeitet."
         ]
       },
       {
@@ -210,6 +298,9 @@
         "q": "Beinhaltet [stage] Office-Anwendungen?",
         "a": [
           "Mit [stage] verfügst du über Open-Office, dass alle gängigen Office-Anwendungen wie Text, Tabellen, Präsentationen unterstützt. Wenn du einen Zugang zu Microsoft-Office nutzt wird dieser integriert."
+        ],
+        "a_sie": [
+          "Mit [stage] verfügen Sie über Open Office, das alle gängigen Office-Anwendungen wie Text, Tabellen und Präsentationen unterstützt. Wenn Sie einen Zugang zu Microsoft Office nutzen, wird dieser integriert."
         ]
       },
       {
@@ -226,6 +317,9 @@
         "q": "Gibt es Media-Tools?",
         "a": [
           "Mit dem Modul [media] kannst du deine Audio- und Video-Dateien optimal verwalten. Von hier aus teilst du deine Dateien mit deiner Community. Du verwaltest wer Zugang erhält und bestimmst den Zeitraum. Du denkst größer und gibst Webinare oder organisierst Online-Events? Wir konfigurieren Streaming-Portale die flexibel und skalierbar genutzt werden können. Sprich uns an für deinen Bedarf."
+        ],
+        "a_sie": [
+          "Mit dem Modul [media] verwalten Sie Ihre Audio- und Video-Dateien optimal. Von hier aus teilen Sie Ihre Dateien mit Ihrer Community. Sie bestimmen, wer Zugang erhält und für welchen Zeitraum. Sie denken größer und geben Webinare oder organisieren Online-Events? Wir konfigurieren Streaming-Portale, die flexibel und skalierbar genutzt werden können. Sprechen Sie uns auf Ihren Bedarf an."
         ]
       },
       {
@@ -235,6 +329,11 @@
           "Ja.",
           "Das Modul [track] bietet vielfältige Möglichkeiten seine beweglichen Güter wie Fuhrpark oder wertvolle Maschinen über GPS im Blick zu haben. Ob Position-Sharing oder Waypoint-Tracking, diese Informationen werden auf deinen PDI DSS Service Provider Level 1 konformen Servern gespeichert und in deiner Map angezeigt.",
           "Für diese Anwendung werden preiswerte externe GPS-Tracker benötigt, bei deren Einkauf wir gern beratend da sind."
+        ],
+        "a_sie": [
+          "Ja.",
+          "Das Modul [track] bietet vielfältige Möglichkeiten, bewegliche Güter wie Fuhrpark oder wertvolle Maschinen per GPS im Blick zu haben. Ob Position-Sharing oder Waypoint-Tracking – diese Informationen werden auf Ihren PCI-DSS-Service-Provider-Level-1-konformen Servern gespeichert und in Ihrer Karte angezeigt.",
+          "Für diese Anwendung werden preiswerte externe GPS-Tracker benötigt, bei deren Einkauf wir gern beratend da sind."
         ]
       },
       {
@@ -243,6 +342,10 @@
         "a": [
           "Wir bieten einen unkomplizierten Service, um dir direkt auf deinem Rechner zu helfen.Dafür erhältst du von uns auf Wunsch eine kurze Installations-Anleitung im Information hub und schon können wir auch aus der Ferne helfen. Das ist z.B. in deiner Start-Phase praktisch, wenn wir noch öfter Unterstützung geben sollen.",
           "Alle Daten gehen über unsere eigenen Server und es wird nichts gespeichert! Alle Verbindungsdaten werden nach Beendigung gelöscht. Dein Passwort kannst du bei Bedarf neu erstellen oder auch individuell ändern."
+        ],
+        "a_sie": [
+          "Wir bieten einen unkomplizierten Service, um Ihnen direkt auf Ihrem Rechner zu helfen. Dafür erhalten Sie von uns auf Wunsch eine kurze Installationsanleitung im Information Hub, und schon können wir auch aus der Ferne helfen. Das ist z. B. in Ihrer Startphase praktisch, wenn wir öfter unterstützen sollen.",
+          "Alle Daten gehen über unsere eigenen Server, und es wird nichts gespeichert! Alle Verbindungsdaten werden nach Beendigung gelöscht. Ihr Passwort können Sie bei Bedarf neu erstellen oder individuell ändern."
         ]
       }
     ]
@@ -270,6 +373,10 @@
         "a": [
           "DU und alle, denen du Rechte und Rollen zugewiesen hast, haben Zugang zu den Daten.",
           "Wir hosten eure verschlüsselten Daten auf den für euch bereitgestellten Servern. Individuelle und auch lokal definierte Server-Standorte sind nach Absprache möglich."
+        ],
+        "a_sie": [
+          "SIE und alle, denen Sie Rechte und Rollen zugewiesen haben, haben Zugang zu den Daten.",
+          "Wir hosten Ihre verschlüsselten Daten auf den für Sie bereitgestellten Servern. Individuelle und auch lokal definierte Server-Standorte sind nach Absprache möglich."
         ]
       },
       {
@@ -277,6 +384,10 @@
         "q": "Wo werden meine Daten gehostet?",
         "a": [
           "Wir hosten ausschließlich auf Servern die sich in Deutschland befinden. Alle von dir eingegebenen Daten werden nach der Eingabe verschlüsselt an unsere Server gesendet und dort auch gespeichert. Alle Daten werden ausschließlich zur Optimierung und Nutzung von [stage] und [space] benutzt. Bevorzugst du Server-Standorte im Ausland, sprich uns an und wir finden die für dich passende Lösung.",
+          "Wir geben keine Daten an Dritte weiter. Erweiterte Angebote in der App werden durch uns selber gehostet und administriert und sind somit, als Bestandteil der gesamten einheitlichen Datennutzung anzusehen."
+        ],
+        "a_sie": [
+          "Wir hosten ausschließlich auf Servern, die sich in Deutschland befinden. Alle von Ihnen eingegebenen Daten werden nach der Eingabe verschlüsselt an unsere Server gesendet und dort auch gespeichert. Alle Daten werden ausschließlich zur Optimierung und Nutzung von [stage] und [space] verwendet. Bevorzugen Sie Server-Standorte im Ausland, sprechen Sie uns an, und wir finden die für Sie passende Lösung.",
           "Wir geben keine Daten an Dritte weiter. Erweiterte Angebote in der App werden durch uns selber gehostet und administriert und sind somit, als Bestandteil der gesamten einheitlichen Datennutzung anzusehen."
         ]
       },
@@ -287,6 +398,11 @@
           "Wir geben keine Daten an Dritte weiter. Erweiterte Angebote in der App werden durch uns selber gehostet und administriert und sind somit, als Bestandteil der gesamten einheitlichen Datennutzung anzusehen.",
           "Wir hosten ausschließlich auf in Deutschland stehenden Servern. Alle von dir eingegebenen Daten werden nach der Eingabe verschlüsselt an unsere Server gesendet und dort auch gespeichert. Alle Daten werden ausschließlich zur Optimierung und Benutzung von [stage] und [space] genutzt.",
           "Bevorzugst du Server-Standorte im Ausland, sprich uns an für deine passende Lösung."
+        ],
+        "a_sie": [
+          "Wir geben keine Daten an Dritte weiter. Erweiterte Angebote in der App werden durch uns selber gehostet und administriert und sind somit, als Bestandteil der gesamten einheitlichen Datennutzung anzusehen.",
+          "Wir hosten ausschließlich auf Servern in Deutschland. Alle von Ihnen eingegebenen Daten werden nach der Eingabe verschlüsselt an unsere Server gesendet und dort auch gespeichert. Alle Daten werden ausschließlich zur Optimierung und Nutzung von [stage] und [space] verwendet.",
+          "Bevorzugen Sie Server-Standorte im Ausland, sprechen Sie uns an, und wir finden die für Sie passende Lösung."
         ]
       },
       {
@@ -294,6 +410,9 @@
         "q": "Gibt es ein Backup oder Snapshot meiner Daten?",
         "a": [
           "Selbstverständlich gibt es Backup und/oder Snapshots deiner Daten. In welchem Rhythmus und Umfang dies erfolgt stimmen wir beim Aufsetzen deiner [stage] mit dir ab."
+        ],
+        "a_sie": [
+          "Selbstverständlich gibt es Backups und/oder Snapshots Ihrer Daten. In welchem Rhythmus und Umfang dies erfolgt, stimmen wir beim Aufsetzen Ihrer [stage] mit Ihnen ab."
         ]
       }
     ]

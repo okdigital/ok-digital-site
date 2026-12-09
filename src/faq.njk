@@ -2,14 +2,14 @@
 layout: layouts/base.njk
 title: "FAQ zu [stage]"
 description: "Häufige Fragen zu [stage]: Was ist [stage], Module, Datenschutz, Hosting und Einrichtung."
-permalink: /faq/
-footerProducts: "[stage], [space]"
+path: /faq/
+sie: true
 ---
 {#- Inhalte: src/_data/faq.json – jede Frage hat eine eigene Sprungadresse (#id) -#}
 <section class="hero">
   <div class="hero__inner stack stack--md">
     <nav class="breadcrumb" aria-label="Brotkrumen"><a href="/main-stage/">[stage]</a> › FAQ</nav>
-    <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem)">Schön, dass du mehr über [stage] wissen möchtest.</h1>
+    <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem)">{% du %}Schön, dass du mehr über [stage] wissen möchtest.{% enddu %}{% sie %}Schön, dass Sie mehr über [stage] wissen möchten.{% endsie %}</h1>
     <label class="field faq-search" style="color: var(--white)">Frage suchen
       <input type="search" id="faq-filter" placeholder="z. B. Backup, Domain, Module …" autocomplete="off">
     </label>
@@ -29,19 +29,19 @@ footerProducts: "[stage], [space]"
       {%- for it in g.items %}
       <details class="accordion" id="{{ it.id }}">
         <summary>{{ it.q }}</summary>
-        <div class="accordion__body">{% for p in it.a %}<p>{{ p }}</p>{% endfor %}</div>
+        <div class="accordion__body">{% for p in (it.a_sie if (tone == "sie" and it.a_sie) else it.a) %}<p>{{ p }}</p>{% endfor %}</div>
       </details>
       {%- endfor %}
     </div>
     {%- endfor %}
-    <p id="faq-empty" class="lead" hidden>Dazu haben wir noch keine Antwort. <a href="/kontakt/">Frag uns einfach.</a></p>
+    <p id="faq-empty" class="lead" hidden>Dazu haben wir noch keine Antwort. <a href="/kontakt/">{% du %}Frag uns einfach.{% enddu %}{% sie %}Fragen Sie uns einfach.{% endsie %}</a></p>
   </div>
 </section>
 
 <section class="band band--sand">
   <div class="container stack center" style="max-width: 760px">
-    <h2>Deine Frage war nicht dabei?</h2>
-    <p class="lead">Schreib uns oder buch eine kurze Beratung über den [minute|service].</p>
+    <h2>{% du %}Deine Frage war nicht dabei?{% enddu %}{% sie %}Ihre Frage war nicht dabei?{% endsie %}</h2>
+    <p class="lead">{% du %}Schreib uns oder buch eine kurze Beratung über den [minute|service].{% enddu %}{% sie %}Schreiben Sie uns oder buchen Sie eine kurze Beratung über den [minute|service].{% endsie %}</p>
     <div class="row" style="justify-content: center">
       <a class="btn btn--primary" href="/kontakt/">Kontakt</a>
       <a class="btn btn--ghost" href="/minute-service/">[minute|service]</a>

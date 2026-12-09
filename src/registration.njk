@@ -2,13 +2,14 @@
 layout: layouts/base.njk
 title: "[stage] Veranstaltungen – Anmeldung"
 description: "Melde dich kostenlos zu den [stage]-Veranstaltungen an: Einführung, Business Workshop und Networking."
-permalink: /registration/
-footerProducts: "[stage]"
+path: /registration/
+sie: true
+description_sie: "Melden Sie sich kostenlos zu den [stage]-Veranstaltungen an: Einführung, Business Workshop und Networking."
 ---
 <section class="hero">
   <div class="hero__inner stack stack--sm">
     <nav class="breadcrumb" aria-label="Brotkrumen"><a href="/main-stage/">[stage]</a> › Veranstaltungen</nav>
-    <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem)">Melde dich jetzt kostenlos an!</h1>
+    <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem)">{% du %}Melde dich jetzt kostenlos an!{% enddu %}{% sie %}Melden Sie sich jetzt kostenlos an!{% endsie %}</h1>
     <p class="hero__lead" style="color: var(--on-dark-soft)">Kostenlos für alle [stage]-User und Interessierte.</p>
   </div>
 </section>
@@ -29,7 +30,7 @@ footerProducts: "[stage]"
     </div>
     <div class="form__row">
       <label class="field">Telefon (optional)<input type="tel" name="telefon" autocomplete="tel"></label>
-      <label class="field">Dein Status *
+      <label class="field"{% du %}>Dein Status *{% enddu %}{% sie %}>Ihr Status *{% endsie %}
         <select name="status" required>
           <option value="">Bitte wählen …</option>
           <option>Ich bin bereits [stage]-User</option>

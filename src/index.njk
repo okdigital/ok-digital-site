@@ -105,7 +105,7 @@ sie: true
       </div>
       <div class="gallery__track" tabindex="0" role="region" aria-label="[micr|ok] Spiele, seitlich verschiebbar">
         {{ gameTile(microk.overviewTile) }}
-        {%- for s in collections.spiel | sort(false, false, "data.order") %}
+        {%- for s in collections.spiel | rejectattr("data.tone", "equalto", "sie") | sort(false, false, "data.order") %}
         {{ gameTile({ name: s.data.name, art: s.data.art, text: (s.data.kurz_sie if tone == "sie" and s.data.kurz_sie else s.data.kurz), href: s.url, linkText: "Zu " + s.data.name, tile: s.data.tile, icon: s.data.icon }) }}
         {%- endfor %}
         {%- for t in microk.comingSoon %}{{ gameTile(t) }}{% endfor %}

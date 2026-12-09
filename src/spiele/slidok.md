@@ -1,7 +1,8 @@
 ---
 title: "[slid|ok] – Schiebepuzzle"
 description: "[slid|ok] – das Schiebepuzzle für deine Kommunikation: Botschaften spielerisch vermitteln, im Vortrag, per QR-Code oder in Kampagnen."
-permalink: /slidok/
+path: /slidok/
+sie: true
 order: 1
 name: "[slid|ok]"
 art: Schiebepuzzle
@@ -20,5 +21,9 @@ lizenz_label: Lizenz, einmalig pro Motiv
 lizenz: "10 €"
 lizenz_hinweis: Motiv wird gemäß Datenblatt geliefert, ohne weitere Bearbeitung.
 hosting: "3 € / Monat pro Lizenz"
-footerProducts: "[micr|ok], [slid|ok]"
+description_sie: "[slid|ok] – das Schiebepuzzle für Ihre Kommunikation: Botschaften spielerisch vermitteln, im Vortrag, per QR-Code oder in Kampagnen."
+lead_sie: "Das Schiebepuzzle bringt Bewegung in Ihre Kommunikation."
+intro_sie: "Statt Infos einfach nur zu lesen, schieben Ihre Nutzer:innen Teile eines Bildes oder einer Nachricht an die richtige Stelle – bis das Gesamtbild steht. Das weckt Aufmerksamkeit, fördert das Mitdenken und bedient ganz nebenbei unser Belohnungssystem."
+einsatz_sie: "Im Vortrag, per QR-Code aufs Handy oder in Ihrer Marketingkampagne: So entsteht eine Verbindung zwischen Inhalt und Mensch, die besser in Erinnerung bleibt als jedes Plakat."
+kosten_intro_sie: "Ohne Abo-Falle: Sie zahlen einmal die Lizenz pro Motiv und eine kleine monatliche Hosting-Gebühr – so lange, wie Sie das Spiel brauchen."
 ---

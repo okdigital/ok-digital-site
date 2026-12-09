@@ -6,7 +6,7 @@ layout: layouts/base.njk
   <div class="hero__inner stack stack--sm">
     {% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
     <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem)">{{ heading or title }}</h1>
-    {% if intro %}<p class="hero__lead">{{ intro }}</p>{% endif %}
+    {% set introText = (intro_sie if tone == "sie" and intro_sie) or intro %}{% if introText %}<p class="hero__lead">{{ introText }}</p>{% endif %}
   </div>
 </section>
 <section class="band">

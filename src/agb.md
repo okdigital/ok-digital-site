@@ -3,11 +3,12 @@ layout: layouts/text.njk
 title: AGB
 heading: Allgemeine Geschäftsbedingungen
 description: Allgemeine Geschäftsbedingungen der ok-digital UG (haftungsbeschränkt).
-permalink: /agb/
+path: /agb/
+sie: true
 agbPdf: http://ok-digital.dev/ivo/link_/AGB_1.pdf
 ---
 
-Unsere Allgemeinen Geschäftsbedingungen stehen dir als PDF zur Verfügung.
+{% du %}Unsere Allgemeinen Geschäftsbedingungen stehen dir als PDF zur Verfügung.{% enddu %}{% sie %}Unsere Allgemeinen Geschäftsbedingungen stehen Ihnen als PDF zur Verfügung.{% endsie %}
 
 <p><a class="btn btn--primary" href="{{ agbPdf }}">AGB als PDF herunterladen</a></p>
 

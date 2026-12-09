@@ -1,21 +1,23 @@
 ---
 layout: layouts/base.njk
 title: "[micr|ok] – Microgames für dein Marketing"
+title_sie: "[micr|ok] – Microgames für Ihr Marketing"
 description: "[micr|ok] – Microgames für Marketing und Kommunikation: Schiebepuzzle, Memory und Jump-and-Run in deiner CI, ohne Abo buchbar."
-permalink: /microk/
-footerProducts: "[micr|ok], [slid|ok], [mem|ok]"
+path: /microk/
+sie: true
+description_sie: "[micr|ok] – Microgames für Marketing und Kommunikation: Schiebepuzzle, Memory und Jump-and-Run in Ihrer CI, ohne Abo buchbar."
 ---
-{% from "macros/icons.njk" import icon, gameTile %}
+{% from "macros/icons.njk" import icon, gameTile with context %}
 <section class="hero">
   <div class="hero__inner split">
     <div class="stack stack--md">
       <p class="kicker">Microgames | Gamification</p>
       <h1>[micr|ok]</h1>
-      <p class="hero__lead">Entdecke eine neue Dimension des Marketings: unsere Microgames.</p>
-      <p class="hero__text">Digitale Spiele machen nicht nur kurz Spaß – sie sind eine echte Chance, spielerisch mit Kund:innen, Partnern und Freunden in Kontakt zu kommen und Inhalte leichter zu verankern. Du bestimmst Bilder, Texte und Sounds: Firmenlogo, Produktinfos, pointierte Sprüche oder markante Töne.</p>
+      <p class="hero__lead">{% du %}Entdecke eine neue Dimension des Marketings: unsere Microgames.{% enddu %}{% sie %}Entdecken Sie eine neue Dimension des Marketings: unsere Microgames.{% endsie %}</p>
+      <p class="hero__text">Digitale Spiele machen nicht nur kurz Spaß – sie sind eine echte Chance, spielerisch mit Kund:innen, Partnern und Freunden in Kontakt zu kommen und Inhalte leichter zu verankern. {% du %}Du bestimmst Bilder, Texte und Sounds:{% enddu %}{% sie %}Sie bestimmen Bilder, Texte und Sounds:{% endsie %} Firmenlogo, Produktinfos, pointierte Sprüche oder markante Töne.</p>
       <div class="row">
         <a class="btn btn--primary" href="#spiele">Spiele ansehen</a>
-        <a class="btn btn--ghost-light" href="/kontakt/">Lass uns schnacken</a>
+        <a class="btn btn--ghost-light" href="/kontakt/"{% du %}>Lass uns schnacken<{% enddu %}{% sie %}>Sprechen Sie uns an<{% endsie %}/a>
       </div>
     </div>
     {% set name = "[micr|ok]" %}{% set app = "/apps/microk_how_iframe/" %}{% set gameW = 381 %}{% set gameH = 550 %}
@@ -27,11 +29,11 @@ footerProducts: "[micr|ok], [slid|ok], [mem|ok]"
   <div class="container stack">
     <div class="section-head">
       <h2>Für jedes Thema die passende Spielmechanik</h2>
-      <p class="lead">Alle Spiele basieren auf bekannten Mechaniken – so verstehen deine Spieler:innen sofort, worum es geht, und deine Infos kommen schnell an. Von leicht bis anspruchsvoll, die Level passen wir flexibel an.</p>
+      <p class="lead">Alle Spiele basieren auf bekannten Mechaniken – {% du %}so verstehen deine Spieler:innen sofort, worum es geht, und deine Infos kommen schnell an.{% enddu %}{% sie %}so verstehen Ihre Spieler:innen sofort, worum es geht, und Ihre Infos kommen schnell an.{% endsie %} Von leicht bis anspruchsvoll, die Level passen wir flexibel an.</p>
     </div>
     <div class="grid grid--fit" style="--min: 250px">
-      {%- for s in collections.spiel | sort(false, false, "data.order") %}
-      {{ gameTile({ name: s.data.name, art: s.data.art, text: s.data.kurz, href: s.url, linkText: "Zu " + s.data.name, tile: s.data.tile, icon: s.data.icon }) }}
+      {%- for s in collections.spiel | rejectattr("data.tone", "equalto", "sie") | sort(false, false, "data.order") %}
+      {{ gameTile({ name: s.data.name, art: s.data.art, text: (s.data.kurz_sie if tone == "sie" and s.data.kurz_sie else s.data.kurz), href: s.url, linkText: "Zu " + s.data.name, tile: s.data.tile, icon: s.data.icon }) }}
       {%- endfor %}
       {%- for t in microk.comingSoon %}{{ gameTile(t) }}{% endfor %}
     </div>
@@ -42,11 +44,11 @@ footerProducts: "[micr|ok], [slid|ok], [mem|ok]"
   <div class="container split split--top">
     <div class="stack stack--md">
       <h2>Gamification ist intern wie extern ein Top-Marketing-Tool</h2>
-      <p class="lead">Präsentiere gezielt Neuigkeiten, exklusive Angebote oder Einladungen – oder erhöhe einfach die Verweildauer auf deiner Website. Und manchmal überraschst du deine Zielgruppe zwischendurch einfach mit einem herzlichen Gruß, der in Erinnerung bleibt.</p>
+      <p class="lead">{% du %}Präsentiere gezielt Neuigkeiten, exklusive Angebote oder Einladungen – oder erhöhe einfach die Verweildauer auf deiner Website. Und manchmal überraschst du deine Zielgruppe zwischendurch einfach mit einem herzlichen Gruß, der in Erinnerung bleibt.{% enddu %}{% sie %}Präsentieren Sie gezielt Neuigkeiten, exklusive Angebote oder Einladungen – oder erhöhen Sie einfach die Verweildauer auf Ihrer Website. Und manchmal überraschen Sie Ihre Zielgruppe zwischendurch einfach mit einem herzlichen Gruß, der in Erinnerung bleibt.{% endsie %}</p>
       <p class="lead" style="color: var(--navy); font-weight: bold">Bei uns ohne Abo – temporär nach Bedarf und mit Service buchbar.</p>
     </div>
     <ul class="checklist" style="gap: 12px">
-      {%- for f in ["Auflockerung von Präsentationen", "Gamification mit Timer und Rangliste", "Integration deiner Firmen-CI", "Nahtlose Anbindung an deine Dienste per API", "Spiele einfach überall teilen und einbetten"] %}
+      {%- for f in ["Auflockerung von Präsentationen", "Gamification mit Timer und Rangliste", ("Integration Ihrer Firmen-CI" if tone == "sie" else "Integration deiner Firmen-CI"), ("Nahtlose Anbindung an Ihre Dienste per API" if tone == "sie" else "Nahtlose Anbindung an deine Dienste per API"), "Spiele einfach überall teilen und einbetten"] %}
       <li style="background: var(--white); border-radius: var(--radius-md); padding: 18px 22px">{{ f }}</li>
       {%- endfor %}
     </ul>
@@ -55,9 +57,9 @@ footerProducts: "[micr|ok], [slid|ok], [mem|ok]"
 
 <section class="band">
   <div class="container grid grid--fit">
-    <article class="card"><h3>Gamifizierung</h3><p class="card__text">Interaktive Spielelemente, eigene Grafiken und anpassbare Hintergründe gewinnen die Aufmerksamkeit deiner Kund:innen – lebendig statt statisch.</p></article>
-    <article class="card"><h3>Integration</h3><p class="card__text">Verknüpfe [micr|ok] mit deinen Kampagnen, saisonalen Aktionen oder aktuellen Angeboten. Schnell angepasst – ideal für zeitlich begrenzte Aktionen.</p></article>
-    <article class="card"><h3>E-motion</h3><p class="card__text">Bewege Menschen mit deiner Botschaft: starke Bilder, treffende Worte – humorvoll, informativ oder inspirierend. Deine Message steht im Mittelpunkt.</p></article>
+    <article class="card"><h3>Gamifizierung</h3><p class="card__text">Interaktive Spielelemente, eigene Grafiken und anpassbare Hintergründe {% du %}gewinnen die Aufmerksamkeit deiner Kund:innen{% enddu %}{% sie %}gewinnen die Aufmerksamkeit Ihrer Kund:innen{% endsie %} – lebendig statt statisch.</p></article>
+    <article class="card"><h3>Integration</h3><p class="card__text">{% du %}Verknüpfe [micr|ok] mit deinen Kampagnen,{% enddu %}{% sie %}Verknüpfen Sie [micr|ok] mit Ihren Kampagnen,{% endsie %} saisonalen Aktionen oder aktuellen Angeboten. Schnell angepasst – ideal für zeitlich begrenzte Aktionen.</p></article>
+    <article class="card"><h3>E-motion</h3><p class="card__text">{% du %}Bewege Menschen mit deiner Botschaft: starke Bilder, treffende Worte – humorvoll, informativ oder inspirierend. Deine Message steht im Mittelpunkt.{% enddu %}{% sie %}Bewegen Sie Menschen mit Ihrer Botschaft: starke Bilder, treffende Worte – humorvoll, informativ oder inspirierend. Ihre Message steht im Mittelpunkt.{% endsie %}</p></article>
   </div>
 </section>
 
@@ -65,7 +67,7 @@ footerProducts: "[micr|ok], [slid|ok], [mem|ok]"
   <div class="container split split--top">
     <div class="stack stack--md">
       <h2>Kosten im Überblick</h2>
-      <p class="lead">Für jedes Spiel zahlst du einmalig eine Lizenz – die genauen Preise stehen auf der jeweiligen Spielseite. Die Lizenz gilt für eine Datenübergabe gemäß Datenblatt, ohne weitere Bearbeitung.</p>
+      <p class="lead">{% du %}Für jedes Spiel zahlst du einmalig eine Lizenz{% enddu %}{% sie %}Für jedes Spiel zahlen Sie einmalig eine Lizenz{% endsie %} – die genauen Preise stehen auf der jeweiligen Spielseite. Die Lizenz gilt für eine Datenübergabe gemäß Datenblatt, ohne weitere Bearbeitung.</p>
       <p class="lead">Läuft als WebGL-Anwendung auf allen Systemen – online, lokal mit mitgeliefertem Webserver oder sogar als Werbegeschenk auf dem USB-Stick. Hilfe gibt's über unseren <a href="/minute-service/" style="color: var(--orange-light)">[minute|service]</a>.</p>
     </div>
     <dl class="price-list" style="background: var(--petrol)">

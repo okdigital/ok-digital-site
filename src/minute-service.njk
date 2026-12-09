@@ -2,19 +2,20 @@
 layout: layouts/base.njk
 title: "[minute|service]"
 description: "[minute|service] von ok-digital – schnelle Hilfe per Mail, Anruf oder Videocall für 1,00 € pro Minute zzgl. MwSt."
-permalink: /minute-service/
+path: /minute-service/
+sie: true
 ---
 <section class="hero">
   <div class="hero__inner split" style="align-items: end">
     <div class="stack stack--md">
       <p class="kicker">[minute|service]</p>
       <h1 style="font-size: clamp(2.25rem, 5vw, 3.625rem); line-height: 1.05">Gute Antworten brauchen konkrete Fragen.</h1>
-      <p class="hero__text">Du steckst fest oder brauchst kurz Expertise? Schreib uns deine Frage, such dir einen Wunschtermin aus – wir helfen per Mail, Anruf oder Videocall.</p>
+      <p class="hero__text">{% du %}Du steckst fest oder brauchst kurz Expertise? Schreib uns deine Frage, such dir einen Wunschtermin aus – wir helfen per Mail, Anruf oder Videocall.{% enddu %}{% sie %}Sie kommen nicht weiter oder brauchen kurz Expertise? Schreiben Sie uns Ihre Frage, wählen Sie einen Wunschtermin – wir helfen per Mail, Anruf oder Videocall.{% endsie %}</p>
     </div>
     <div class="highlight highlight--accent" style="justify-self: start">
       <span class="highlight__label">Preis</span>
       <span class="highlight__value" style="font-size: 2.5rem; white-space: nowrap">1,00 € / Minute</span>
-      <span class="highlight__note">zzgl. MwSt. – vorab bekommst du einen Kostenvoranschlag.</span>
+      <span class="highlight__note">zzgl. MwSt. – {% du %}vorab bekommst du einen Kostenvoranschlag.{% enddu %}{% sie %}vorab erhalten Sie einen Kostenvoranschlag.{% endsie %}</span>
     </div>
   </div>
 </section>
@@ -34,7 +35,7 @@ permalink: /minute-service/
     </div>
     <div class="form__row">
       <label class="field">Wunschtermin *<input type="datetime-local" name="termin" required></label>
-      <label class="field">Wie sollen wir dich erreichen? *
+      <label class="field">{% du %}Wie sollen wir dich erreichen? *{% enddu %}{% sie %}Wie sollen wir Sie erreichen? *{% endsie %}
         <select name="kontaktart" required>
           <option value="">Bitte wählen</option>
           <option>per E-Mail</option>
@@ -44,7 +45,7 @@ permalink: /minute-service/
       </label>
     </div>
     <label class="field">Thema *<input type="text" name="thema" required></label>
-    <label class="field">Deine Frage oder dein Problem *<textarea name="frage" required rows="6"></textarea></label>
+    <label class="field">{% du %}Deine Frage oder dein Problem *{% enddu %}{% sie %}Ihre Frage oder Ihr Anliegen *{% endsie %}<textarea name="frage" required rows="6"></textarea></label>
     <div class="hp-field" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <label class="check"><input type="checkbox" name="preis" value="akzeptiert" required><span>Ich akzeptiere den Minutenpreis von 1,00 € zzgl. MwSt. *</span></label>
     <label class="check"><input type="checkbox" name="datenschutz" value="ja" required><span>Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a> gelesen und bin einverstanden. *</span></label>

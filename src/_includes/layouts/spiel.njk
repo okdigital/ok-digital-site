@@ -8,8 +8,8 @@ layout: layouts/base.njk
     <div class="stack stack--md">
       <nav class="breadcrumb" aria-label="Brotkrumen"><a href="/microk/">[micr|ok]</a> › {{ art }}</nav>
       <h1>{{ name }}</h1>
-      <p class="hero__lead">{{ lead }}</p>
-      <p class="hero__text">{{ intro }}</p>
+      <p class="hero__lead">{{ lead_sie if (tone == "sie" and lead_sie) else lead }}</p>
+      <p class="hero__text">{{ intro_sie if (tone == "sie" and intro_sie) else intro }}</p>
       <div class="row">
         <a class="btn btn--primary" href="/kontakt/">{{ name }} anfragen</a>
         <a class="btn btn--ghost-light" href="#kosten">Zu den Kosten</a>
@@ -22,21 +22,21 @@ layout: layouts/base.njk
 <section class="band">
   <div class="container stack">
     <div class="section-head">
-      <h2>So setzt du {{ name }} ein</h2>
-      <p class="lead">{{ einsatz }}</p>
+      <h2>{% du %}So setzt du {{ name }} ein{% enddu %}{% sie %}So setzen Sie {{ name }} ein{% endsie %}</h2>
+      <p class="lead">{{ einsatz_sie if (tone == "sie" and einsatz_sie) else einsatz }}</p>
     </div>
     <div class="grid grid--fit">
       <article class="card">
         <h3>Gamifizierung</h3>
-        <p class="card__text">Interaktive Spielelemente, eigene Grafiken und anpassbare Hintergründe holen dir die Aufmerksamkeit deiner Kund:innen – lebendig statt statisch.</p>
+        <p class="card__text">Interaktive Spielelemente, eigene Grafiken und anpassbare Hintergründe {% du %}holen dir die Aufmerksamkeit deiner Kund:innen{% enddu %}{% sie %}sichern Ihnen die Aufmerksamkeit Ihrer Kund:innen{% endsie %} – lebendig statt statisch.</p>
       </article>
       <article class="card">
         <h3>Integration</h3>
-        <p class="card__text">Passe {{ name }} an aktuelle Angebote, saisonale Aktionen oder Kampagnen an. Schnell geändert – ideal für zeitlich begrenzte Aktionen.</p>
+        <p class="card__text">{% du %}Passe {{ name }} an aktuelle Angebote{% enddu %}{% sie %}Passen Sie {{ name }} an aktuelle Angebote{% endsie %}, saisonale Aktionen oder Kampagnen an. Schnell geändert – ideal für zeitlich begrenzte Aktionen.</p>
       </article>
       <article class="card">
-        <h3>Deine Botschaft</h3>
-        <p class="card__text">Nicht nur Bild, auch Wort: humorvoll, informativ oder inspirierend – du triffst die Tonlage deiner Zielgruppe und rückst deine Botschaft in den Fokus.</p>
+        {% du %}<h3>Deine Botschaft</h3>{% enddu %}{% sie %}<h3>Ihre Botschaft</h3>{% endsie %}
+        <p class="card__text">Nicht nur Bild, auch Wort: humorvoll, informativ oder inspirierend – {% du %}du triffst die Tonlage deiner Zielgruppe und rückst deine Botschaft in den Fokus.{% enddu %}{% sie %}Sie treffen die Tonlage Ihrer Zielgruppe und rücken Ihre Botschaft in den Fokus.{% endsie %}</p>
       </article>
     </div>
   </div>
@@ -46,7 +46,7 @@ layout: layouts/base.njk
   <div class="container split split--top">
     <div class="stack stack--md">
       <h2>Angebot &amp; Kosten</h2>
-      <p class="lead">{{ kosten_intro }}</p>
+      <p class="lead">{{ kosten_intro_sie if (tone == "sie" and kosten_intro_sie) else kosten_intro }}</p>
       <div class="highlight mt-s">
         <span class="highlight__label">{{ lizenz_label }}</span>
         <span class="highlight__value">{{ lizenz }}</span>
@@ -69,13 +69,13 @@ layout: layouts/base.njk
       <p class="lead">{{ name }} ist eine WebGL-Anwendung und läuft plattformunabhängig – auf Windows, Mac und anderen Systemen, im Browser oder lokal.</p>
       <div class="highlight highlight--accent mt-s">
         <strong>Tipp: Spiel als Werbegeschenk</strong>
-        <span class="highlight__note">Weil {{ name }} überall läuft, kannst du es auch auf einem USB-Stick oder anderen Medien verschenken – originell und praktisch.</span>
+        <span class="highlight__note">Weil {{ name }} überall läuft, {% du %}kannst du es auch auf einem USB-Stick{% enddu %}{% sie %}können Sie es auch auf einem USB-Stick{% endsie %} oder anderen Medien verschenken – originell und praktisch.</span>
       </div>
     </div>
     <div class="stack stack--sm">
       <details class="accordion" open>
         <summary>Lokale Installation</summary>
-        <div class="accordion__body"><p>Das Installationspaket bekommst du als Zip-Datei zum Download. Herunterladen, entpacken, loslegen.</p></div>
+        <div class="accordion__body"><p>{% du %}Das Installationspaket bekommst du als Zip-Datei{% enddu %}{% sie %}Das Installationspaket erhalten Sie als Zip-Datei{% endsie %} zum Download. Herunterladen, entpacken, loslegen.</p></div>
       </details>
       <details class="accordion">
         <summary>Mitgelieferter Webserver</summary>
@@ -87,7 +87,7 @@ layout: layouts/base.njk
       </details>
       <details class="accordion">
         <summary>Support und Hilfe</summary>
-        <div class="accordion__body"><p>Hakt es doch mal? Für weitere Fragen hilft dir unser <a href="/minute-service/">[minute|service]</a> weiter.</p></div>
+        <div class="accordion__body"><p>{% du %}Hakt es doch mal? Für weitere Fragen hilft dir unser{% enddu %}{% sie %}Hakt es doch einmal? Bei weiteren Fragen hilft Ihnen unser{% endsie %} <a href="/minute-service/">[minute|service]</a> weiter.</p></div>
       </details>
     </div>
   </div>
@@ -97,7 +97,7 @@ layout: layouts/base.njk
   <div class="container stack">
     <h2>Weitere Microgames</h2>
     <div class="grid" style="--min: 240px">
-      {%- for s in collections.spiel | sort(false, false, "data.order") %}{% if s.url != page.url %}
+      {%- for s in collections.spiel | rejectattr("data.tone", "equalto", "sie") | sort(false, false, "data.order") %}{% if s.url != (page.url.slice(4) if tone == "sie" else page.url) %}
       <a class="tile tile--{{ s.data.tile }}" href="{{ s.url }}"><span>{{ s.data.art }}</span><strong>{{ s.data.name }} →</strong></a>
       {%- endif %}{% endfor %}
       <a class="tile tile--orange" href="/microk/"><span>Alle Spiele</span><strong>Über [micr|ok] →</strong></a>
