@@ -21,8 +21,16 @@ description_sie: "[micr|ok] – Microgames für Marketing und Kommunikation: Sch
         <a class="btn btn--ghost-light" href="/kontakt/"{% du %}>Lass uns schnacken<{% enddu %}{% sie %}>Sprechen Sie uns an<{% endsie %}/a>
       </div>
     </div>
+    {#- Demo vom Spiele-Ersteller: Spiel mit dem Demo-Namen „microk“ (im Admin austauschbar); ohne microk.demo das alte Unity-Spiel -#}
+    {%- if microk.demo %}
+    <div>
+      <div class="demo-frame"><iframe src="{{ site.spieleUrl }}{{ microk.demo }}?demo=1" title="[micr|ok] – Demo, tippen zum Mitspielen" loading="lazy" allow="autoplay"></iframe></div>
+      <p class="demo-frame__more"><a href="{{ site.spieleUrl }}/?ref=okd-microk-demo">{% du %}Mach dein eigenes Spiel →{% enddu %}{% sie %}Erstellen Sie Ihr eigenes Spiel →{% endsie %}</a></p>
+    </div>
+    {%- else %}
     {% set name = "[micr|ok]" %}{% set app = "/apps/microk_how_iframe/" %}{% set gameW = 381 %}{% set gameH = 550 %}
     {% include "partials/game-frame.njk" %}
+    {%- endif %}
   </div>
 </section>
 
