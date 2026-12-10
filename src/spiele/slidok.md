@@ -10,8 +10,8 @@ icon: slide
 tile: orange-light
 kurz: Teile verschieben, bis das Bild steht – so kommt deine Botschaft mit Aha-Moment an. Auch per QR-Code aufs Handy.
 kurz_sie: Teile verschieben, bis das Bild steht – so kommt Ihre Botschaft mit Aha-Moment an. Auch per QR-Code aufs Handy.
-# Demo vom Spiele-Ersteller (Pfad, z. B. /s/demo-memory-abc12/) – leer = altes Unity-Spiel
-demo: ""
+# Demo vom Spiele-Ersteller: feste Adresse, zeigt immer das aktuelle dauerhafte Demo-Spiel (im Admin austauschbar). Leer = altes Unity-Spiel
+demo: "/demo/slidok"
 app: /apps/heart_iframe/
 gameW: 650
 gameH: 550

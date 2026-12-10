@@ -90,7 +90,7 @@ Unsere Website setzt keine Cookies und speichert keine Informationen auf deinem 
 
 ### Demo-Spiele ([micr|ok])
 
-Die Demo-Spiele auf unseren Seiten werden erst geladen, wenn du auf „Spielen“ klickst. Alle Dateien kommen von unserem eigenen Server (Abschnitt 2, Alfahosting); dabei fallen nur die oben genannten Server-Logdaten an. Es werden keine Cookies gesetzt und keine Inhalte von Drittanbietern geladen. Damit das Spiel schnell startet und auch offline läuft, speichert dein Browser die Spieldateien in einem lokalen Zwischenspeicher (Service Worker); Spielstände und Einstellungen legt das Spiel im Browser-Speicher deines Geräts ab (IndexedDB). Diese Daten werden nicht an uns oder Dritte übertragen. Die Speicherung ist für die von dir gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst die Daten jederzeit löschen, indem du die Website-Daten in deinem Browser entfernst.
+Auf einigen Seiten zeigen wir Demo-Spiele, die von selbst spielen. Sie werden direkt beim Aufruf der Seite von unserem eigenen Spiele-Server spiele.ok-digital.net geladen (Hetzner, Abschnitt 2). Dabei verarbeitet der Server technisch notwendig deine IP-Adresse, um die Verbindung herzustellen; Zugriffe protokollieren wir dort ohne deine IP-Adresse. Die Demo-Spiele setzen keine Cookies, speichern nichts auf deinem Gerät und laden keine Inhalte von Drittanbietern. Rechtsgrundlage ist unser berechtigtes Interesse an einer anschaulichen Darstellung unserer Produkte (Art. 6 Abs. 1 lit. f DSGVO). Tippst du auf „Eigenes Spiel erstellen“, gelangst du zum [micr|ok] Spiele-Ersteller; dort gelten die Hinweise zu diesem Dienst.
 
 ### Kontaktformular und Anfragen per E-Mail oder Telefon
 
