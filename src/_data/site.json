@@ -35,5 +35,6 @@
       "href": "/datenschutz/"
     }
   ],
-  "appsBase": "https://ok-digital.net"
+  "appsBase": "https://ok-digital.net",
+  "spieleUrl": "https://spiele.ok-digital.net"
 }

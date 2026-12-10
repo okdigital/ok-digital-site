@@ -16,7 +16,8 @@ description_sie: "[micr|ok] – Microgames für Marketing und Kommunikation: Sch
       <p class="hero__lead">{% du %}Entdecke eine neue Dimension des Marketings: unsere Microgames.{% enddu %}{% sie %}Entdecken Sie eine neue Dimension des Marketings: unsere Microgames.{% endsie %}</p>
       <p class="hero__text">Digitale Spiele machen nicht nur kurz Spaß – sie sind eine echte Chance, spielerisch mit Kund:innen, Partnern und Freunden in Kontakt zu kommen und Inhalte leichter zu verankern. {% du %}Du bestimmst Bilder, Texte und Sounds:{% enddu %}{% sie %}Sie bestimmen Bilder, Texte und Sounds:{% endsie %} Firmenlogo, Produktinfos, pointierte Sprüche oder markante Töne.</p>
       <div class="row">
-        <a class="btn btn--primary" href="#spiele">Spiele ansehen</a>
+        <a class="btn btn--primary" href="{{ site.spieleUrl }}/?ref=okd-microk">Eigenes Spiel erstellen</a>
+        <a class="btn btn--ghost-light" href="#spiele">Spiele ansehen</a>
         <a class="btn btn--ghost-light" href="/kontakt/"{% du %}>Lass uns schnacken<{% enddu %}{% sie %}>Sprechen Sie uns an<{% endsie %}/a>
       </div>
     </div>
@@ -32,6 +33,7 @@ description_sie: "[micr|ok] – Microgames für Marketing und Kommunikation: Sch
       <p class="lead">Alle Spiele basieren auf bekannten Mechaniken – {% du %}so verstehen deine Spieler:innen sofort, worum es geht, und deine Infos kommen schnell an.{% enddu %}{% sie %}so verstehen Ihre Spieler:innen sofort, worum es geht, und Ihre Infos kommen schnell an.{% endsie %} Von leicht bis anspruchsvoll, die Level passen wir flexibel an.</p>
     </div>
     <div class="grid grid--fit" style="--min: 250px">
+      {{ gameTile(microk.creatorTile) }}
       {%- for s in collections.spiel | rejectattr("data.tone", "equalto", "sie") | sort(false, false, "data.order") %}
       {{ gameTile({ name: s.data.name, art: s.data.art, text: (s.data.kurz_sie if tone == "sie" and s.data.kurz_sie else s.data.kurz), href: s.url, linkText: "Zu " + s.data.name, tile: s.data.tile, icon: s.data.icon }) }}
       {%- endfor %}
@@ -63,17 +65,23 @@ description_sie: "[micr|ok] – Microgames für Marketing und Kommunikation: Sch
   </div>
 </section>
 
-<section class="band band--navy">
-  <div class="container split split--top">
-    <div class="stack stack--md">
-      <h2>Kosten im Überblick</h2>
-      <p class="lead">{% du %}Für jedes Spiel zahlst du einmalig eine Lizenz{% enddu %}{% sie %}Für jedes Spiel zahlen Sie einmalig eine Lizenz{% endsie %} – die genauen Preise stehen auf der jeweiligen Spielseite. Die Lizenz gilt für eine Datenübergabe gemäß Datenblatt, ohne weitere Bearbeitung.</p>
-      <p class="lead">Läuft als WebGL-Anwendung auf allen Systemen – online, lokal mit mitgeliefertem Webserver oder sogar als Werbegeschenk auf dem USB-Stick. Hilfe gibt's über unseren <a href="/minute-service/" style="color: var(--orange-light)">[minute|service]</a>.</p>
+<section class="band band--navy" id="kosten">
+  <div class="container stack">
+    <div class="section-head">
+      <h2>Selbst machen oder machen lassen</h2>
+      <p class="lead">{% du %}Mit dem Spiele-Ersteller baust du dein Memory oder Schiebepuzzle in wenigen Minuten selbst – oder wir setzen dein Spiel individuell in deiner CI um.{% enddu %}{% sie %}Mit dem Spiele-Ersteller bauen Sie Ihr Memory oder Schiebepuzzle in wenigen Minuten selbst – oder wir setzen Ihr Spiel individuell in Ihrer CI um.{% endsie %} Ohne Abo.</p>
     </div>
-    <dl class="price-list" style="background: var(--petrol)">
-      {%- for c in microk.costs %}
-      <div class="price-list__row" style="border-color: var(--slate)"><dt style="color: var(--white)">{{ c.label }}</dt><dd style="color: var(--white)">{{ c.value }}</dd></div>
+    <div class="offers">
+      {%- for o in microk.offers %}
+      <article class="offer{% if loop.index == 2 %} offer--hl{% endif %}">
+        <h3>{{ o.title }}</h3>
+        <p class="offer__price">{{ o.price }}</p>
+        {%- if o.note %}<p class="offer__note">{{ o.note_sie if (tone == "sie" and o.note_sie) else o.note }}</p>{% endif %}
+        <ul>{% for it in (o.items_sie if (tone == "sie" and o.items_sie) else o.items) %}<li>{{ it }}</li>{% endfor %}</ul>
+        <a class="btn {% if loop.index == 2 %}btn--primary{% else %}btn--ghost-light{% endif %}" href="{{ o.href }}"{% if o.href.startsWith("/") %}{% else %} data-no-tone{% endif %}>{{ o.cta_sie if (tone == "sie" and o.cta_sie) else o.cta }}</a>
+      </article>
       {%- endfor %}
-    </dl>
+    </div>
+    <p class="small-light">Pro wird pro Spiel über Digistore24 gebucht. Individuelle Spiele: Lizenz je Spiel laut Spielseite, Hosting ab 3 € / Monat. Hilfe gibt's über unseren <a href="/minute-service/" style="color: var(--orange-light)">[minute|service]</a>.</p>
   </div>
 </section>

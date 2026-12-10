@@ -9,6 +9,8 @@ art: Memory
 icon: memory
 tile: slate
 kurz: Bildpaare, Bild-Text-Paare oder Wissensabfrage im e-Learning – mit Spielzeit und Versuchen ganz nach Wunsch.
+# Demo vom Spiele-Ersteller (Pfad, z. B. /s/demo-memory-abc12/) – leer = altes Unity-Spiel
+demo: ""
 app: /apps/memok/
 gameW: 523
 gameH: 550

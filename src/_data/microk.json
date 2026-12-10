@@ -40,5 +40,60 @@
       "value": "85 € / Stunde"
     }
   ],
-  "intro_sie": "[micr|ok] kommt von Microgames: kleine Spiele, mit denen Sie Kunden, Partner und Freunde spielerisch erreichen – und Ihre Inhalte besser in Erinnerung bleiben. Sie bestimmen Bilder, Texte und Sounds, ganz in Ihrer CI, mit Timer und Rangliste, online wie offline. Ohne Abo, ganz nach Bedarf buchbar."
+  "intro_sie": "[micr|ok] kommt von Microgames: kleine Spiele, mit denen Sie Kunden, Partner und Freunde spielerisch erreichen – und Ihre Inhalte besser in Erinnerung bleiben. Sie bestimmen Bilder, Texte und Sounds, ganz in Ihrer CI, mit Timer und Rangliste, online wie offline. Ohne Abo, ganz nach Bedarf buchbar.",
+  "creatorTile": {
+    "name": "Spiele-Ersteller",
+    "art": "Selbst machen",
+    "text": "Bau dein eigenes Memory oder Schiebepuzzle mit deinen Fotos – kostenlos starten, per Link teilen.",
+    "href": "https://spiele.ok-digital.net/?ref=okd",
+    "linkText": "Jetzt erstellen",
+    "tile": "petrol",
+    "icon": "play",
+    "text_sie": "Bauen Sie Ihr eigenes Memory oder Schiebepuzzle mit Ihren Fotos – kostenlos starten, per Link teilen.",
+    "linkText_sie": "Jetzt erstellen"
+  },
+  "offers": [
+    {
+      "title": "Kostenlos",
+      "price": "0 €",
+      "items": [
+        "Memory bis 6 Paare, Puzzle 3 × 3",
+        "30 Tage online, per Link teilen",
+        "mit ok-digital-Hinweis und Werbung"
+      ],
+      "cta": "Kostenlos starten",
+      "href": "https://spiele.ok-digital.net/registrieren?ref=okd"
+    },
+    {
+      "title": "Pro",
+      "price": "ab 3 €",
+      "note": "1 Monat 3 € · 3 Monate 8 €, kein Abo",
+      "items": [
+        "ohne Werbung und Wasserzeichen",
+        "bis 24 Paare, Puzzle bis 5 × 5",
+        "sofort online, verlängerbar"
+      ],
+      "cta": "Mehr zu Pro",
+      "href": "https://spiele.ok-digital.net/pro"
+    },
+    {
+      "title": "Individuell",
+      "price": "auf Anfrage",
+      "note": "Wir bauen es für dich",
+      "note_sie": "Wir bauen es für Sie",
+      "items": [
+        "Grafik und Konzept in deiner CI",
+        "Timer, Rangliste, API-Anbindung",
+        "Grafische Bearbeitung 80 € / Std., Programmierung 85 € / Std."
+      ],
+      "items_sie": [
+        "Grafik und Konzept in Ihrer CI",
+        "Timer, Rangliste, API-Anbindung",
+        "Grafische Bearbeitung 80 € / Std., Programmierung 85 € / Std."
+      ],
+      "cta": "Lass uns schnacken",
+      "cta_sie": "Sprechen Sie uns an",
+      "href": "/kontakt/"
+    }
+  ]
 }
