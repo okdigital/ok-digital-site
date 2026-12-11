@@ -36,28 +36,29 @@ collections:
       - { name: description, label: "Beschreibung für Suchmaschinen", widget: text }
       - { name: description_sie, label: "Beschreibung – Sie-Fassung (optional)", widget: text, required: false }
       - { name: path, label: "Adresse (z. B. /memok/)" }
+      - { name: demo, label: "Demo vom Spiele-Ersteller (z. B. /demo/soliok)", required: false }
       - { name: sie, label: "Auch als Sie-Fassung bauen", widget: boolean, default: true, required: false }
       - { name: order, label: "Reihenfolge", widget: number, value_type: int }
       - { name: art, label: "Spielart (z. B. Memory)" }
-      - { name: icon, label: "Symbol", widget: select, options: [slide, memory, heart, controller] }
+      - { name: icon, label: "Symbol", widget: select, options: [slide, memory, cards, heart, controller] }
       - { name: tile, label: "Kachelfarbe", widget: select, options: [orange, orange-light, slate, petrol, coral] }
       - { name: kurz, label: "Kurztext für Kacheln", widget: text }
       - { name: kurz_sie, label: "Kurztext – Sie-Fassung (optional)", widget: text, required: false }
-      - { name: app, label: "Spiel-Adresse unter /apps/ (z. B. /apps/memok/)" }
-      - { name: gameW, label: "Spielbreite in px", widget: number, value_type: int }
-      - { name: gameH, label: "Spielhöhe in px", widget: number, value_type: int }
+      - { name: app, label: "Spiel-Adresse unter /apps/ (z. B. /apps/memok/, leer = nur Spiele-Ersteller)", required: false }
+      - { name: gameW, label: "Spielbreite in px", widget: number, value_type: int, required: false }
+      - { name: gameH, label: "Spielhöhe in px", widget: number, value_type: int, required: false }
       - { name: lead, label: "Unterzeile oben" }
       - { name: lead_sie, label: "Unterzeile oben – Sie-Fassung (optional)", widget: text, required: false }
       - { name: intro, label: "Einleitung", widget: text }
       - { name: intro_sie, label: "Einleitung – Sie-Fassung (optional)", widget: text, required: false }
       - { name: einsatz, label: "„So setzt du … ein“", widget: text }
       - { name: einsatz_sie, label: "„So setzt du … ein“ – Sie-Fassung (optional)", widget: text, required: false }
-      - { name: kosten_intro, label: "Kosten: Einleitung", widget: text }
+      - { name: kosten_intro, label: "Kosten: Einleitung (leer = kein Angebot „Wir bauen es“)", widget: text, required: false }
       - { name: kosten_intro_sie, label: "Kosten: Einleitung – Sie-Fassung (optional)", widget: text, required: false }
-      - { name: lizenz_label, label: "Lizenz: Bezeichnung" }
-      - { name: lizenz, label: "Lizenz: Preis" }
-      - { name: lizenz_hinweis, label: "Lizenz: Hinweis", widget: text }
-      - { name: hosting, label: "Hosting-Preis" }
+      - { name: lizenz_label, label: "Lizenz: Bezeichnung", required: false }
+      - { name: lizenz, label: "Lizenz: Preis (leer = kein Angebot „Wir bauen es“)", required: false }
+      - { name: lizenz_hinweis, label: "Lizenz: Hinweis", widget: text, required: false }
+      - { name: hosting, label: "Hosting-Preis", required: false }
 
   # ── Produktkarten der Startseite ─────────────────────────────────────
   - name: produkte

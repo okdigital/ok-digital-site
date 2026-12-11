@@ -56,6 +56,7 @@ layout: layouts/base.njk
         <strong>{% du %}Selbst erstellen – kostenlos oder mit Pro{% enddu %}{% sie %}Selbst erstellen – kostenlos oder mit Pro{% endsie %}</strong>
         <span class="highlight__note">{% du %}Mit dem Spiele-Ersteller baust du dein {{ name }} mit eigenen Fotos in wenigen Minuten: kostenlos für 30 Tage, mit Pro ohne Werbung ab 3 € im Monat.{% enddu %}{% sie %}Mit dem Spiele-Ersteller bauen Sie Ihr {{ name }} mit eigenen Fotos in wenigen Minuten: kostenlos für 30 Tage, mit Pro ohne Werbung ab 3 € im Monat.{% endsie %} <a href="{{ site.spieleUrl }}/?ref=okd-{{ page.fileSlug }}" data-no-tone>Zum Spiele-Ersteller →</a></span>
       </div>
+      {%- if lizenz %}
       <h2>{% du %}Oder wir bauen es für dich{% enddu %}{% sie %}Oder wir bauen es für Sie{% endsie %}</h2>
       <p class="lead">{{ kosten_intro_sie if (tone == "sie" and kosten_intro_sie) else kosten_intro }}</p>
       <div class="highlight mt-s">
@@ -63,16 +64,21 @@ layout: layouts/base.njk
         <span class="highlight__value">{{ lizenz }}</span>
         <span class="highlight__note">{{ lizenz_hinweis }}</span>
       </div>
+      {%- endif %}
     </div>
+    {%- if lizenz %}
     <dl class="price-list">
       <div class="price-list__row"><dt>Hosting</dt><dd>{{ hosting }}</dd><span class="price-list__note">Zahlung im Voraus</span></div>
       <div class="price-list__row"><dt>Laufzeit</dt><dd>1 Monat zum Monatsende kündbar</dd></div>
       <div class="price-list__row"><dt>Grafische Bearbeitung</dt><dd>80 € / Stunde</dd><span class="price-list__note">Abrechnung im 15-Minuten-Takt</span></div>
       <div class="price-list__row"><dt>Weitere Programmierung</dt><dd>85 € / Stunde</dd></div>
     </dl>
+    {%- endif %}
   </div>
 </section>
 
+{#- Nur für Spiele, die es auch als installierbares Unity-Spiel gibt -#}
+{%- if app %}
 <section class="band">
   <div class="container split split--top">
     <div class="stack stack--md">
@@ -103,6 +109,7 @@ layout: layouts/base.njk
     </div>
   </div>
 </section>
+{%- endif %}
 
 <section class="band band--navy">
   <div class="container stack">

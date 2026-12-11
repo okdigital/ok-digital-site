@@ -44,12 +44,12 @@
   "creatorTile": {
     "name": "Spiele-Ersteller",
     "art": "Selbst machen",
-    "text": "Bau dein eigenes Memory oder Schiebepuzzle mit deinen Fotos – kostenlos starten, per Link teilen.",
+    "text": "Bau dein eigenes Memory, Schiebepuzzle oder Solitär mit deinen Fotos – kostenlos starten, per Link teilen.",
     "href": "https://spiele.ok-digital.net/?ref=okd",
     "linkText": "Jetzt erstellen",
     "tile": "petrol",
     "icon": "play",
-    "text_sie": "Bauen Sie Ihr eigenes Memory oder Schiebepuzzle mit Ihren Fotos – kostenlos starten, per Link teilen.",
+    "text_sie": "Bauen Sie Ihr eigenes Memory, Schiebepuzzle oder Solitär mit Ihren Fotos – kostenlos starten, per Link teilen.",
     "linkText_sie": "Jetzt erstellen"
   },
   "offers": [
@@ -57,7 +57,7 @@
       "title": "Kostenlos",
       "price": "0 €",
       "items": [
-        "Memory bis 6 Paare, Puzzle 3 × 3",
+        "Memory bis 6 Paare, Puzzle 3 × 3, Solitär mit eigenen Karten",
         "30 Tage online, per Link teilen",
         "mit ok-digital-Hinweis und Werbung"
       ],
@@ -70,7 +70,7 @@
       "note": "1 Monat 3 € · 3 Monate 8 €, kein Abo",
       "items": [
         "ohne Werbung und Wasserzeichen",
-        "bis 24 Paare, Puzzle bis 5 × 5",
+        "bis 24 Paare, Puzzle bis 5 × 5, Bildkarten je Farbe",
         "sofort online, verlängerbar"
       ],
       "cta": "Mehr zu Pro",
